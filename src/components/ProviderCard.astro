@@ -1,19 +1,25 @@
 ---
 import type { Provider } from '@lib/providers';
+import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import { formatPrice, formatSpeed, getMinPrice, getMaxSpeed, getSpeedValue, getSpeedUnit, getTypeLabel, isCallForPricing } from '@lib/providers';
 
 interface Props {
-  provider: Provider;
+  provider?: Provider;
+  marketProvider?: any;
   rank?: number;
   badge?: string;
   showPlans?: boolean;
   coverageStatus?: 'confirmed' | 'statewide' | 'nationwide';
 }
 
-const { provider, rank, badge, showPlans = false, coverageStatus } = Astro.props;
-const minPrice = getMinPrice(provider);
+const { provider:legacyProvider, marketProvider, rank, badge, showPlans = false, coverageStatus } = Astro.props;
+const provider:any=marketProvider?toOriginalProvider(marketProvider):legacyProvider;
+if(!provider)throw Error('Provider card requires a provider');
+const minPrice = marketProvider?advertisedPrice(provider):getMinPrice(provider);
 const maxSpeed = getMaxSpeed(provider);
-const callForPricing = isCallForPricing(provider);
+const callForPricing = minPrice===null||isCallForPricing(provider);
+const planPrice=(plan:any)=>plan.promoPrice==null?'Check pricing':formatPrice(plan.promoPrice);
+const cardTerms=marketProvider?.offers.find((o:any)=>o.monthlyPrice===minPrice)?.priceNote;
 
 const badgeLabels: Record<string, string> = {
   'best-overall': 'Best Overall',
@@ -24,7 +30,7 @@ const badgeLabels: Record<string, string> = {
 
 <div class={`provider-card${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
 
-  {badge && (
+  {badge && !marketProvider && (
     <div class={`pc-badge pc-badge-${badge}`}>
       {badgeLabels[badge] ?? badge}
     </div>
@@ -34,13 +40,13 @@ const badgeLabels: Record<string, string> = {
   <div class="pc-col-logo">
     <a href={`/provider/${provider.slug}`} class="pc-logo-link" aria-label={`${provider.name} details`}>
       {provider.logo ? (
-        <img src={provider.logo} alt={`${provider.name} logo — ${provider.types.map(t => getTypeLabel(t)).join('/')} internet provider. Plans from ${formatPrice(minPrice)}/mo, speeds up to ${formatSpeed(maxSpeed)}. Compare plans and check availability at your address.`} width="160" height="80" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" />
+        <img src={provider.logo} alt={`${provider.name} logo`} width="160" height="80" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" />
       ) : (
         <div class="pc-logo-fallback">{provider.name.charAt(0)}</div>
       )}
     </a>
     {provider.isPartner && (
-      <span class="pc-recommended-chip">Recommended</span>
+      <span class="pc-recommended-chip">{marketProvider?"Service partner":"Recommended"}</span>
     )}
   </div>
 
@@ -48,7 +54,7 @@ const badgeLabels: Record<string, string> = {
   <div class="pc-col-info">
     <a href={`/provider/${provider.slug}`} class="pc-name">{provider.name}</a>
     {coverageStatus === 'confirmed' && (
-      <span class="pc-coverage-confirmed">&#10003; Confirmed in ZIP</span>
+      <span class="pc-coverage-confirmed">Reported in ZIP</span>
     )}
     {coverageStatus === 'statewide' && (
       <span class="pc-coverage-statewide">Statewide</span>
@@ -75,24 +81,27 @@ const badgeLabels: Record<string, string> = {
   <!-- Column 3: Metrics -->
   <div class="pc-col-metrics">
     <div class="pc-metric">
-      <div class="pc-metric-label">Plans Starting At</div>
+      <div class="pc-metric-label">{marketProvider?"Advertised from":"Plans Starting At"}</div>
       <div class="pc-metric-value">
         {callForPricing
           ? <strong style="font-size:var(--text-base);">Call for current offer!</strong>
           : <><strong>{formatPrice(minPrice)}</strong><span class="pc-metric-unit">/mo</span></>}
       </div>
+      {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
+      <div hidden>
+      </div>
     </div>
     <div class="pc-metric">
       <div class="pc-metric-label">Speeds Up To</div>
       <div class="pc-metric-value">
-        <strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span>
+        {maxSpeed>0?<><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">Check speeds</strong>}
       </div>
     </div>
   </div>
 
   <!-- Column 4: Actions -->
   <div class="pc-col-actions">
-    {provider.rating && (
+    {!marketProvider && !!provider.rating && (
       <div class="pc-rating">
         <div class="pc-rating-stars-row">
           <span class="pc-stars">{'★'.repeat(Math.floor(provider.rating))}<span class="pc-stars-empty">{'★'.repeat(5 - Math.floor(provider.rating))}</span></span>
@@ -142,20 +151,20 @@ const badgeLabels: Record<string, string> = {
     </div>
     <div class="pc-modal-body">
       {provider.plans.map((plan, i) => (
-        <div class={`pc-modal-plan ${i === Math.floor(provider.plans.length / 2) ? 'pc-modal-plan--featured' : ''}`}>
-          {i === Math.floor(provider.plans.length / 2) && (
+        <div class={`pc-modal-plan ${!marketProvider && i === Math.floor(provider.plans.length / 2) ? 'pc-modal-plan--featured' : ''}`}>
+          {!marketProvider && i === Math.floor(provider.plans.length / 2) && (
             <span class="badge badge-blue" style="font-size:0.6rem;margin-bottom:8px;">Most Popular</span>
           )}
           <div class="pc-modal-plan-name">{plan.name}</div>
           <div class="pc-modal-plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
           {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{plan.pricePrefix}</div>}
           <div class="pc-modal-plan-price">
-            {formatPrice(plan.promoPrice)}<span>/mo</span>
+            {planPrice(plan)}{plan.promoPrice!=null&&<span>/mo</span>}
           </div>
-          {plan.promoPrice < plan.price && (
+          {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
             <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-decoration:line-through;">Reg. {formatPrice(plan.price)}/mo</div>
           )}
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;">{plan.contract} contract · {plan.dataCap}</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;">{marketProvider?plan.priceNote:`${plan.contract} contract · ${plan.dataCap}`}</div>
           <ul class="pc-modal-plan-features">
             {plan.features.slice(0, 3).map(f => <li>{f}</li>)}
           </ul>
@@ -166,7 +175,7 @@ const badgeLabels: Record<string, string> = {
       ))}
     </div>
     <div class="pc-modal-footer">
-      <a href={`/provider/${provider.slug}`} style="font-size:var(--text-sm);color:var(--brand-blue);">See full {provider.name} review &rarr;</a>
+      <a href={`/provider/${provider.slug}`} style="font-size:var(--text-sm);color:var(--brand-blue);">Explore {provider.name} internet &rarr;</a>
     </div>
   </div>
 </div>
@@ -174,24 +183,24 @@ const badgeLabels: Record<string, string> = {
 {showPlans && (
   <div class="grid grid-3" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
     {provider.plans.map((plan, i) => (
-      <div class={`plan-card ${i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
+      <div class={`plan-card ${!marketProvider && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
         <div class="plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
         <div class="plan-speed-unit">download speed</div>
         {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
         <div class="plan-price">
-          {formatPrice(plan.promoPrice)} <span>/mo</span>
+          {planPrice(plan)} {plan.promoPrice!=null&&<span>/mo</span>}
         </div>
-        {plan.promoPrice < plan.price && (
+        {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
           <div class="plan-original-price">Reg. {formatPrice(plan.price)}/mo</div>
         )}
         <div style="margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--text-tertiary);">
-          {plan.contract} contract · {plan.dataCap} data
+          {marketProvider?plan.priceNote:`${plan.contract} contract · ${plan.dataCap} data`}
         </div>
         <ul class="plan-features">
           {plan.features.map(f => <li>{f}</li>)}
         </ul>
-        <a href="#get-connected" class="btn btn-cta w-full" style="margin-top: var(--space-lg);" data-signup-provider={provider.slug}>
+        <a href="#get-connected" class="btn btn-cta w-full" style="margin-top: var(--space-lg);" data-signup-provider={provider.slug} data-signup-plan={plan.name}>
           Get Connected
         </a>
       </div>

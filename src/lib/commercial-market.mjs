@@ -58,3 +58,14 @@ export function listNeighborhoodResearchRoutes(){return Object.keys(data.area);}
 // Editorial evidence stays build-only; never directly render the raw notes or identifiers.
 let editorial;
 export function getCityEditorialEvidence(path){editorial??=load('city-editorial-evidence.json.gz');return editorial[String(path).replace(/\/$/,'')]??null;}
+
+// National editorial offers are advertised guide prices, not a quote for a ZIP or address.
+// Limited market specials are excluded until their applicability is established.
+export function getNationalAdvertisedMarket(){
+  const masks=new Map();
+  for(const row of Object.values(data.zip))for(const [i,mask] of row[2])masks.set(i,(masks.get(i)||0)|mask);
+  return data.catalog.map((p,i)=>{
+    const offers=p.plans.filter(x=>!x.limited).map(x=>({...offer(p,x,p.slug==='spectrum'||p.slug==='xfinity'?null:'fiber',true),priceNote:p.terms+' Confirm the plan, price and eligibility at your service address.'}));
+    return {...identity(p),technologies:tech(masks.get(i)||0),offers,startingPrice:offers.length?Math.min(...offers.map(x=>x.monthlyPrice)):null,availabilityNote:'Advertised rates vary by location and eligibility.',checkout:{provider:p.slug,plan:null}};
+  });
+}

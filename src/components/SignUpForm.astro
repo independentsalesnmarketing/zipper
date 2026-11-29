@@ -10,23 +10,41 @@
  *
  * Triggers: data-signup-modal, data-signup-provider="slug"
  */
-import { nationalProviders } from '@lib/national-market.mjs';
+import { providers } from '@lib/providers';
 
 interface Props {
   providerSlug?: string;
-  marketProviders?: any[];
 }
-const { providerSlug, marketProviders } = Astro.props;
+const { providerSlug } = Astro.props;
 
 // Serialize partner data for client-side use
-const catalog=marketProviders ?? nationalProviders();
-const partnerData=catalog.map((p:any)=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map((o:any)=>({name:o.name,speed:o.downloadMbps,uploadSpeed:0,price:o.monthlyPrice,regularPrice:null,contract:'Confirm with provider',dataCap:'Confirm with provider',features:[],priceNote:o.priceNote}))}));
-const allProviderNames:Record<string,string>=Object.fromEntries(nationalProviders().map(p=>[p.slug,p.name]));
+const partnerData = providers
+  .filter(p => p.isPartner)
+  .map(p => ({
+
+    slug: p.slug,
+    name: p.name,
+    logo: p.logo,
+    plans: p.plans.map(pl => ({
+      name: pl.name,
+      speed: pl.speed,
+      uploadSpeed: pl.uploadSpeed,
+      price: pl.promoPrice || pl.price,
+      regularPrice: pl.price,
+      contract: pl.contract,
+      dataCap: pl.dataCap,
+      features: pl.features.slice(0, 3),
+    })),
+  }));
+
+// Slim slug→name lookup for all providers (used to label non-partner requests)
+const allProviderNames: Record<string, string> = {};
+for (const p of providers) allProviderNames[p.slug] = p.name;
 ---
 
 <!-- Sign-Up Modal Overlay -->
 <a id="get-connected" aria-hidden="true" style="position:absolute;visibility:hidden;"></a>
-<div class="su-overlay" id="signup-modal" data-market-scoped={marketProviders!==undefined?"true":"false"} data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
+<div class="su-overlay" id="signup-modal" data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
   <div class="su-modal" id="su-modal-inner">
     <button class="su-close" id="su-close" aria-label="Close">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -72,7 +90,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries(nationalProvider
           <div class="su-select-wrap">
             <select id="su-provider" name="provider" class="su-select" required>
               <option value="">Choose a provider...</option>
-              {partnerData.map(p => (
+              {providers.filter(p => p.isPartner).map(p => (
                 <option value={p.slug} selected={providerSlug === p.slug}>{p.name}</option>
               ))}
               <option value="other">Other / Not sure yet</option>
@@ -1526,13 +1544,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Partner data from server
-  interface PartnerPlan { name: string; speed: number; uploadSpeed: number; price: number|null; regularPrice: number|null; contract: string; dataCap: string; features: string[]; priceNote?: string; }
+  interface PartnerPlan { name: string; speed: number; uploadSpeed: number; price: number; regularPrice: number; contract: string; dataCap: string; features: string[]; }
   interface PartnerInfo { slug: string; name: string; logo: string | null; plans: PartnerPlan[]; }
-  const defaultPartners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
-  let partners: PartnerInfo[] = defaultPartners;
-  const marketScoped = true;
+  const partners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
   const allProviders: Record<string, string> = JSON.parse(modal.dataset.allProviders || '{}');
-  let partnerSlugs = new Set(partners.map(p => p.slug));
+  const partnerSlugs = new Set(partners.map(p => p.slug));
 
   // Generic speed-tier plans shown for non-partner providers (no prices — address verification needed first)
   const GENERIC_PLANS = [
@@ -1904,17 +1920,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const speed = parseInt(opt.dataset.speed || '0');
     const upload = parseInt(opt.dataset.uploadSpeed || '0');
-    const price = parseFloat(opt.dataset.price || 'NaN');
+    const price = parseFloat(opt.dataset.price || '0');
     const regPrice = parseFloat(opt.dataset.regularPrice || '0');
     const contract = opt.dataset.contract || 'N/A';
     const dataCap = opt.dataset.dataCap || 'N/A';
     const features = (opt.dataset.features || '').split('|').filter(Boolean);
 
     const speedLabel = formatBandwidth(speed);
-    const uploadLabel = upload > 0 ? formatBandwidth(upload) : 'Confirm with provider';
+    const uploadLabel = formatBandwidth(upload);
     const savings = regPrice - price;
 
-    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">${Number.isFinite(price)&&price>0?String.fromCharCode(36)+price.toFixed(2)+'<small>/mo</small>':'Check pricing'}</span></div>`;
+    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">$${price.toFixed(2)}<small>/mo</small></span></div>`;
     if (savings > 0) {
       html += `<div class="su-pd-savings">Save $${savings.toFixed(0)}/mo off regular $${regPrice.toFixed(0)}/mo</div>`;
     }
@@ -1928,7 +1944,6 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `<div class="su-pd-tags">${features.map(f => `<span class="su-pd-tag">✓ ${f}</span>`).join('')}</div>`;
     }
     planDetailsEl.innerHTML = html;
-    if(opt.dataset.priceNote){const note=document.createElement('p');note.className='su-pd-note';note.textContent=opt.dataset.priceNote;planDetailsEl.appendChild(note);}
     planDetailsEl.style.display = '';
   }
 
@@ -2011,17 +2026,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const options = Array.from(planSelect.options || []);
     const exact = options.find(o => o.value.trim().toLowerCase() === target);
     const partial = options.find(o => o.value.trim().toLowerCase().includes(target) || target.includes(o.value.trim().toLowerCase()));
-    const chosen = marketScoped ? exact : exact || partial;
+    const chosen = exact || partial;
     if (chosen) {
       selectPlanValue(chosen.value);
     }
   }
 
-  function openModal(providerSlug?: string, planName?: string, catalog?: string) {
-    partners=defaultPartners;
-    if(catalog){try{const rows=JSON.parse(catalog);if(Array.isArray(rows))partners=rows.filter(p=>Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:allProviders[p.slug],logo:p.logo,plans:p.offers.map((o:any)=>({name:o.name,speed:o.downloadMbps,uploadSpeed:0,price:o.monthlyPrice,regularPrice:null,contract:'Confirm with provider',dataCap:'Confirm with provider',features:[],priceNote:o.priceNote}))}));}catch{partners=[];}}
-    partnerSlugs=new Set(partners.map(p=>p.slug));
-    providerSelect.replaceChildren(new Option('Choose a provider',''),...partners.map(p=>new Option(p.name,p.slug)),new Option('Other / not sure','other'));
+  function openModal(providerSlug?: string, planName?: string) {
     resetFormState();
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -2097,18 +2108,17 @@ document.addEventListener('DOMContentLoaded', () => {
       partner.plans.forEach(pl => {
         const opt = document.createElement('option');
         opt.value = pl.name;
-        opt.textContent = marketScoped ? pl.name : formatPlanOptionLabel(pl.name, pl.speed);
+        opt.textContent = formatPlanOptionLabel(pl.name, pl.speed);
         opt.dataset.speed = String(pl.speed);
         opt.dataset.uploadSpeed = String(pl.uploadSpeed);
-        if (pl.price != null) opt.dataset.price = String(pl.price);
-        if (pl.regularPrice != null) opt.dataset.regularPrice = String(pl.regularPrice);
-        if (pl.priceNote) opt.dataset.priceNote = pl.priceNote;
+        opt.dataset.price = String(pl.price);
+        opt.dataset.regularPrice = String(pl.regularPrice);
         opt.dataset.contract = pl.contract;
         opt.dataset.dataCap = pl.dataCap;
         opt.dataset.features = pl.features.join('|');
         planSelect.appendChild(opt);
       });
-      planField.style.display = partner.plans.length ? '' : 'none';
+      planField.style.display = '';
       resetPlanSelection();
       renderPlanMenu();
     } else {
@@ -2173,7 +2183,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : `<span class="su-rev-logo-initial">${(partner?.name || provName || '?').charAt(0)}</span>`;
 
     const priceHtml = planPrice
-      ? `<div class="su-rev-price">$${planPrice.toFixed(2)}<small>/mo</small></div><div class="su-rev-order-label">Advertised rate; confirm at your address</div>`
+      ? `<div class="su-rev-price">$${planPrice.toFixed(0)}<small>/mo</small></div><div class="su-rev-order-label">Starting price</div>`
       : '';
 
     function fmtDate(d: string) {
@@ -2525,7 +2535,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     const slug = target.dataset.signupProvider || '';
     const plan = target.dataset.signupPlan || '';
-    openModal(slug || undefined, plan || undefined, target.dataset.marketCatalog);
+    openModal(slug || undefined, plan || undefined);
   });
 
   // Close handlers

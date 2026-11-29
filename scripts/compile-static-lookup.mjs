@@ -11,7 +11,7 @@ function addName(name,state,zips){const n=key(name);if(!n||!zips.length)return;c
 const stateCounts=ids.map(()=>({})), stateZips=ids.map(()=>new Map());
 for(const zip of listZipCodes()){
  const m=getZipMarket(zip),prefix=zip.slice(0,3),sh=shards.get(prefix)||{};
- sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPrice===null?null:p.offers.find(x=>x.monthlyPrice===p.startingPrice)?.priceNote??null,p.offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology])];})];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
+ sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPrice===null?null:p.offers.find(x=>x.monthlyPrice===p.startingPrice)?.priceNote??null];})];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
 }
 // Include named cities and neighborhood ZIP associations only where the adapter has evidence.
 for(const path of listCityRoutes()){const m=getCityMarket(path);if(m)addName(m.name,m.state,m.zips);}

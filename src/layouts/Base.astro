@@ -15,18 +15,16 @@ interface Props {
   noindex?: boolean;
   noSuffix?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
-  marketProviders?: any[];
 }
 
 const {
   title,
-  description = 'Compare fiber and cable internet options by ZIP code. Check pricing and service availability at your address.',
+  description = 'Find every internet provider at your address — fiber, cable, 5G, and wireless plans. See the cheapest home internet options available near you right now.',
   canonical,
   ogImage = '/OG-Image.png',
   noindex = false,
   noSuffix = true,
   schema,
-  marketProviders,
 } = Astro.props;
 
 const siteName = 'Internet 4 ALL';
@@ -140,7 +138,7 @@ const schemas = schema
   <Footer />
   <Assistant />
   <ConversionBoost />
-  <SignUpForm marketProviders={marketProviders} />
+  <SignUpForm />
 
   <!-- Scroll reveal observer -->
   <script>

@@ -1,8 +1,5 @@
 name: Internet4All isolated build verification
 on:
-  push:
-    branches:
-      - internet4all-relaunch-2026-11-29
   workflow_dispatch:
 permissions:
   contents: read

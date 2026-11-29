@@ -1,0 +1,37 @@
+name: Internet4All isolated build verification
+on:
+  push:
+    branches:
+      - internet4all-relaunch-2026-11-29
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: internet4all-relaunch-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/internet4all-relaunch-2026-11-29'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Generate static lookup and maps
+        run: node scripts/compile-static-lookup.mjs
+      - name: Run commercial, geographic and static regression tests
+        run: node --test tests/commercial-market.test.mjs tests/geographic-routes.test.mjs tests/static-market.test.mjs
+      - name: Compile complete Astro site and run existing sitemap postbuild
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+      - name: Summarize build output
+        run: |
+          test -d dist
+          printf 'HTML files: '
+          find dist -type f -name '*.html' | wc -l
+          du -sh dist

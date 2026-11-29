@@ -27,7 +27,7 @@ const max=p.offers.length?Math.max(...p.offers.map((o:any)=>o.downloadMbps)):nul
   </div>
   <div class="pc-col-actions">
     <a href="#get-connected" class="pc-btn-primary" data-signup-provider={p.checkout.provider} data-event="provider-signup" data-event-category="conversion" data-event-label={'signup-'+p.slug}>Check availability</a>
-    {p.offers.length>0&&<a class="pc-btn-secondary" href={'#plans-'+p.slug}>View plans</a>}
+    {p.offers.length>0&&<a class="pc-btn-secondary" data-market-plans={p.slug} href={'#plans-'+p.slug}>View plans</a>}
   </div>
 </div>
 {p.offers.length>0&&<details class="market-plans card" id={'plans-'+p.slug}>
@@ -697,3 +697,7 @@ const max=p.offers.length?Math.max(...p.offers.map((o:any)=>o.downloadMbps)):nul
   .pc-btn-secondary{text-align:center;text-decoration:none}
   .pc-col-metrics,.pc-col-info,.pc-col-actions{min-width:0}
 </style>
+
+<script>
+ document.addEventListener('click',e=>{const link=(e.target as Element)?.closest<HTMLAnchorElement>('[data-market-plans]');if(!link)return;const panel=document.getElementById('plans-'+link.dataset.marketPlans) as HTMLDetailsElement|null;if(panel)panel.open=true;});
+</script>

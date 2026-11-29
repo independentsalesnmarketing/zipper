@@ -1,7 +1,8 @@
 /** Build-time route registry. Internal evidence is not browser data or a live sitemap. */
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-const load = name => JSON.parse(gunzipSync(readFileSync(new URL('../data/geography/'+name,import.meta.url))));
+import {resolve} from 'node:path';
+const load = name => {let bytes;try{bytes=readFileSync(resolve(process.cwd(),'src/data/geography',name));}catch(e){if(e.code!=='ENOENT')throw e;bytes=readFileSync(new URL('../data/geography/'+name,import.meta.url));}return JSON.parse(gunzipSync(bytes));};
 const registry=load('route-manifest.json.gz');
 const postal=load('postal-roles.json.gz');
 const normalize = path => typeof path==='string' ? (path.replace(/\/+$/,'')||'/') : '';

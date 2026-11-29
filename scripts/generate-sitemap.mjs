@@ -321,9 +321,7 @@ if (uniquePages.length <= MAX_URLS_PER_SITEMAP) {
 }
 
 // Update robots.txt in dist.
-// The Disallow rules are not optional: /api/broadband is a proxy to a metered
-// BroadbandMap plan, so crawling it spends real money. Keep them in sync with
-// public/robots.txt, and never reduce this to a bare "Allow: /".
+// Preserve existing robots rules until the SEO reconciliation phase.
 const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/

@@ -320,7 +320,7 @@
   const doZipSearch = () => {
     const zip = zipInput?.value.trim() ?? '';
     if (/^\d{5}$/.test(zip)) {
-      window.location.href = `/zip/${zip}`;
+      window.location.href = `/check-availability?zip=${zip}`;
     } else if (zipInput) {
       zipInput.style.borderColor = 'var(--brand-red)';
       zipInput.focus();

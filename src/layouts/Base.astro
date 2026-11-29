@@ -5,7 +5,6 @@ import Footer from '@components/Footer.astro';
 import Assistant from '@components/Assistant.astro';
 import ConversionBoost from '@components/ConversionBoost.astro';
 import SignUpForm from '@components/SignUpForm.astro';
-import GeoNudge from '@components/GeoNudge.astro';
 import { generateWebsiteSchema, generateOrganizationSchema } from '@lib/utils';
 
 interface Props {
@@ -96,9 +95,6 @@ const schemas = schema
       ['click','scroll','keydown','touchstart','mousemove'].forEach(function(e) {
         document.addEventListener(e, loadGA, { once: true, passive: true });
       });
-      window.addEventListener('load', function() {
-        setTimeout(loadGA, 3000);
-      });
     })();
   </script>
 
@@ -143,7 +139,6 @@ const schemas = schema
   <Assistant />
   <ConversionBoost />
   <SignUpForm />
-  <GeoNudge />
 
   <!-- Scroll reveal observer -->
   <script>

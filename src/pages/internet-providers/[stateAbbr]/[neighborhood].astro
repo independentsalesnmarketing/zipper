@@ -1139,32 +1139,12 @@ const meta = buildNeighborhoodMeta(`/internet-providers/${nhData.st.toLowerCase(
       e.preventDefault();
       const zip = input.value.trim();
       if (/^\d{5}$/.test(zip)) {
-        window.location.href = `/internet-providers/zip/${zip}`;
+        window.location.href = `/check-availability?zip=${zip}`;
       }
     });
   }
   handleZipSearch('zip-search-form-bottom', 'zip-input-bottom');
   handleZipSearch('zip-search-form-cta', 'zip-input-cta');
-
-  // If page was opened with ?zip=XXXXX, rerun ProviderSearch with that ZIP so
-  // neighborhood page uses the same live BroadbandMap flow as ZIP pages.
-  function runSelectedZipSearch() {
-    const ps = (window as any).psGeocode;
-    if (!ps || !ps.geocodeZip || !ps.runSearch || !ps.locals || !ps.container) return false;
-    ps.geocodeZip(selectedZip).then((geo: any) => {
-      if (!geo) return;
-      const loc = `ZIP ${selectedZip}` + (geo.city ? ` — ${geo.city}, ${geo.state}` : '');
-      ps.runSearch(geo.lat, geo.lng, loc, ps.locals, ps.container);
-    });
-    return true;
-  }
-  if (selectedZip !== defaultZip) {
-    let tries = 0;
-    const t = setInterval(() => {
-      tries++;
-      if (runSelectedZipSearch() || tries > 30) clearInterval(t);
-    }, 150);
-  }
 
   // Reveal on scroll
   const obs = new IntersectionObserver((entries) => {

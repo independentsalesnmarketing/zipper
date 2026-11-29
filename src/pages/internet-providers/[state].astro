@@ -993,7 +993,7 @@ const meta = buildStateMeta(`/internet-providers/${stateData.slug}`, stateData.n
         const zip = input.value.trim();
         if (/^\d{5}$/.test(zip)) {
           if (typeof window.showPageLoader === 'function') window.showPageLoader('Finding providers in ' + zip + '…');
-          window.location.href = `/internet-providers/zip/${zip}`;
+          window.location.href = `/check-availability?zip=${zip}`;
         }
       });
     }

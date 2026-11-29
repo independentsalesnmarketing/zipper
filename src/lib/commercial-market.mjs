@@ -1,7 +1,13 @@
 /** Build-time adapter. Never import into a browser script or copy its input data into public/. */
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-const load = name => JSON.parse(gunzipSync(readFileSync(new URL('../data/commercial/'+name,import.meta.url))).toString('utf8'));
+import {resolve} from 'node:path';
+const load = name => {
+  // Astro may bundle this server-only module during static generation; source data stays in the project root.
+  let bytes;try {bytes=readFileSync(resolve(process.cwd(),'src/data/commercial',name));}
+  catch(e){if(e.code!=='ENOENT')throw e;bytes=readFileSync(new URL('../data/commercial/'+name,import.meta.url));}
+  return JSON.parse(gunzipSync(bytes).toString('utf8'));
+};
 const data=load('market-input.json.gz');
 const bySlug=new Map(data.catalog.map((p,i)=>[p.slug,i]));
 const stateZips=new Map();

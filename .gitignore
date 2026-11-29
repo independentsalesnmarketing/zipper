@@ -42,3 +42,7 @@ test-*.mjs
 
 # Local Netlify folder
 .netlify
+
+# Generated static market and map assets
+/public/data/markets/
+/public/maps/markets/

@@ -14,11 +14,12 @@ import { providers } from '@lib/providers';
 
 interface Props {
   providerSlug?: string;
+  marketProviders?: any[];
 }
-const { providerSlug } = Astro.props;
+const { providerSlug, marketProviders } = Astro.props;
 
 // Serialize partner data for client-side use
-const partnerData = providers
+const partnerData = marketProviders !== undefined ? marketProviders.map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map((o:any)=>({name:o.name,speed:o.downloadMbps,uploadSpeed:0,price:o.monthlyPrice,regularPrice:null,contract:'Confirm with provider',dataCap:'Confirm with provider',features:[],priceNote:o.priceNote}))})) : providers
   .filter(p => p.isPartner)
   .map(p => ({
 
@@ -40,11 +41,12 @@ const partnerData = providers
 // Slim slug→name lookup for all providers (used to label non-partner requests)
 const allProviderNames: Record<string, string> = {};
 for (const p of providers) allProviderNames[p.slug] = p.name;
+for (const p of partnerData) allProviderNames[p.slug] = p.name;
 ---
 
 <!-- Sign-Up Modal Overlay -->
 <a id="get-connected" aria-hidden="true" style="position:absolute;visibility:hidden;"></a>
-<div class="su-overlay" id="signup-modal" data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
+<div class="su-overlay" id="signup-modal" data-market-scoped={marketProviders!==undefined?"true":"false"} data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
   <div class="su-modal" id="su-modal-inner">
     <button class="su-close" id="su-close" aria-label="Close">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -90,7 +92,7 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
           <div class="su-select-wrap">
             <select id="su-provider" name="provider" class="su-select" required>
               <option value="">Choose a provider...</option>
-              {providers.filter(p => p.isPartner).map(p => (
+              {partnerData.map(p => (
                 <option value={p.slug} selected={providerSlug === p.slug}>{p.name}</option>
               ))}
               <option value="other">Other / Not sure yet</option>
@@ -1544,9 +1546,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Partner data from server
-  interface PartnerPlan { name: string; speed: number; uploadSpeed: number; price: number; regularPrice: number; contract: string; dataCap: string; features: string[]; }
+  interface PartnerPlan { name: string; speed: number; uploadSpeed: number; price: number|null; regularPrice: number|null; contract: string; dataCap: string; features: string[]; priceNote?: string; }
   interface PartnerInfo { slug: string; name: string; logo: string | null; plans: PartnerPlan[]; }
   const partners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
+  const marketScoped = modal.dataset.marketScoped === 'true';
   const allProviders: Record<string, string> = JSON.parse(modal.dataset.allProviders || '{}');
   const partnerSlugs = new Set(partners.map(p => p.slug));
 
@@ -1920,7 +1923,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const speed = parseInt(opt.dataset.speed || '0');
     const upload = parseInt(opt.dataset.uploadSpeed || '0');
-    const price = parseFloat(opt.dataset.price || '0');
+    const price = parseFloat(opt.dataset.price || 'NaN');
     const regPrice = parseFloat(opt.dataset.regularPrice || '0');
     const contract = opt.dataset.contract || 'N/A';
     const dataCap = opt.dataset.dataCap || 'N/A';
@@ -1930,7 +1933,623 @@ document.addEventListener('DOMContentLoaded', () => {
     const uploadLabel = formatBandwidth(upload);
     const savings = regPrice - price;
 
-    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">$${price.toFixed(2)}<small>/mo</small></span></div>`;
+    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">${Number.isFinite(price)&&price>0?'</div>`;
+    if (savings > 0) {
+      html += `<div class="su-pd-savings">Save $${savings.toFixed(0)}/mo off regular $${regPrice.toFixed(0)}/mo</div>`;
+    }
+    html += `<div class="su-pd-grid">`;
+    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">⬇</div><div class="su-pd-cell-label">Download</div><div class="su-pd-cell-val">${speedLabel}</div></div>`;
+    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">⬆</div><div class="su-pd-cell-label">Upload</div><div class="su-pd-cell-val">${uploadLabel}</div></div>`;
+    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📋</div><div class="su-pd-cell-label">Contract</div><div class="su-pd-cell-val">${contract}</div></div>`;
+    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📊</div><div class="su-pd-cell-label">Data Cap</div><div class="su-pd-cell-val">${dataCap}</div></div>`;
+    html += `</div>`;
+    if (features.length) {
+      html += `<div class="su-pd-tags">${features.map(f => `<span class="su-pd-tag">✓ ${f}</span>`).join('')}</div>`;
+    }
+    planDetailsEl.innerHTML = html;
+    if(opt.dataset.priceNote){const note=document.createElement('p');note.className='su-pd-note';note.textContent=opt.dataset.priceNote;planDetailsEl.appendChild(note);}
+    planDetailsEl.style.display = '';
+  }
+
+  function closePlanMenu() {
+    planPicker?.classList.remove('open');
+    planTrigger?.setAttribute('aria-expanded', 'false');
+  }
+
+  function selectPlanValue(value: string) {
+    planSelect.value = value;
+    planSelect.dispatchEvent(new Event('change'));
+    closePlanMenu();
+  }
+
+  function renderPlanMenu() {
+    if (!planMenu || !planTrigger || !planTriggerText) return;
+    const options = Array.from(planSelect.options || []).filter(o => o.value);
+    if (!options.length) {
+      planMenu.innerHTML = '';
+      planTriggerText.textContent = 'Choose a plan...';
+      planTrigger.disabled = true;
+      closePlanMenu();
+      return;
+    }
+
+    planTrigger.disabled = false;
+    planMenu.innerHTML = options.map((o, i) => {
+      const selected = o.value === planSelect.value;
+      const check = selected ? '<span aria-hidden="true">✓</span>' : '';
+      return `<button type="button" class="su-plan-option${selected ? ' selected' : ''}" data-plan-index="${i}" role="option" aria-selected="${selected ? 'true' : 'false'}"><span>${o.textContent || ''}</span>${check}</button>`;
+    }).join('');
+  }
+
+  planSelect.addEventListener('change', () => {
+    const opt = planSelect.options[planSelect.selectedIndex];
+    updatePlanDetails(opt as HTMLOptionElement);
+    if (planTriggerText) {
+      planTriggerText.textContent = planSelect.value ? (opt?.textContent || planSelect.value) : 'Choose a plan...';
+    }
+    renderPlanMenu();
+    setFieldError(planTrigger, !planSelect.value && planField.style.display !== 'none');
+    if (planSelect.value) hideFieldErrorMessage(planTrigger);
+    refreshButtonStates();
+    // Auto-scroll to very bottom of modal so user sees the enabled Next button
+    if (planSelect.value) {
+      setTimeout(() => {
+        modalInner?.scrollTo({ top: modalInner.scrollHeight, behavior: 'smooth' });
+      }, 180);
+    }
+  });
+
+  planTrigger?.addEventListener('click', () => {
+    if (planTrigger.disabled) return;
+    const isOpen = planPicker.classList.toggle('open');
+    planTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  planMenu?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.su-plan-option') as HTMLButtonElement | null;
+    if (!btn) return;
+    const idx = Number(btn.dataset.planIndex);
+    const options = Array.from(planSelect.options || []).filter(o => o.value);
+    const target = options[idx];
+    if (!target) return;
+    selectPlanValue(target.value);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!planPicker?.contains(e.target as Node)) closePlanMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePlanMenu();
+  });
+
+  function selectPlan(planName?: string) {
+    if (!planName) return;
+    const target = planName.trim().toLowerCase();
+    if (!target) return;
+    const options = Array.from(planSelect.options || []);
+    const exact = options.find(o => o.value.trim().toLowerCase() === target);
+    const partial = options.find(o => o.value.trim().toLowerCase().includes(target) || target.includes(o.value.trim().toLowerCase()));
+    const chosen = marketScoped ? exact : exact || partial;
+    if (chosen) {
+      selectPlanValue(chosen.value);
+    }
+  }
+
+  function openModal(providerSlug?: string, planName?: string) {
+    resetFormState();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (providerSlug) {
+      if (partnerSlugs.has(providerSlug)) {
+        // Partner — preselect in dropdown, clear non-partner context
+        providerSelect.value = providerSlug;
+        updateProviderUI(providerSlug);
+        selectPlan(planName);
+        reqProviderInput.value = '';
+        reqProviderSlugInput.value = '';
+        lockedProviderCard.style.display = 'none';
+        providerField.style.display = '';
+      } else {
+        // Non-partner — hide dropdown entirely, show locked provider card
+        const providerName = allProviders[providerSlug] || providerSlug;
+        reqProviderInput.value = providerName;
+        reqProviderSlugInput.value = providerSlug;
+        // Build locked card
+        const initial = providerName.charAt(0).toUpperCase();
+        lockedProviderCard.innerHTML = `
+          <div class="su-lp-avatar">${initial}</div>
+          <div class="su-lp-info">
+            <div class="su-lp-eyebrow">Selected Provider</div>
+            <div class="su-lp-name">${providerName}</div>
+            <div class="su-lp-note">✓ We'll confirm availability &amp; options at your address</div>
+          </div>
+          <div class="su-lp-check">✓</div>`;
+        lockedProviderCard.style.display = 'flex';
+        providerField.style.display = 'none';
+        // Update modal header to reflect the chosen provider
+        logoRow.style.display = 'none';
+        defaultHeader.style.display = '';
+        titleEl.textContent = `Sign Up for ${providerName}`;
+        subtitleEl.textContent = "Fill in your details and we'll get you the best internet option at your address. No obligation, 100% free.";
+        // Set dropdown to 'other' silently — backend gets 'Other / Not sure yet', requested_provider captures the real intent
+        providerSelect.value = 'other';
+        // Populate plan picker with generic speed-tier options
+        planSelect.innerHTML = '<option value="">Choose a plan...</option>';
+        GENERIC_PLANS.forEach(pl => {
+          const opt = document.createElement('option');
+          opt.value = pl.value;
+          opt.textContent = pl.label;
+          planSelect.appendChild(opt);
+        });
+        planField.style.display = '';
+        resetPlanSelection();
+        renderPlanMenu();
+      }
+    }
+    goToStep(1);
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    closePlanMenu();
+  }
+
+  function updateProviderUI(slug: string) {
+    const partner = partners.find(p => p.slug === slug);
+    if (partner && partner.logo) {
+      logoRow.style.display = 'flex';
+      defaultHeader.style.display = 'none';
+      providerLogo.src = partner.logo;
+      providerLogo.alt = partner.name;
+      titleEl.textContent = `Sign Up for ${partner.name}`;
+      subtitleEl.textContent = `Complete the form to get started with ${partner.name}. We'll handle the rest.`;
+      modalInner.classList.add('su-branded');
+
+      // Populate plans
+      planSelect.innerHTML = '<option value="">Choose a plan...</option>';
+      partner.plans.forEach(pl => {
+        const opt = document.createElement('option');
+        opt.value = pl.name;
+        opt.textContent = marketScoped ? pl.name : formatPlanOptionLabel(pl.name, pl.speed);
+        opt.dataset.speed = String(pl.speed);
+        opt.dataset.uploadSpeed = String(pl.uploadSpeed);
+        if (pl.price != null) opt.dataset.price = String(pl.price);
+        if (pl.regularPrice != null) opt.dataset.regularPrice = String(pl.regularPrice);
+        if (pl.priceNote) opt.dataset.priceNote = pl.priceNote;
+        opt.dataset.contract = pl.contract;
+        opt.dataset.dataCap = pl.dataCap;
+        opt.dataset.features = pl.features.join('|');
+        planSelect.appendChild(opt);
+      });
+      planField.style.display = partner.plans.length ? '' : 'none';
+      resetPlanSelection();
+      renderPlanMenu();
+    } else {
+      logoRow.style.display = 'none';
+      defaultHeader.style.display = '';
+      titleEl.textContent = 'Get Connected — Quick Sign Up';
+      subtitleEl.textContent = "Fill in your details and we'll get you the best internet deal. No obligation, 100% free.";
+      modalInner.classList.remove('su-branded');
+      planField.style.display = 'none';
+      planSelect.innerHTML = '<option value="">Choose a plan...</option>';
+      resetPlanSelection();
+      renderPlanMenu();
+      closePlanMenu();
+    }
+  }
+
+  function goToStep(step: number) {
+    currentStep = step;
+    // Toggle pages
+    form.querySelectorAll('.su-page').forEach(p => {
+      (p as HTMLElement).style.display = (p as HTMLElement).dataset.page === String(step) ? '' : 'none';
+    });
+    // Update step indicators
+    document.querySelectorAll('.su-step').forEach(s => {
+      const sNum = parseInt((s as HTMLElement).dataset.step || '0');
+      s.classList.toggle('active', sNum === step);
+      s.classList.toggle('completed', sNum < step);
+    });
+    // Show/hide form vs success
+    form.style.display = step <= totalSteps ? '' : 'none';
+    successEl.style.display = step > totalSteps ? '' : 'none';
+    document.getElementById('su-steps')!.style.display = step <= totalSteps ? '' : 'none';
+    if (modalInner) {
+      modalInner.scrollTo({ top: 0, behavior: 'smooth' });
+      modalInner.scrollTop = 0;
+    }
+  }
+
+  function buildReview() {
+    const data = new FormData(form);
+    const provName = (providerSelect.options[providerSelect.selectedIndex]?.text || '').split(' — ')[0];
+    const planName = (data.get('plan') as string) || 'Best Available';
+    const situation = (document.getElementById('su-need') as HTMLSelectElement).options[(document.getElementById('su-need') as HTMLSelectElement).selectedIndex]?.text || '';
+    const firstName = (data.get('first_name') as string) || '';
+    const lastName  = (data.get('last_name') as string) || '';
+    const phone     = (data.get('phone') as string) || '';
+    const address   = (data.get('address') as string) || '';
+    const city      = (data.get('city') as string) || '';
+    const state     = (data.get('state') as string) || '';
+    const zip       = (data.get('zip') as string) || '';
+    const email     = (data.get('email') as string) || '';
+    const dob       = (data.get('dob') as string) || '';
+    const installDate = (data.get('install_date') as string) || '';
+    const fullAddress = [address, [city, state].filter(Boolean).join(', '), zip].filter(Boolean).join(', ').replace(', ,', ',');
+
+    const partner = partners.find(p => p.slug === providerSelect.value);
+    const selectedPlanOption = planSelect.options[planSelect.selectedIndex];
+    const planPrice = selectedPlanOption?.dataset?.price ? parseFloat(selectedPlanOption.dataset.price) : null;
+
+    const logoHtml = partner?.logo
+      ? `<img src="${partner.logo}" alt="${partner.name}" />`
+      : `<span class="su-rev-logo-initial">${(partner?.name || provName || '?').charAt(0)}</span>`;
+
+    const priceHtml = planPrice
+      ? `<div class="su-rev-price">$${planPrice.toFixed(2)}<small>/mo</small></div><div class="su-rev-order-label">Advertised rate; confirm at your address</div>`
+      : '';
+
+    function fmtDate(d: string) {
+      if (!d) return '';
+      const parts = d.split('-');
+      if (parts.length !== 3) return d;
+      return `${parts[1]}/${parts[2]}/${parts[0]}`;
+    }
+
+    let html = `
+      <div class="su-rev-head">
+        <div class="su-rev-logo-wrap">${logoHtml}</div>
+        <div class="su-rev-head-info">
+          <div class="su-rev-prov-name">${provName || 'Provider'}</div>
+          <span class="su-rev-plan-badge">${planName}</span>
+        </div>
+        ${priceHtml ? `<div class="su-rev-price-block">${priceHtml}</div>` : ''}
+      </div>
+      <div class="su-rev-body">
+        <div class="su-rev-section">
+          <div class="su-rev-section-title">👤 Your Details</div>
+          ${firstName || lastName ? `<div class="su-rev-row"><span class="su-rev-label">Name</span><span class="su-rev-val">${firstName} ${lastName}</span></div>` : ''}
+          ${phone ? `<div class="su-rev-row"><span class="su-rev-label">Phone</span><span class="su-rev-val">${phone}</span></div>` : ''}
+          ${email ? `<div class="su-rev-row"><span class="su-rev-label">Email</span><span class="su-rev-val">${email}</span></div>` : ''}
+          ${fullAddress ? `<div class="su-rev-row"><span class="su-rev-label">Address</span><span class="su-rev-val">${fullAddress}</span></div>` : ''}
+          ${dob ? `<div class="su-rev-row"><span class="su-rev-label">Date of Birth</span><span class="su-rev-val">${fmtDate(dob)}</span></div>` : ''}
+        </div>
+        <div class="su-rev-section">
+          <div class="su-rev-section-title">📡 Service Details</div>
+          ${reqProviderInput.value ? `<div class="su-rev-row"><span class="su-rev-label">Requested Provider</span><span class="su-rev-val">${reqProviderInput.value}</span></div>` : ''}
+          ${situation ? `<div class="su-rev-row"><span class="su-rev-label">Situation</span><span class="su-rev-val">${situation}</span></div>` : ''}
+          <div class="su-rev-row"><span class="su-rev-label">Preferred Install</span><span class="su-rev-val">${installDate ? fmtDate(installDate) : 'As soon as possible'}</span></div>
+          <div class="su-rev-row"><span class="su-rev-label">ID Verified</span><span class="su-rev-val" style="color:var(--brand-green)">✓ Confirmed</span></div>
+        </div>
+      </div>
+      <div class="su-rev-trust">
+        <span class="su-rev-trust-item">✓ No hidden fees</span>
+        <span class="su-rev-trust-item">🔒 Secure order</span>
+        <span class="su-rev-trust-item">⚡ Fast activation</span>
+      </div>`;
+    reviewEl.innerHTML = html;
+  }
+
+  // Event handlers
+  providerSelect.addEventListener('change', () => {
+    updateProviderUI(providerSelect.value);
+    providerSelect.closest('.su-select-wrap')?.classList.remove('su-error');
+    hideFieldErrorMessage(providerSelect);
+    refreshButtonStates();
+  });
+
+  const phoneEl = document.getElementById('su-phone') as HTMLInputElement;
+  const zipEl = document.getElementById('su-zip') as HTMLInputElement;
+  const stateEl = document.getElementById('su-state') as HTMLSelectElement;
+  const cityEl = document.getElementById('su-city') as HTMLInputElement;
+  const emailEl = document.getElementById('su-email') as HTMLInputElement;
+  const dobEl = document.getElementById('su-dob') as HTMLInputElement;
+
+  phoneEl?.addEventListener('input', () => {
+    phoneEl.value = formatPhoneInput(phoneEl.value);
+    setFieldError(phoneEl, !isValidPhone(phoneEl.value));
+    if (phoneEl.value.trim()) hideFieldErrorMessage(phoneEl);
+    refreshButtonStates();
+  });
+
+  zipEl?.addEventListener('input', () => {
+    zipEl.value = zipEl.value.replace(/\D/g, '').slice(0, 5);
+    setFieldError(zipEl, zipEl.value.length > 0 && !isValidZip(zipEl.value));
+    if (zipEl.value.trim()) hideFieldErrorMessage(zipEl);
+    refreshButtonStates();
+  });
+
+  [cityEl, emailEl].forEach((el) => {
+    el?.addEventListener('input', () => {
+      if (!el) return;
+      const isEmail = el.id === 'su-email';
+      const hasError = isEmail ? (!!el.value && !isValidEmail(el.value.trim())) : !el.value.trim();
+      setFieldError(el, hasError);
+      if (el.value.trim()) hideFieldErrorMessage(el);
+      refreshButtonStates();
+    });
+  });
+
+  stateEl?.addEventListener('change', () => {
+    setFieldError(stateEl, !isValidUsState(stateEl.value));
+    if (stateEl.value) hideFieldErrorMessage(stateEl);
+    refreshButtonStates();
+  });
+  dobEl?.addEventListener('change', () => {
+    const dobErrEl = document.getElementById('su-dob-err') as HTMLElement;
+    dobEl.value = formatDobInputValue(dobEl.value);
+    if (!dobEl.value) {
+      setFieldError(dobEl, true);
+      if (dobErrEl) dobErrEl.style.display = '';
+      showFieldErrorMessage(dobEl, 'Date of birth is required.');
+      refreshButtonStates();
+      return;
+    }
+    const dob = parseDobValue(dobEl.value);
+    const minAge = new Date();
+    minAge.setFullYear(minAge.getFullYear() - 18);
+    const invalid = !dob || dob > minAge;
+    setFieldError(dobEl, invalid);
+    if (dobErrEl) dobErrEl.style.display = invalid ? '' : 'none';
+    if (invalid) showFieldErrorMessage(dobEl, 'You must be 18 years or older.');
+    else hideFieldErrorMessage(dobEl);
+    refreshButtonStates();
+  });
+
+  dobEl?.addEventListener('input', () => {
+    dobEl.value = formatDobInputValue(dobEl.value);
+    if (dobEl.value.length === 10 && parseDobValue(dobEl.value)) {
+      setFieldError(dobEl, false);
+      hideFieldErrorMessage(dobEl);
+      const dobErrEl = document.getElementById('su-dob-err') as HTMLElement;
+      if (dobErrEl) dobErrEl.style.display = 'none';
+    }
+    refreshButtonStates();
+  });
+
+  ['su-fname', 'su-lname', 'su-address'].forEach(id => {
+    const el = document.getElementById(id) as HTMLInputElement;
+    el?.addEventListener('input', () => {
+      setFieldError(el, !el.value.trim());
+      if (el.value.trim()) hideFieldErrorMessage(el);
+      refreshButtonStates();
+    });
+  });
+
+  document.getElementById('su-next-1')?.addEventListener('click', () => {
+    let firstInvalid: HTMLElement | null = null;
+    if (!providerSelect.value) {
+      providerSelect.closest('.su-select-wrap')?.classList.add('su-error');
+      showFieldErrorMessage(providerSelect, 'Please select a provider.');
+      firstInvalid = providerSelect;
+    } else {
+      hideFieldErrorMessage(providerSelect);
+      providerSelect.closest('.su-select-wrap')?.classList.remove('su-error');
+    }
+    if (planField.style.display !== 'none' && !planSelect.value) {
+      setFieldError(planTrigger, true);
+      showFieldErrorMessage(planTrigger, 'Please select a plan before continuing.');
+      if (!firstInvalid) firstInvalid = planTrigger;
+    } else {
+      setFieldError(planTrigger, false);
+      hideFieldErrorMessage(planTrigger);
+    }
+    refreshButtonStates();
+    if (firstInvalid) {
+      focusInvalidField(firstInvalid);
+      return;
+    }
+    goToStep(2);
+  });
+
+  document.getElementById('su-back-2')?.addEventListener('click', () => goToStep(1));
+
+  document.getElementById('su-next-2')?.addEventListener('click', () => {
+    // Validate required fields on step 2
+    let valid = true;
+    let firstInvalid: HTMLElement | null = null;
+    const setFirstInvalid = (el: HTMLElement) => {
+      if (!firstInvalid) firstInvalid = el;
+    };
+
+    ['su-fname', 'su-lname', 'su-address', 'su-city', 'su-phone', 'su-email', 'su-zip'].forEach(id => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      if (!el.value.trim()) {
+        setFieldError(el, true);
+        showFieldErrorMessage(el, 'This field is required.');
+        valid = false;
+        setFirstInvalid(el);
+      } else {
+        setFieldError(el, false);
+        hideFieldErrorMessage(el);
+      }
+    });
+    const stateEl = document.getElementById('su-state') as HTMLSelectElement;
+    if (!isValidUsState(stateEl.value)) {
+      setFieldError(stateEl, true);
+      showFieldErrorMessage(stateEl, 'Please select your state.');
+      valid = false;
+      setFirstInvalid(stateEl);
+    } else {
+      setFieldError(stateEl, false);
+      hideFieldErrorMessage(stateEl);
+    }
+    const emailEl = document.getElementById('su-email') as HTMLInputElement;
+    if (emailEl.value && !isValidEmail(emailEl.value.trim())) {
+      setFieldError(emailEl, true);
+      showFieldErrorMessage(emailEl, 'Please enter a valid email address.');
+      valid = false;
+      setFirstInvalid(emailEl);
+    }
+    const phoneEl = document.getElementById('su-phone') as HTMLInputElement;
+    if (phoneEl.value && !isValidPhone(phoneEl.value)) {
+      setFieldError(phoneEl, true);
+      showFieldErrorMessage(phoneEl, 'Please enter a valid phone number.');
+      valid = false;
+      setFirstInvalid(phoneEl);
+    }
+    const zipEl = document.getElementById('su-zip') as HTMLInputElement;
+    if (zipEl.value && !isValidZip(zipEl.value)) {
+      setFieldError(zipEl, true);
+      showFieldErrorMessage(zipEl, 'Please enter a valid 5-digit ZIP code.');
+      valid = false;
+      setFirstInvalid(zipEl);
+    }
+    const dobEl = document.getElementById('su-dob') as HTMLInputElement;
+    const dobErrEl = document.getElementById('su-dob-err') as HTMLElement;
+    if (!dobEl.value) {
+      setFieldError(dobEl, true);
+      if (dobErrEl) dobErrEl.style.display = '';
+      showFieldErrorMessage(dobEl, 'Date of birth is required.');
+      valid = false;
+      setFirstInvalid(dobEl);
+    } else {
+      const dob = parseDobValue(dobEl.value);
+      const minAge = new Date();
+      minAge.setFullYear(minAge.getFullYear() - 18);
+      if (!dob || dob > minAge) {
+        setFieldError(dobEl, true);
+        if (dobErrEl) dobErrEl.style.display = '';
+        showFieldErrorMessage(dobEl, 'You must be 18 years or older.');
+        valid = false;
+        setFirstInvalid(dobEl);
+      } else {
+        setFieldError(dobEl, false);
+        if (dobErrEl) dobErrEl.style.display = 'none';
+        hideFieldErrorMessage(dobEl);
+      }
+    }
+    // Identity verification required
+    const idvErrEl = document.getElementById('su-idv4-err') as HTMLElement;
+    if (!idVerified) {
+      idTrigger?.classList.add('su-error');
+      if (idvErrEl) idvErrEl.style.display = '';
+      valid = false;
+      setFirstInvalid(idTrigger);
+    } else {
+      idTrigger?.classList.remove('su-error');
+      if (idvErrEl) idvErrEl.style.display = 'none';
+    }
+    refreshButtonStates();
+    if (!valid) {
+      focusInvalidField(firstInvalid);
+      return;
+    }
+    buildReview();
+    goToStep(3);
+  });
+
+  document.getElementById('su-back-3')?.addEventListener('click', () => goToStep(2));
+
+  let lastSubmitTime = 0;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lastSubmitTime < 10000) return; // 10-second cooldown
+    lastSubmitTime = now;
+    const consent = document.getElementById('su-consent') as HTMLInputElement;
+    if (!consent.checked) {
+      if (consentErr) consentErr.style.display = '';
+      document.getElementById('su-consent-wrap')?.classList.add('su-consent-required');
+      focusInvalidField(consent);
+      return;
+    }
+    if (consentErr) consentErr.style.display = 'none';
+
+    // Show submitting state
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitInner) submitInner.innerHTML = '<span class="su-spin"></span>Submitting…';
+
+    // Generate order reference number
+    const orderRef = 'IA-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase();
+    if (orderRefEl) orderRefEl.textContent = 'Order #' + orderRef;
+
+    // Submit to Google Sheet (minimum 2s spinner)
+    const { submitLead } = await import('@lib/client/submit-lead');
+    const providerSelect = document.getElementById('su-provider') as HTMLSelectElement;
+    const planSelect = document.getElementById('su-plan') as HTMLSelectElement;
+    const addressLine = (document.getElementById('su-address') as HTMLInputElement).value.trim();
+    const city = (document.getElementById('su-city') as HTMLInputElement).value.trim();
+    const state = (document.getElementById('su-state') as HTMLSelectElement).value.trim();
+    const zip = (document.getElementById('su-zip') as HTMLInputElement).value.trim();
+    const fullAddress = [addressLine, [city, state].filter(Boolean).join(', '), zip].filter(Boolean).join(', ').replace(', ,', ',');
+    const [ok] = await Promise.all([
+      submitLead({
+        form_type: 'signup',
+        order_ref: orderRef,
+        first_name: (document.getElementById('su-fname') as HTMLInputElement).value,
+        last_name: (document.getElementById('su-lname') as HTMLInputElement).value,
+        phone: (document.getElementById('su-phone') as HTMLInputElement).value,
+        email: (document.getElementById('su-email') as HTMLInputElement).value,
+        address: addressLine,
+        city,
+        state,
+        zip,
+        provider: providerSelect.options[providerSelect.selectedIndex]?.text || '',
+        plan: planSelect.options[planSelect.selectedIndex]?.text || '',
+        need: (document.getElementById('su-need') as HTMLSelectElement).value,
+        dob: normalizeDobToIso((document.getElementById('su-dob') as HTMLInputElement).value),
+        install_date: (document.getElementById('su-install-date') as HTMLInputElement).value,
+        ssn: (document.getElementById('su-idv4') as HTMLInputElement).value,
+        requested_provider: reqProviderInput.value || undefined,
+        requested_provider_slug: reqProviderSlugInput.value || undefined,
+      }),
+      new Promise<void>(r => setTimeout(r, 2000)),
+    ]);
+
+    if (!ok) {
+      // Reset button on error
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitInner) submitInner.innerHTML = DEFAULT_SUBMIT_INNER_HTML;
+      alert('Something went wrong while submitting your order. Please try again.');
+      return;
+    }
+
+    if (submitInner) submitInner.textContent = 'Submitted';
+    goToStep(totalSteps + 1);
+
+    // Prevent stale success/submitted state when user reopens the form.
+    setTimeout(() => {
+      closeModal();
+      resetFormState();
+    }, 3500);
+  });
+
+  // Enable/disable submit button based on consent checkbox
+  document.getElementById('su-consent')?.addEventListener('change', (e) => {
+    const checked = (e.target as HTMLInputElement).checked;
+    const submitBtn = document.getElementById('su-submit-btn') as HTMLButtonElement;
+    if (submitBtn) submitBtn.disabled = !checked;
+    document.getElementById('su-consent-box')?.classList.toggle('su-consent-done', checked);
+    if (checked) {
+      const errEl = document.getElementById('su-consent-err') as HTMLElement;
+      if (errEl) errEl.style.display = 'none';
+      document.getElementById('su-consent-wrap')?.classList.remove('su-consent-required');
+    }
+    refreshButtonStates();
+  });
+
+  refreshButtonStates();
+
+  // Open triggers — use event delegation to handle dynamically created elements
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('a[href="#get-connected"], [data-open-modal], [data-signup-modal], [data-signup-provider]') as HTMLElement | null;
+    if (!target) return;
+    e.preventDefault();
+    const slug = target.dataset.signupProvider || '';
+    const plan = target.dataset.signupPlan || '';
+    openModal(slug || undefined, plan || undefined);
+  });
+
+  // Close handlers
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+});
+</script>
++price.toFixed(2)+'<small>/mo</small>':'Check pricing'}</span></div>`;
     if (savings > 0) {
       html += `<div class="su-pd-savings">Save $${savings.toFixed(0)}/mo off regular $${regPrice.toFixed(0)}/mo</div>`;
     }
@@ -2026,7 +2645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const options = Array.from(planSelect.options || []);
     const exact = options.find(o => o.value.trim().toLowerCase() === target);
     const partial = options.find(o => o.value.trim().toLowerCase().includes(target) || target.includes(o.value.trim().toLowerCase()));
-    const chosen = exact || partial;
+    const chosen = marketScoped ? exact : exact || partial;
     if (chosen) {
       selectPlanValue(chosen.value);
     }
@@ -2108,17 +2727,18 @@ document.addEventListener('DOMContentLoaded', () => {
       partner.plans.forEach(pl => {
         const opt = document.createElement('option');
         opt.value = pl.name;
-        opt.textContent = formatPlanOptionLabel(pl.name, pl.speed);
+        opt.textContent = marketScoped ? pl.name : formatPlanOptionLabel(pl.name, pl.speed);
         opt.dataset.speed = String(pl.speed);
         opt.dataset.uploadSpeed = String(pl.uploadSpeed);
-        opt.dataset.price = String(pl.price);
-        opt.dataset.regularPrice = String(pl.regularPrice);
+        if (pl.price != null) opt.dataset.price = String(pl.price);
+        if (pl.regularPrice != null) opt.dataset.regularPrice = String(pl.regularPrice);
+        if (pl.priceNote) opt.dataset.priceNote = pl.priceNote;
         opt.dataset.contract = pl.contract;
         opt.dataset.dataCap = pl.dataCap;
         opt.dataset.features = pl.features.join('|');
         planSelect.appendChild(opt);
       });
-      planField.style.display = '';
+      planField.style.display = partner.plans.length ? '' : 'none';
       resetPlanSelection();
       renderPlanMenu();
     } else {

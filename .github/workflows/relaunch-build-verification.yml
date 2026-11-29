@@ -21,10 +21,10 @@ jobs:
           node-version: '22'
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Generate static lookup and maps
+      - name: Generate static lookup and maps for regressions
         run: node scripts/compile-static-lookup.mjs
       - name: Run commercial, geographic and static regression tests
-        run: node --test tests/commercial-market.test.mjs tests/geographic-routes.test.mjs tests/static-market.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Compile complete Astro site and run existing sitemap postbuild
         run: npm run build
         env:

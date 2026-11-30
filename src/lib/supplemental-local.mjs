@@ -38,7 +38,7 @@ export function supplementalLocalContext(path){
  else{const r=cities['/internet-providers/'+last];if(!r)throw Error('Missing city identity '+p);[name,st,population,zips,mask]=r;}
  const stateName=states[st][0], statePath='/internet-providers/'+states[st][1];const location=isState?name:`${name}, ${stateName}`;
  const scope=isState?stateStats(st):stats(zips);const generalPath=isState?statePath:'/internet-providers/'+last;
- const options=provider?[provider]:supplementalOffers(mask);const wired=provider?[]:isState?stateMarket(st).providers:getAssociatedMarket(name,st,zips).providers;
+ const options=provider?[provider]:supplementalOffers(mask);const wired=isState?stateMarket(st).providers:getAssociatedMarket(name,st,zips).providers;
  const i=provider?SUPPLEMENTAL_SLUGS.indexOf(provider.slug):-1;
  const displayedZips=isState?[]:[...zips].sort((a,b)=>Number(Boolean(rows[b]?.[i+1]?.[0]))-Number(Boolean(rows[a]?.[i+1]?.[0]))||a.localeCompare(b)).map(z=>({zip:z,evidence:supplementalZipEvidence(z),partners:getZipEvidence(z)}));
  const children=isState?expansionCityLinks(st,provider?.slug??null):expansionLinksForMarket(generalPath);

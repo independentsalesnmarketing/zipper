@@ -2104,7 +2104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(partner.logo){providerLogo.src=partner.logo;providerLogo.style.display="";}else{providerLogo.removeAttribute("src");providerLogo.style.display="none";}
       providerLogo.alt = partner.name;
       titleEl.textContent = `Sign Up for ${partner.name}`;
-      subtitleEl.textContent = partner.slug==='att-air'?`Request an address check for ${partner.name}. Plan eligibility and pricing must be confirmed.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
+      subtitleEl.textContent = ['att-air','tmobile-5g'].includes(partner.slug)?`Find the ${partner.name} plan for your home. Enter your service details to get started.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
       modalInner.classList.add('su-branded');
 
       // Populate plans

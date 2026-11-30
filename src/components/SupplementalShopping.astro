@@ -8,8 +8,8 @@ const prioritized=[...options].sort((a,b)=>Number(b.slug==='starlink')-Number(a.
 ---
 {options.length>0&&<section class="supplemental-shopping" aria-label={title} style="margin-bottom:var(--space-2xl)">
  <h2>{title}</h2>
- <p class="text-secondary" style="margin-bottom:var(--space-md)">These options require an address check. Published prices and plan choices may vary by service location.</p>
- {prioritized.some(p=>p.slug==='starlink')&&<p class="text-sm text-secondary">Starlink orders are completed directly with Starlink. We may earn compensation from qualifying purchases.</p>}
+ <p class="text-secondary" style="margin-bottom:var(--space-md)">Explore more home internet plans, including options without a wired installation.</p>
+ {prioritized.some(p=>p.slug==='starlink')&&<p class="text-sm text-secondary">Shop Starlink directly. We may earn a commission on qualifying purchases.</p>}
  <div class="flex flex-col gap-md">{prioritized.map(p=><ProviderCard marketProvider={p}/>)}</div>
- {localLinks.length>0&&<div class="flex flex-wrap gap-sm" style="margin-top:var(--space-md)">{localLinks.map(v=><a class="btn btn-secondary btn-sm" href={v.path+'/'}>{v.name} local guide</a>)}</div>}
+ {localLinks.length>0&&<div class="flex flex-wrap gap-sm" style="margin-top:var(--space-md)">{localLinks.map(v=><a class="btn btn-secondary btn-sm" href={v.path+'/'}>{v.name} plans & pricing</a>)}</div>}
 </section>}

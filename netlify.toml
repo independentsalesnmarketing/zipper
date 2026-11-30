@@ -9,3 +9,13 @@
     window_limit = 600
     window_size = 60
     aggregate_by = ["ip", "domain"]
+
+# Production uses the approved publication ledger automatically; previews stay noindex.
+[context.production.environment]
+  I4A_RELEASE_AUTHORIZED = "true"
+
+[context.deploy-preview.environment]
+  I4A_RELEASE_AUTHORIZED = "false"
+
+[context.branch-deploy.environment]
+  I4A_RELEASE_AUTHORIZED = "false"

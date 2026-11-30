@@ -2,7 +2,7 @@
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getAllProviders, getProvidersByState, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, stateNames } from '@lib/providers';
+import { formatSpeed, formatPrice, getMinPrice, getMaxSpeed, stateNames } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 import { buildCheapStateMeta } from '@lib/location-meta';
 import {stateDirectory,marketContext} from '@lib/market-context.mjs';
@@ -14,7 +14,7 @@ const ctx=marketContext(path);if(!ctx)throw Error('Missing state market');
 const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
 
-const stateProviders=ctx.m.providers.map(toOriginalProvider).sort((a,b)=>getMinPrice(a)-getMinPrice(b));
+const stateProviders=ctx.m.providers.map(toOriginalProvider).sort((a,b)=>(getMinPrice(a)??Infinity)-(getMinPrice(b)??Infinity));
 // Get cheap plans for this state
 const cheapPlans = stateProviders.flatMap(p =>
   p.plans
@@ -69,7 +69,7 @@ const meta = buildCheapStateMeta(`/cheap-internet/${stateAbbr.toLowerCase()}`, s
       <!-- Quick Stats -->
       <div class="grid grid-3 reveal" style="margin-bottom: var(--space-3xl);">
         <div class="card text-center" style="padding: var(--space-xl);">
-          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{cheapestPrice!=null?formatPrice(cheapestPrice):stateProviders.length}</div>
+          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{cheapestPrice!=null?formatPrice(cheapestPrice):'Check plans'}</div>
           <div class="text-secondary" style="font-size: var(--text-sm);">Cheapest Plan</div>
         </div>
         <div class="card text-center" style="padding: var(--space-xl);">
@@ -175,7 +175,7 @@ const meta = buildCheapStateMeta(`/cheap-internet/${stateAbbr.toLowerCase()}`, s
         <h2>How to Get Cheap Internet in {stateName}</h2>
         <p class="text-secondary" style="margin-bottom: var(--space-lg);">Here's how {stateName} residents can lower their internet bills:</p>
         <ol style="padding-left: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md);">
-          <li><strong>Compare all available providers</strong> — {stateName} has {stateProviders.length} providers competing for your business. Use that competition to your advantage.</li>
+          <li><strong>Compare all available providers</strong> — {stateProviders.length} wired partners report service somewhere in {stateName}. Check your ZIP and service address to see which options actually overlap.</li>
           <li><strong>Consider 5G home internet</strong> — Compare the wired options in your service ZIP and choose a speed tier that suits your home.</li>
           <li><strong>Ask about promotional pricing</strong> — Compare published offer conditions and the regular rate.</li>
           <li><strong>Check for assistance programs</strong> — {stateName} residents may qualify for Lifeline or provider-specific low-income programs. <a href="/low-income-internet">See all programs</a>.</li>

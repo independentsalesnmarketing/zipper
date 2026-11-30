@@ -7,17 +7,17 @@ import { generateBreadcrumbSchema } from '@lib/utils';
 const year = new Date().getFullYear();
 
 const guides = [
-  { slug: 'seniors', title: 'Best Internet for Seniors', description: 'Simple, affordable plans with reliable service and great customer support. No contracts required.', speed: '25–100 Mbps', budget: '$25–$55/mo' },
-  { slug: 'low-income', title: 'Internet for Low-Income Households', description: 'Free and discounted internet programs including Lifeline, provider discounts, and assistance programs.', speed: '25–100 Mbps', budget: '$0–$30/mo' },
-  { slug: 'rural', title: 'Best Internet for Rural Areas', description: 'Satellite, fixed wireless, 5G, and DSL options for remote and underserved areas.', speed: '25–300 Mbps', budget: '$30–$120/mo' },
-  { slug: 'gaming', title: 'Best Internet for Gaming', description: 'Low ping, fast download speeds, no data caps. Fiber, cable, and 5G plans for gamers.', speed: '100–1000 Mbps', budget: '$50–$100/mo' },
-  { slug: 'streaming', title: 'Best Internet for Streaming', description: 'Enough speed for 4K, no data caps, and reliable WiFi for Netflix, Disney+, and more.', speed: '25–300 Mbps', budget: '$40–$80/mo' },
-  { slug: 'apartments', title: 'Best Internet for Apartments', description: 'No-install options, no-contract plans, and easy self-setup for renters.', speed: '100–500 Mbps', budget: '$30–$70/mo' },
-  { slug: 'students', title: 'Best Internet for Students', description: 'Budget-friendly, no-contract plans perfect for dorms and off-campus living.', speed: '50–300 Mbps', budget: '$25–$60/mo' },
-  { slug: 'work-from-home', title: 'Best Internet for Working from Home', description: 'Fast upload speeds, low latency, and reliable connections for remote workers.', speed: '100–500 Mbps', budget: '$50–$90/mo' },
-  { slug: 'small-business', title: 'Best Internet for Small Business', description: 'SLA guarantees, static IPs, priority support, and business-grade reliability.', speed: '200–1000 Mbps', budget: '$60–$200/mo' },
-  { slug: 'large-households', title: 'Best Internet for Large Households', description: 'High bandwidth for 10+ devices, unlimited data, whole-home WiFi coverage.', speed: '300–1000+ Mbps', budget: '$60–$100/mo' },
-  { slug: 'smart-home', title: 'Best Internet for Smart Homes', description: 'Reliable always-on connectivity for cameras, locks, thermostats, and IoT devices.', speed: '200–500 Mbps', budget: '$50–$80/mo' },
+  { slug: 'seniors', title: 'Best Internet for Seniors', description: 'Compare straightforward plans, support and contract terms.', speed: '25–100 Mbps', budget: 'Compare local prices' },
+  { slug: 'low-income', title: 'Internet for Low-Income Households', description: 'Explore Lifeline and qualifying provider assistance; free service is not guaranteed.', speed: '25–100 Mbps', budget: 'Compare local prices' },
+  { slug: 'rural', title: 'Best Internet for Rural Areas', description: 'Satellite, fixed wireless, 5G, and DSL options for remote and underserved areas.', speed: '25–300 Mbps', budget: 'Compare local prices' },
+  { slug: 'gaming', title: 'Best Internet for Gaming', description: 'Compare latency, upload speeds and data terms for gaming.', speed: '100–1000 Mbps', budget: 'Compare local prices' },
+  { slug: 'streaming', title: 'Best Internet for Streaming', description: 'Choose enough bandwidth for simultaneous streaming and check data terms.', speed: '25–300 Mbps', budget: 'Compare local prices' },
+  { slug: 'apartments', title: 'Best Internet for Apartments', description: 'Check building access, installation options and contract terms for renters.', speed: '100–500 Mbps', budget: 'Compare local prices' },
+  { slug: 'students', title: 'Best Internet for Students', description: 'Compare monthly costs and contract flexibility for campus or off-campus living.', speed: '50–300 Mbps', budget: 'Compare local prices' },
+  { slug: 'work-from-home', title: 'Best Internet for Working from Home', description: 'Fast upload speeds, low latency, and reliable connections for remote workers.', speed: '100–500 Mbps', budget: 'Compare local prices' },
+  { slug: 'small-business', title: 'Best Internet for Small Business', description: 'Learn about service agreements, static IPs and business support.', speed: '200–1000 Mbps', budget: 'Compare local prices' },
+  { slug: 'large-households', title: 'Best Internet for Large Households', description: 'Compare bandwidth, data limits and Wi-Fi equipment for many devices.', speed: '300–1000+ Mbps', budget: 'Compare local prices' },
+  { slug: 'smart-home', title: 'Best Internet for Smart Homes', description: 'Reliable always-on connectivity for cameras, locks, thermostats, and IoT devices.', speed: '200–500 Mbps', budget: 'Compare local prices' },
 ];
 
 const schemas = [
@@ -52,7 +52,7 @@ const schemas = [
             <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-sm);">{guide.title}</h2>
             <p class="text-secondary" style="font-size: var(--text-sm); margin-bottom: var(--space-md);">{guide.description}</p>
             <div class="flex gap-lg" style="font-size: var(--text-xs); color: var(--text-tertiary);">
-              <span>{guide.speed}</span>
+              <span>Suggested: {guide.speed}</span>
               <span>{guide.budget}</span>
             </div>
           </a>

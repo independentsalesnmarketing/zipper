@@ -6,7 +6,6 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import CoverageMap from '@components/CoverageMap.astro';
 import { existsSync, readFileSync } from 'node:fs';
 import { getAllProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getMaxUpload, getTypeLabel, getTypeColor, renderStars, stateNames, isCallForPricing } from '@lib/providers';
-import { getCityPages, getStateSlug } from '@data/locations';
 import { generateProductSchema, generateBreadcrumbSchema, generateFAQSchema, generateSpeakableSchema, generateFactCheckSchema } from '@lib/utils';
 import {nationalProvider,comparisonDirectory} from '@lib/national-market.mjs';
 import {listTemplatePaths} from '@lib/template-market.mjs';

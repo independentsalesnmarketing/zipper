@@ -6,13 +6,22 @@ import { generateBreadcrumbSchema } from '@lib/utils';
 
 const year = new Date().getFullYear();
 
+import {getNationalAdvertisedMarket} from '@lib/commercial-market.mjs';
+import {formatSpeed,formatPrice} from '@lib/providers';
+const national=getNationalAdvertisedMarket();
+function wiredGuide(type:string){
+ const offers=national.flatMap(p=>p.technologies.includes(type)?p.offers.filter(o=>o.technology===type||o.technology===null):[]);
+ const prices=offers.map(o=>o.monthlyPrice).filter((v):v is number=>typeof v==='number'&&v>0);
+ const speeds=offers.map(o=>o.downloadMbps).filter(v=>v>0);
+ return {speed:speeds.length?formatSpeed(Math.min(...speeds))+' – '+formatSpeed(Math.max(...speeds)):'Check tiers',price:prices.length?'Advertised from '+formatPrice(Math.min(...prices))+'/mo; terms vary':'Check address',availability:'Varies by ZIP and address'};
+}
 const types = [
-  { icon: '⚡', name: 'Fiber', slug: 'fiber', speed: '100 Mbps – 8 Gbps', price: '$30 – $300/mo', availability: '~43% of US', latency: 'Ultra-low (1-5ms)', bestFor: 'Gamers, remote workers, large households', color: 'var(--brand-green)' },
-  { icon: '📡', name: 'Cable', slug: 'cable', speed: '25 Mbps – 1.2 Gbps', price: '$20 – $120/mo', availability: '~88% of US', latency: 'Low (10-30ms)', bestFor: 'Most households, streaming, families', color: 'var(--brand-blue)' },
-  { icon: '📱', name: '5G Home Internet', slug: '5g', speed: '50 Mbps – 1 Gbps', price: '$25 – $80/mo', availability: 'Expanding (urban/suburban)', latency: 'Low (15-40ms)', bestFor: 'Renters, cord-cutters, no-contract', color: 'var(--brand-purple)' },
-  { icon: '📞', name: 'DSL', slug: 'dsl', speed: '1 Mbps – 100 Mbps', price: '$20 – $65/mo', availability: '~90% of US', latency: 'Moderate (25-50ms)', bestFor: 'Budget users, light browsing', color: '#f59e0b' },
-  { icon: '🛰️', name: 'Satellite', slug: 'satellite', speed: '25 Mbps – 500 Mbps', price: '$50 – $165/mo', availability: '100% of US', latency: 'High (20-600ms)', bestFor: 'Rural, remote, anywhere', color: '#ef4444' },
-  { icon: '📶', name: 'Fixed Wireless', slug: 'fixed-wireless', speed: '10 Mbps – 500 Mbps', price: '$30 – $100/mo', availability: 'Rural/suburban', latency: 'Moderate (15-50ms)', bestFor: 'Rural alternative to satellite', color: '#8b5cf6' },
+  { icon: '⚡', name: 'Fiber', slug: 'fiber', ...wiredGuide('fiber'), latency: 'Typically low', bestFor: 'Gamers, remote workers, large households', color: 'var(--brand-green)' },
+  { icon: '📡', name: 'Cable', slug: 'cable', ...wiredGuide('cable'), latency: 'Typically low', bestFor: 'Most households, streaming, families', color: 'var(--brand-blue)' },
+  { icon: '📱', name: '5G Home Internet', slug: '5g', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by signal and load', bestFor: 'Renters, cord-cutters, no-contract', color: 'var(--brand-purple)' },
+  { icon: '📞', name: 'DSL', slug: 'dsl', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by line', bestFor: 'Budget users, light browsing', color: '#f59e0b' },
+  { icon: '🛰️', name: 'Satellite', slug: 'satellite', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by orbit and network', bestFor: 'Rural, remote, anywhere', color: '#ef4444' },
+  { icon: '📶', name: 'Fixed Wireless', slug: 'fixed-wireless', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by signal and load', bestFor: 'Rural alternative to satellite', color: '#8b5cf6' },
 ];
 
 const schemas = [
@@ -72,7 +81,7 @@ const schemas = [
       <!-- CTA -->
       <div class="card reveal" style="margin-top: var(--space-xl); padding: var(--space-xl); text-align: center; background: linear-gradient(135deg, rgba(0, 82, 255, 0.05), rgba(0, 213, 132, 0.05)); border-color: rgba(0, 82, 255, 0.2);">
         <h3>Not Sure Which Type Is Right for You?</h3>
-        <p style="color: var(--text-secondary); margin-top: var(--space-xs);">Our experts will check what's available at your address and recommend the best option for your needs and budget.</p>
+        <p style="color: var(--text-secondary); margin-top: var(--space-xs);">Compare wired partner offers in your ZIP. Other technologies are described for information; verify their service and prices directly.</p>
         <a href="#get-connected" class="btn btn-cta mt-lg" style="font-size: var(--text-lg);">
           Find the Right Plan
         </a>

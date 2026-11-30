@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -49,7 +50,7 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Home Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
         
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Best <span class="gradient-text">Home Internet</span> Providers & Plans
@@ -58,6 +59,7 @@ const schemas = [
           Find the perfect residential internet plan for your household. We've compared speeds, prices, and coverage
           from every major provider to help you choose the best home internet in {year}.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <div style="margin-top: var(--space-xl);">
           <a href="#get-connected" class="btn btn-cta btn-lg">Talk to an Expert</a>
           <a href="/check-availability" class="btn btn-outline" style="margin-left: var(--space-sm);">Check My Address</a>

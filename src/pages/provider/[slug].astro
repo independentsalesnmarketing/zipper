@@ -444,32 +444,6 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
         </div>
       </div>
 
-      <!-- Description -->
-      <div class="reveal" style="margin-bottom: var(--space-2xl);">
-        <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 800px;">{provider.description}</p>
-      </div>
-
-      <!-- Overview / About Section — SEO content -->
-      <div id="provider-overview" class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-lg);">{provider.name} Internet Overview ({year})</h2>
-        <div class="card" style="padding: var(--space-xl);">
-          <p style="margin-bottom: var(--space-md); line-height: 1.8; color: var(--text-secondary);">
-            {provider.name} delivers internet service using {techDesc}. With plans ranging from {formatPrice(minPrice)}/mo to {formatPrice(provider.plans[provider.plans.length - 1]?.promoPrice || provider.plans[provider.plans.length - 1]?.price || 0)}/mo, {provider.name} caters to a wide range of households — from light users who mainly browse and stream to power users running smart homes and home offices.
-          </p>
-          <p style="margin-bottom: var(--space-md); line-height: 1.8; color: var(--text-secondary);">
-            Download speeds range from {formatSpeed(provider.plans[0]?.speed || 0)} on the entry-level plan up to {formatSpeed(maxSpeed)} on the top tier{maxUpload >= 100 ? `, with upload speeds reaching ${formatSpeed(maxUpload)}` : ''}. {provider.plans[0]?.dataCap === 'Unlimited' ? `All plans include unlimited data with no overage fees or throttling.` : `Data allowances vary by plan — check individual plan details for caps.`}
-          </p>
-          <div style="margin-top: var(--space-lg);">
-            <h4 style="margin-bottom: var(--space-sm);">Best For:</h4>
-            <div class="flex flex-wrap gap-sm">
-              {(useCases[speedTier] || useCases['moderate']).map(use => (
-                <span class="brand-tag" style="padding: 4px 12px; border-radius: 99px; font-size: var(--text-sm);">{use}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Plans -->
       <div id="provider-plans" class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">{provider.name} Internet Plans</h2>
@@ -504,6 +478,32 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
           ))}
         </div>
         <OfferDetails slug={provider.slug} name={provider.name} />
+      </div>
+
+      <!-- Description -->
+      <div class="reveal" style="margin-bottom: var(--space-2xl);">
+        <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 800px;">{provider.description}</p>
+      </div>
+
+      <!-- Overview / About Section — SEO content -->
+      <div id="provider-overview" class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-lg);">{provider.name} Internet Overview ({year})</h2>
+        <div class="card" style="padding: var(--space-xl);">
+          <p style="margin-bottom: var(--space-md); line-height: 1.8; color: var(--text-secondary);">
+            {provider.name} delivers internet service using {techDesc}. With plans ranging from {formatPrice(minPrice)}/mo to {formatPrice(provider.plans[provider.plans.length - 1]?.promoPrice || provider.plans[provider.plans.length - 1]?.price || 0)}/mo, {provider.name} caters to a wide range of households — from light users who mainly browse and stream to power users running smart homes and home offices.
+          </p>
+          <p style="margin-bottom: var(--space-md); line-height: 1.8; color: var(--text-secondary);">
+            Download speeds range from {formatSpeed(provider.plans[0]?.speed || 0)} on the entry-level plan up to {formatSpeed(maxSpeed)} on the top tier{maxUpload >= 100 ? `, with upload speeds reaching ${formatSpeed(maxUpload)}` : ''}. {provider.plans[0]?.dataCap === 'Unlimited' ? `All plans include unlimited data with no overage fees or throttling.` : `Data allowances vary by plan — check individual plan details for caps.`}
+          </p>
+          <div style="margin-top: var(--space-lg);">
+            <h4 style="margin-bottom: var(--space-sm);">Best For:</h4>
+            <div class="flex flex-wrap gap-sm">
+              {(useCases[speedTier] || useCases['moderate']).map(use => (
+                <span class="brand-tag" style="padding: 4px 12px; border-radius: 99px; font-size: var(--text-sm);">{use}</span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Technology Deep-Dive — SEO content -->

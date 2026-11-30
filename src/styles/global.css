@@ -2742,7 +2742,7 @@
     .search-bar .btn {
       padding: 0.65em 0.9em;
       font-size: var(--text-base) !important;
-      min-height: auto !important;
+      min-height: 44px !important;
     }
     /* Buttons: prevent text overflow */
     .btn {

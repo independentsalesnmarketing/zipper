@@ -54,7 +54,7 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Check Availability' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl); position: relative; z-index: 2;">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl); position: relative; z-index: 2;">
         <div class="badge badge-blue" style="margin-bottom: var(--space-md);">🔍 Powered by FCC Broadband Data</div>
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Check Internet <span class="gradient-text">at Your Address</span>
@@ -109,7 +109,7 @@ const schemas = [
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 class="text-center" style="margin-bottom: var(--space-md);">See Internet Coverage at Your Address</h2>
         <p class="text-center" style="color: var(--text-secondary); max-width: 640px; margin-inline: auto; margin-bottom: var(--space-xl); font-size: var(--text-sm);">
-          Toggle providers to compare coverage areas nationwide. Enter your ZIP above for exact availability and pricing at your specific address.
+          Toggle providers to compare coverage areas nationwide. Enter your ZIP above to compare reported service areas and advertised offers. Confirm availability at your address.
         </p>
         <CoverageMap height="480px" />
         <div class="text-center" style="margin-top: var(--space-lg);">
@@ -140,7 +140,7 @@ const schemas = [
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-sm);">Top Internet Providers to Check At Your Address</h2>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">
-          These are the most popular providers. Enter your ZIP code above to see which ones serve your address.
+          Explore partner providers. Enter your ZIP to narrow your options before confirming your address.
         </p>
         <div class="grid grid-3" style="gap: var(--space-md);">
           {partners.slice(0, 9).map(p => (

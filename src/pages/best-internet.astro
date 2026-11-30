@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -39,7 +40,7 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Best Internet Providers' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
         
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Best <span class="gradient-text">Internet Providers</span> Ranked {year}
@@ -47,6 +48,7 @@ const schemas = [
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
           Compare {rankedProviders.length} wired internet partners by listed plan speeds, prices and reported service areas. Confirm the options for your address.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <a href="#get-connected" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
           Get Expert Advice
         </a>

@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -50,15 +51,15 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Cheap Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
         
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Cheapest <span class="gradient-text">Internet Plans</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Internet doesn't have to be expensive. We found {cheapPlans.length}+ plans under $50/mo from every major provider.
-          Get fast, reliable internet without breaking the bank.
+          Compare {cheapPlans.length} published partner plans under $50/mo. Check your ZIP for plans, prices and offer eligibility.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <div class="flex justify-center gap-md mt-xl flex-wrap">
           <a href="#get-connected" class="btn btn-cta">
             Find Cheap Plans

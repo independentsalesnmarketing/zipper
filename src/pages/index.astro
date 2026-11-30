@@ -77,34 +77,30 @@ const faqs = [
   schema={[generateFAQSchema(faqs), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://internet-4-all.com/' }] }]}
 >
   <!-- Hero -->
-  <section class="hero-clean">
+  <section class="hero-clean home-conversion-hero">
     <div class="hero-background"></div>
     <div class="container">
       <div class="hero-center reveal">
-        <div class="hero-badge" title="ZIP-based internet comparison">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Compare home internet with confidence
-        </div>
         <h1 class="hero-title">
           Find Internet Providers <span class="gradient-text">in Your Area</span>
         </h1>
         <p class="hero-subtitle">
-          Compare home internet plans near you. Enter your ZIP to find options and request service.
+          Compare prices, find faster speeds and get connected. See home internet plans near your ZIP.
         </p>
       </div>
 
       <!-- Search Bar (centered, prominent) -->
       <div class="hero-search reveal" style="margin-bottom: var(--space-xl);">
-        <SearchBar size="large" placeholder="Enter ZIP code" />
-        <p class="hero-hint">No signup required to explore ZIP results</p>
+        <SearchBar size="large" placeholder="Enter ZIP code" actionLabel="Find My Plans" />
+        <p class="hero-hint">Free to compare · No signup required</p>
       </div>
 
       <!-- Provider logos row (no text, clean horizontal strip) -->
-      <div class="hero-logos-strip reveal">
+      <div class="hero-logos-strip reveal" aria-label="Internet provider partners">
         {heroLogos.slice(0, 10).map((p) => (
           <a href={`/provider/${p.slug}`} class="hero-logo-chip" title={p.name}>
             {p.logo ? (
-              <img src={p.logo} alt={p.name} loading="lazy" width="64" height="64" />
+              <img src={p.logo} alt={p.name} loading="eager" decoding="async" width="100" height="50" />
             ) : (
               <span class="logo-fallback">{p.name.charAt(0)}</span>
             )}
@@ -112,15 +108,12 @@ const faqs = [
         ))}
       </div>
 
-      <div class="text-center reveal" style="margin-top: var(--space-lg);">
-        <p style="font-size: var(--text-sm); color: rgba(255,255,255,0.6); margin-bottom: var(--space-sm);">Explore providers we can help you request</p>
-        <a href="/providers" class="btn btn-secondary" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:#fff;">See All Providers &rarr;</a>
-      </div>
+      <p class="home-provider-note">Compare our internet partners · <a href="/providers">See all providers</a></p>
     </div>
   </section>
 
   <!-- Top Providers -->
-  <section class="section" style="background: var(--bg-secondary);">
+  <section class="section home-shopping" id="compare-providers" style="background: var(--bg-secondary);">
     <div class="container">
       <div class="text-center reveal">
         <h2>Explore Internet Providers</h2>
@@ -390,6 +383,7 @@ const faqs = [
         <h2>Find Internet Providers in Your State</h2>
         <p class="section-subtitle">Browse our local state guides, or search any US ZIP code for nearby options</p>
       </div>
+      <details open data-mobile-collapse class="home-state-directory"><summary>Browse internet providers by state</summary>
       <div class="states-grid" style="margin-top: var(--space-2xl);">
         {allStates.map((s) => (
           <a href={`/internet-providers/${s.slug}`} class="state-link reveal">
@@ -398,6 +392,7 @@ const faqs = [
           </a>
         ))}
       </div>
+      </details>
     </div>
   </section>
 

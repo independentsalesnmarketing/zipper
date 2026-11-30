@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -30,14 +31,15 @@ const faqs = [
     <div class="container container--wide">
       <Breadcrumb items={breadcrumbs} />
 
-      <div class="text-center reveal" style="margin-bottom: var(--space-2xl);">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-2xl);">
         <h1>Compare Internet <span class="gradient-text">Plans & Prices</span></h1>
         <p class="hero-subtitle" style="max-width:550px;margin-inline:auto;">All the details you need to make the right choice — in one clear table.</p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
       </div>
 
       <!-- Comparison Table (desktop) -->
       <div class="reveal compare-table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table class="compare-table" style="min-width: 900px;">
+        <table class="compare-table conversion-comparison-table" style="min-width: 900px;">
           <thead>
             <tr>
               <th style="min-width:180px;">Provider</th>
@@ -60,11 +62,11 @@ const faqs = [
               const isCheapest = !(minPrice > 40);
               return (
                 <tr>
-                    <td>
+                    <td data-label="Provider">
                       <div class="flex items-center gap-sm">
-                        <div style="width:36px;height:36px;border-radius:var(--radius-sm);background:var(--gray-800);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+                        <div style="width:100px;height:44px;border-radius:var(--radius-sm);background:white;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
                           {p.logo ? (
-                            <img src={p.logo} alt={p.name} width="36" height="36" loading="lazy" style="padding:4px;object-fit:contain;" />
+                            <img src={p.logo} alt={p.name} width="100" height="44" loading="lazy" style="padding:4px;object-fit:contain;" />
                           ) : (
                             <span style="font-size:var(--text-xs);font-weight:700;color:var(--text-tertiary);">{p.name.charAt(0)}</span>
                           )}
@@ -72,22 +74,22 @@ const faqs = [
                         <a href={`/provider/${p.slug}`} style="font-weight:600;color:var(--text-primary);">{p.name}</a>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Technology">
                       <div class="flex gap-xs flex-wrap">
                         {p.types.map(t => <span class={`tag tag-${t}`} style="font-size:0.65rem;">{getTypeLabel(t)}</span>)}
                       </div>
                     </td>
-                    <td class={isFastest ? 'highlight' : ''}>{formatSpeed(maxSpeed)}</td>
-                    <td>{formatSpeed(maxUpload)}</td>
-                    <td class={isCheapest ? 'highlight' : ''}>{formatPrice(minPrice)}/mo</td>
-                    <td>{p.plans.length+' plan tiers'}</td>
-                    <td>{p.contract}</td>
-                    <td>
+                    <td class={isFastest ? 'highlight' : ''} data-label="Download">{formatSpeed(maxSpeed)}</td>
+                    <td data-label="Upload">{formatSpeed(maxUpload)}</td>
+                    <td class={isCheapest ? 'highlight' : ''} data-label="Starting price">{formatPrice(minPrice)}/mo</td>
+                    <td data-label="Plan choices">{p.plans.length+' plan tiers'}</td>
+                    <td data-label="Contract">{p.contract}</td>
+                    <td data-label="Reported ZIP areas">
                       <span class="rating" style="font-size: var(--text-xs);">
                         {p.zipCount?.toLocaleString()}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Action">
                       <a href="#get-connected" class="btn btn-cta btn-sm" data-signup-provider={p.slug} style="font-size:var(--text-sm);padding:0.7em 1.4em;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                         Order Now

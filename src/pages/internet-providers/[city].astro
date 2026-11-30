@@ -191,7 +191,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     <h2 style="margin-bottom:var(--space-xs);">Compare Internet Plans in {cityData.name}, {stateName}</h2>
     <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Listed providers with known plan download tiers, sorted by advertised speed. Availability varies by street address.</p>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <table class="compare-table" style="min-width:800px;">
+      <table class="compare-table conversion-comparison-table" style="min-width:800px;">
         <thead>
           <tr>
             <th>#</th>
@@ -206,20 +206,20 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
         <tbody>
           {rankedBySpeed.map((p, i) => (
             <tr class={i === 0 ? 'row-highlight-speed' : getMinPrice(p) === minPrc ? 'row-highlight-value' : ''}>
-              <td style="font-weight:700;color:var(--text-tertiary);">{i + 1}</td>
-              <td>
+              <td style="font-weight:700;color:var(--text-tertiary);" data-label="Rank">{i + 1}</td>
+              <td data-label="Provider">
                 <div style="display:flex;align-items:center;gap:var(--space-sm);">
                   {p.logo && <img src={p.logo} alt={p.name} width="36" height="36" style="border-radius:6px;object-fit:contain;background:var(--gray-50);border:1px solid var(--border);padding:2px;" loading="lazy" />}
                   <a href={`/provider/${p.slug}`} style="font-weight:600;color:var(--text-primary);">{p.name}</a>
                 </div>
               </td>
-              <td>
+              <td data-label="Technology">
                 <div class="flex gap-xs flex-wrap">{p.types.map(t => <span class={`tag tag-${t}`} style="font-size:0.65rem;">{getTypeLabel(t)}</span>)}</div>
               </td>
-              <td style="font-weight:600;">{formatSpeed(getMaxSpeed(p))}</td>
-              <td style="color:var(--text-secondary);">{Math.max(0,...p.plans.map(o=>o.uploadSpeed||0))?formatSpeed(Math.max(...p.plans.map(o=>o.uploadSpeed||0))):"—"}</td>
-              <td style="font-weight:600;">{priceLabel(getMinPrice(p))}</td>
-              <td>
+              <td style="font-weight:600;" data-label="Download">{formatSpeed(getMaxSpeed(p))}</td>
+              <td style="color:var(--text-secondary);" data-label="Upload">{Math.max(0,...p.plans.map(o=>o.uploadSpeed||0))?formatSpeed(Math.max(...p.plans.map(o=>o.uploadSpeed||0))):"—"}</td>
+              <td style="font-weight:600;" data-label="Starting price">{priceLabel(getMinPrice(p))}</td>
+              <td data-label="Conditions">
                 {p.plans.find(o=>o.promoPrice===getMinPrice(p))?.priceNote||"Check offer at your address"}
               </td>
             </tr>
@@ -346,7 +346,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
           </button>
           <div class="plan-acc-content">
             <div style="overflow-x:auto;">
-              <table class="compare-table" style="min-width:650px;margin:0;">
+              <table class="compare-table conversion-comparison-table" style="min-width:650px;margin:0;">
                 <thead>
                   <tr>
                     <th>Plan</th>
@@ -361,16 +361,16 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
                 <tbody>
                   {p.plans.map(plan => (
                     <tr>
-                      <td style="font-weight:600;">{plan.name}</td>
-                      <td>{formatSpeed(plan.speed)}</td>
-                      <td>{plan.uploadSpeed?formatSpeed(plan.uploadSpeed):'—'}</td>
-                      <td>
+                      <td style="font-weight:600;" data-label="Plan">{plan.name}</td>
+                      <td data-label="Download">{formatSpeed(plan.speed)}</td>
+                      <td data-label="Upload">{plan.uploadSpeed?formatSpeed(plan.uploadSpeed):'—'}</td>
+                      <td data-label="Starting price">
                         <span style="font-weight:700;">{priceLabel(plan.promoPrice)}</span>
                         <p class="text-sm">{plan.priceNote}</p>
                       </td>
-                      <td>{plan.contract||"—"}</td>
-                      <td>{plan.features.join(' · ')||plan.contract}</td>
-                      <td><a href="#get-connected" class="btn btn-cta btn-sm" data-signup-provider={p.slug} data-signup-plan={plan.name}>Sign Up</a></td>
+                      <td data-label="Contract">{plan.contract||"—"}</td>
+                      <td data-label="Conditions">{plan.features.join(' · ')||plan.contract}</td>
+                      <td data-label="Action"><a href="#get-connected" class="btn btn-cta btn-sm" data-signup-provider={p.slug} data-signup-plan={plan.name}>Sign Up</a></td>
                     </tr>
                   ))}
                 </tbody>

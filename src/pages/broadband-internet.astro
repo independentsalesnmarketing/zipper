@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -51,7 +52,7 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Broadband Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
         
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Broadband Internet <span class="gradient-text">Providers Near You</span>
@@ -60,6 +61,7 @@ const schemas = [
           Find every broadband internet provider at your address. Fiber, cable, 5G, and wireless broadband plans —
           {broadbandProviders.length} providers with high-speed internet access available nationwide.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <div style="margin-top: var(--space-xl);">
           <a href="#get-connected" class="btn btn-cta btn-lg">Find Broadband at My Address</a>
           <a href="/check-availability" class="btn btn-outline" style="margin-left: var(--space-sm);">Check Availability</a>

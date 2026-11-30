@@ -47,8 +47,8 @@ const badgeLabels: Record<string, string> = {
         <div class="pc-logo-fallback">{provider.name.charAt(0)}</div>
       )}
     </a>
-    {provider.isPartner && (
-      <span class="pc-recommended-chip">{requiresAddressCheck?'Address check':'Service partner'}</span>
+    {provider.isPartner && !requiresAddressCheck && !marketProvider && (
+      <span class="pc-recommended-chip">Service partner</span>
     )}
   </div>
 
@@ -64,6 +64,7 @@ const badgeLabels: Record<string, string> = {
     {coverageStatus === 'nationwide' && (
       <span class="pc-coverage-nationwide">Service areas</span>
     )}
+    {requiresAddressCheck && <span class="pc-address-note">Check service at your address</span>}
     <div class="pc-tags">
       {provider.types.map(t => (
         <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>
@@ -1479,13 +1480,30 @@ const badgeLabels: Record<string, string> = {
   @media(max-width:400px){.pc-col-logo,.pc-col-info{padding:10px}.pc-col-actions{grid-template-columns:minmax(0,1fr)}.pc-col-metrics{grid-template-columns:minmax(0,1fr);gap:8px}.pc-col-metrics .pc-metric-value{justify-content:flex-start}.pc-name{font-size:var(--text-base)}}
   @media(prefers-reduced-motion:reduce){.provider-card,.provider-card:hover{transition:none;transform:none}}
 
+  /* Desktop density: terms span both metrics rather than forcing a tall narrow price column. */
+  @media(min-width:901px){
+    .provider-card{grid-template-columns:minmax(130px,17%) minmax(0,1fr) minmax(0,33%) minmax(140px,19%);padding:0;gap:0;align-items:center}
+    .provider-card .pc-col-logo,.provider-card .pc-col-info,.provider-card .pc-col-metrics,.provider-card .pc-col-actions{padding:14px 12px;min-width:0}
+    .provider-card .pc-logo-link{height:76px;max-width:175px;padding:0}
+    .provider-card .pc-col-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;align-content:center;border-right:0}
+    .provider-card .pc-col-metrics .pc-metric{display:contents}
+    .provider-card .pc-metric-label{grid-row:1;white-space:normal;margin:0;text-align:left;line-height:1.25}
+    .provider-card .pc-metric-value{grid-row:2;justify-content:flex-start;text-align:left;line-height:1.1;gap:4px}
+    .provider-card .pc-metric-value strong{font-size:clamp(24px,2.4vw,34px);font-variant-numeric:tabular-nums;font-weight:900}
+    .provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(21px,2.1vw,30px)}
+    .provider-card .pc-col-metrics p{grid-row:3;grid-column:1/-1;margin:0!important;text-align:left;line-height:1.35}
+    .provider-card .pc-col-actions{gap:8px}.provider-card .pc-col-actions>*{min-height:44px}
+  }
   /* Mobile shopping: keep brand recognition and readable terms without stacked metric/action blocks. */
   @media(max-width:768px){
-    .provider-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:12px;gap:7px 10px;min-height:0;border-radius:12px;align-items:start}
-    .provider-card .pc-col-logo{grid-column:1;grid-row:1;align-self:center;min-width:0;padding:0;border:0;gap:4px}
-    .provider-card .pc-logo-link{width:100%;max-width:160px;height:58px;padding:0;margin:0;min-height:0}
+    .provider-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:12px;gap:7px 10px;min-height:0;border-radius:10px;align-items:start;background:#fff;border:1px solid #cbd5e1;box-shadow:0 2px 5px rgba(15,23,42,.06)}
+    .provider-card.provider-card--partner{background:#fff;border:1px solid #cbd5e1}
+    .provider-card::before{display:none}
+    .provider-card .pc-col-logo{grid-column:1;grid-row:1;align-self:center;min-width:0;padding:0;border:0;gap:4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .provider-card .pc-logo-link{width:100%;max-width:165px;height:62px;padding:0;margin:0;min-height:0}
     .provider-card .pc-logo-link img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-    .provider-card .pc-recommended-chip{position:static;transform:none;inset:auto;align-self:center;font-size:10px;line-height:1.25;padding:3px 5px;white-space:normal;text-transform:none;letter-spacing:0}
+    .provider-card .pc-recommended-chip{display:none}
+    .provider-card .pc-address-note{font-size:12px;line-height:1.3;font-weight:600;color:var(--text-secondary)}
     .provider-card .pc-col-info{grid-column:2;grid-row:1;padding:0;gap:3px;min-width:0;min-height:0;border:0;align-items:flex-start;justify-content:center;align-self:center;text-align:left}
     .provider-card .pc-name{font-size:17px;line-height:1.16;font-weight:800;margin:0;overflow-wrap:anywhere}
     .provider-card .pc-tags{gap:4px;margin:0;flex-wrap:wrap;justify-content:flex-start}
@@ -1495,13 +1513,13 @@ const badgeLabels: Record<string, string> = {
     .provider-card .pc-col-metrics .pc-metric{display:contents}
     .provider-card .pc-metric-label{font-size:11px;line-height:1.25;margin:0;grid-row:1;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}
     .provider-card .pc-metric-value{grid-row:2;font-size:24px;line-height:1.1;margin:0;gap:3px;justify-content:flex-start;align-items:baseline;min-width:0;flex-wrap:wrap}
-    .provider-card .pc-metric-value strong{font-size:clamp(24px,7vw,30px);font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+    .provider-card .pc-metric-value strong{font-size:clamp(25px,7.2vw,31px);font-variant-numeric:tabular-nums;font-weight:900;line-height:1.08;overflow-wrap:anywhere}
     .provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(21px,6vw,27px)}
     .provider-card .pc-metric-unit{font-size:12px;white-space:nowrap}
     .provider-card .pc-col-metrics p{grid-column:1/-1;grid-row:3;font-size:12px;line-height:1.35;margin:2px 0 0!important;text-align:left}
     .provider-card .pc-col-actions{grid-column:1/-1;grid-row:3;padding:3px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0}
     .provider-card .pc-rating{grid-column:1/-1}
-    .provider-card .pc-btn-primary,.provider-card .pc-btn-secondary{width:100%;min-width:0;min-height:44px;font-size:13px;font-weight:800;padding:7px 5px;margin:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+    .provider-card .pc-btn-primary,.provider-card .pc-btn-secondary{width:100%;min-width:0;min-height:44px;font-size:13px;font-weight:800;padding:7px 5px;margin:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere;box-shadow:none;border-radius:8px}
     .provider-card .pc-badge{position:static;grid-column:1/-1;grid-row:auto;justify-self:start;margin:0;transform:none}
     .provider-card:has(.pc-badge) .pc-col-logo,.provider-card:has(.pc-badge) .pc-col-info{grid-row:2}
     .provider-card:has(.pc-badge) .pc-col-metrics{grid-row:3}.provider-card:has(.pc-badge) .pc-col-actions{grid-row:4}

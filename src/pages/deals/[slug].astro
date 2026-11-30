@@ -48,9 +48,9 @@ const schemas = [
       ]} />
 
       <!-- Hero -->
-      <div class="card reveal" style="margin-bottom: var(--space-2xl); padding: var(--space-2xl); background: linear-gradient(135deg, var(--gray-900), var(--gray-800)); border: 1px solid var(--border);">
+      <div class="card reveal deal-conversion-hero" style="margin-bottom: var(--space-2xl); padding: var(--space-2xl); background: linear-gradient(135deg, var(--gray-900), var(--gray-800)); border: 1px solid var(--border);">
         <div class="flex items-center gap-lg flex-wrap">
-          <div style="width:72px;height:72px;border-radius:var(--radius-lg);background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <div class="deal-brand-logo" style="width:72px;height:72px;border-radius:var(--radius-lg);background:var(--gray-50);display:flex;align-items:center;justify-content:center;overflow:hidden;">
             {provider.logo ? (
               <img src={provider.logo} alt={provider.name} width="72" height="72" style="padding:8px;object-fit:contain;" />
             ) : (
@@ -76,7 +76,7 @@ const schemas = [
 
       <!-- Urgency Banner -->
       <div class="reveal" style="background: var(--brand-green); color: white; border-radius: var(--radius-lg); padding: var(--space-md) var(--space-xl); margin-bottom: var(--space-2xl); text-align: center; font-weight: 600;">
-        ⏰ Limited Time: These {provider.name} deals expire at the end of {month}. Sign up now to lock in your rate.
+        Check current {provider.name} offers and eligibility at your service address.
       </div>
 
       <!-- Featured Deals / Plans -->

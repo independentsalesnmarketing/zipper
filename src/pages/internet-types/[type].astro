@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -188,9 +189,10 @@ const audienceLinks = audienceMap[typeSlug] || [];
         { name: td.title },
       ]} />
 
-      <div class="reveal" style="max-width: 800px;">
+      <div class="reveal conversion-landing-hero" style="max-width: 800px;">
         <h1 style="font-size: var(--text-4xl); line-height: 1.1; margin-bottom: var(--space-md);">{td.h1}: <span class="gradient-text">Providers, Plans & Availability</span></h1>
         <p style="font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.7;">{td.intro}</p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
       </div>
 
       <!-- Quick Stats -->

@@ -28,7 +28,6 @@ Ask about equipment purchase or rental, installation, shipping, data policies, p
 | [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
 | [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
-| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 
 **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 

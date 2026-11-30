@@ -20,7 +20,6 @@ Rural service varies street by street. Distance from network infrastructure, ter
 | [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
 | [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
-| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35.00 |
 
 **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.

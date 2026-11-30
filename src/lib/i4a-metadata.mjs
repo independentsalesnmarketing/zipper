@@ -53,7 +53,10 @@ function localMeta(f,place,rows,{provider,zip,area}={}){
  const names=rows.map(x=>x.name), first=names.slice(0,2).join(names.length>2?', ':' and '),rate=price(provider||rows.filter(x=>price(x)).sort((a,b)=>a.startingPrice-b.startingPrice)[0]);
  if(provider)return meta(`${provider.name}${/internet/i.test(provider.name)?'':' Internet'} in ${place} | Shop Plans`,desc(`Shop ${provider.name} in ${place}.`,rate?`Listed plans from ${rate} where eligible.`:'Explore plan options for your address.','Compare packages and check service.'));
  const title=zip?`Internet Providers in ZIP ${zip} | ${place}`:area?`Internet Plans in ${place}`:f==='state'?`${place} Internet Providers | Shop Local Plans`:`Internet Providers in ${place} | Shop Plans`;
- return meta(title,desc(`Shopping for internet in ${zip?'ZIP '+zip+' ('+place+')':place}?`,first?`Compare ${first}${names.length>2?' and more':''}.`:'Explore home internet options.',rate?`Listed rates from ${rate} where eligible.`:null,'Check your address.'));
+ const location=zip?'ZIP '+zip+' ('+place+')':place;
+ const full=desc(`Shopping for internet in ${location}?`,first?`Compare ${first}${names.length>2?' and more':''}.`:'Explore home internet options.',rate?`Listed rates from ${rate} where eligible.`:null,'Check your address.');
+ const short=desc(`Shop internet in ${location}.`,first?`Compare ${first}${names.length>2?' and more':''}.`:'Compare plans.','Check your address.');
+ return meta(title,full.length<=170?full:short);
 }
 export function internet4AllMetadata(input,fallback={}){
  const path=normalizePath(input), family=getSeoDisposition(path)?.family, slug=path.split('/').at(-1);

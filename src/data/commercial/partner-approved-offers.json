@@ -71,8 +71,8 @@
       "promotions": [],
       "additionalFiber": [
         {
-          "headline": "Fiber plans by location",
-          "conditions": "Published pricing varies by state and service address. Compare your available fiber tiers before choosing.",
+          "headline": "Choose a local fiber tier",
+          "conditions": "Use your street address to see which Kinetic fiber speeds you can order and the monthly rate for each.",
           "sourceUrl": "https://www.gokinetic.com/fiber-internet",
           "reviewedOn": "2026-11-27"
         }
@@ -115,8 +115,8 @@
       "promotions": [],
       "additionalFiber": [
         {
-          "headline": "Fiber tiers up to 8 Gig",
-          "conditions": "8 Gig service is advertised only for select areas and requires compatible equipment and professional installation. Check local pricing.",
+          "headline": "Explore multi-gig fiber",
+          "conditions": "Shopping for more than 2 Gig? Ask about Brightspeed’s 8 Gig tier, offered in some markets with professional setup and compatible devices.",
           "sourceUrl": "https://internet.brightspeed.com/internet/",
           "reviewedOn": "2026-11-27"
         }

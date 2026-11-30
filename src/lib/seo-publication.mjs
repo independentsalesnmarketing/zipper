@@ -64,6 +64,15 @@ for(const p of listSupplementalExpansionPaths()){
  if(old?.decision==='REDIRECT'||old?.decision==='WITHHELD')throw Error('Supplemental original hold/redirect collision '+p);
  index(p,family,'SUPPLEMENTAL_EXACT_POSTAL_NETWORK_EVIDENCE_AND_LOCAL_COMPARISON');
 }
+// Same-name, same-parent neighborhood duplicates: retain both pages for shoppers.
+// Prefer the original URL for organic search; do not merge ZIP evidence or redirect
+// until geographic reconciliation confirms the appropriate scope.
+export const metadataNeighborhoodAliases=JSON.parse(readFileSync(resolve('src/data/geography/metadata-neighborhood-aliases.json'),'utf8'));
+for(const {alternate,preferred} of metadataNeighborhoodAliases){
+ const a=records.get(alternate),b=records.get(preferred);
+ if(a?.family!=='neighborhood'||b?.family!=='neighborhood'||a.name!==b.name||a.parent!==b.parent||a.state!==b.state||a.legacy||!b.legacy||!isIndex(alternate)||!isIndex(preferred))throw Error('Invalid metadata neighborhood alias '+alternate);
+ utility(alternate,'neighborhood','SAME_NAMED_NEIGHBORHOOD_PREFER_HISTORICAL_URL');
+}
 export function getSeoDisposition(path){return decisions.get(normalizePath(path))||null;}
 export function listSeoDispositions(){return [...decisions.values()].sort((a,b)=>a.path.localeCompare(b.path));}
 export function isIndexable(path){return isIndex(normalizePath(path));}

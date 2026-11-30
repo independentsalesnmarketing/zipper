@@ -23,7 +23,6 @@ Before shopping for internet heading into 2027, compare speed tiers and the full
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
-| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 500 Mbps | $65 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30 |

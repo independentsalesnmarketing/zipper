@@ -22,7 +22,6 @@ Fiber availability is a local question. A provider may report fiber service in a
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
-| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30.00 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 500 Mbps | $65.00 |
 | [Optimum](/provider/optimum) | Fiber 300 | $35.00 |

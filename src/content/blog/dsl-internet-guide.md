@@ -34,7 +34,6 @@ Run a wired speed test with other devices idle, then repeat during household use
 | [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
 | [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
-| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 
 - **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 - **Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.

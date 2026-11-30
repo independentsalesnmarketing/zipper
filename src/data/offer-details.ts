@@ -77,7 +77,7 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Additional fiber tiers",
         "paragraphs": [
-          "Fiber plans by location — Published pricing varies by state and service address. Compare your available fiber tiers before choosing."
+          "Choose a local fiber tier — Use your street address to see which Kinetic fiber speeds you can order and the monthly rate for each."
         ]
       },
       {
@@ -148,7 +148,7 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Additional fiber tiers",
         "paragraphs": [
-          "Fiber tiers up to 8 Gig — 8 Gig service is advertised only for select areas and requires compatible equipment and professional installation. Check local pricing."
+          "Explore multi-gig fiber — Shopping for more than 2 Gig? Ask about Brightspeed’s 8 Gig tier, offered in some markets with professional setup and compatible devices."
         ]
       },
       {

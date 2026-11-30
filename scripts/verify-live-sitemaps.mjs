@@ -53,6 +53,11 @@ async function main() {
   console.log(`Debug file: ${DEBUG_PATH}`);
   console.log(`Chunks expected: ${debug.chunks.length}`);
 
+  if (!debug.index || !debug.chunks.length || !debug.totalUrls) throw Error('No authorized sitemap inventory to verify');
+  const master = await fetchText(`${SITE}/${debug.index.file}`);
+  const expected = debug.chunks.map(c => `${SITE}/${c.file}`);
+  if(master.status!==200 || !master.text.includes('<sitemapindex') || hash(master.text)!==debug.index.sha256 || JSON.stringify(parseLocs(master.text))!==JSON.stringify(expected)) failures.push({file:debug.index.file,error:'Master sitemap index mismatch'});
+  if(debug.chunks.reduce((n,c)=>n+c.urls,0)!==debug.totalUrls) failures.push({error:'Debug total mismatch'});
   for (const chunk of debug.chunks) {
     const url = `${SITE}/${chunk.file}`;
     const r = await fetchText(url);

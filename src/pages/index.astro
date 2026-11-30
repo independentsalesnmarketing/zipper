@@ -1,5 +1,8 @@
 ---
 import Base from '@layouts/Base.astro';
+import SupplementalShopping from '@components/SupplementalShopping.astro';
+import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
+const supplemental=supplementalOffers();
 import SearchBar from '@components/SearchBar.astro';
 import ProviderCard from '@components/ProviderCard.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -69,7 +72,7 @@ const faqs = [
 <Base
   title="Internet Providers Near Me — Cheap High Speed Internet"
   description="Compare fiber and cable internet providers near you. Explore plans, check your ZIP and request help confirming service at your address."
-  marketProviders={partners}
+  marketProviders={partners} supplementalProviders={supplemental}
   ogImage="/OG-Image.png"
   schema={[generateFAQSchema(faqs), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://internet-4-all.com/' }] }]}
 >
@@ -86,7 +89,7 @@ const faqs = [
           Find Internet Providers <span class="gradient-text">in Your Area</span>
         </h1>
         <p class="hero-subtitle">
-          Compare fiber and cable plans near you. Enter your ZIP to find options and request service.
+          Compare home internet plans near you. Enter your ZIP to find options and request service.
         </p>
       </div>
 
@@ -138,6 +141,7 @@ const faqs = [
     </div>
   </section>
 
+  <section class="section"><div class="container"><SupplementalShopping options={supplemental}/></div></section>
   <!-- What brings you here? (Trigger Grid) -->
   <section class="section">
     <div class="container">
@@ -248,7 +252,7 @@ const faqs = [
           <div class="step-number step-number-2">2</div>
           <h4>Compare Plans and Terms</h4>
           <p>Compare advertised download speeds, applicable prices and plan conditions. Ask about equipment, uploads, data allowances and contract terms.</p>
-          <div class="step-highlight">✓ Compare wired partner options</div>
+          <div class="step-highlight">✓ Compare partner options</div>
         </div>
         <div class="step-card reveal reveal-delay-3">
           <div class="step-number step-number-3">3</div>

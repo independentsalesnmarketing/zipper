@@ -2,6 +2,7 @@ import {mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {getZipMarket,listZipCodes,getCommercialProviders,getCityMarket,listCityRoutes,getNeighborhoodMarket,listNeighborhoodResearchRoutes} from '../src/lib/commercial-market.mjs';
+import {getSupplementalMask} from '../src/lib/supplemental-market.mjs';
 const root=new URL('../public/data/markets/',import.meta.url),dir=root.pathname;
 rmSync(dir,{recursive:true,force:true});mkdirSync(dir,{recursive:true});
 const ids=getCommercialProviders(), index=new Map(ids.map((p,i)=>[p.slug,i]));
@@ -11,14 +12,14 @@ function addName(name,state,zips){const n=key(name);if(!n||!zips.length)return;c
 const stateCounts=ids.map(()=>({})), stateZips=ids.map(()=>new Map());
 for(const zip of listZipCodes()){
  const m=getZipMarket(zip),prefix=zip.slice(0,3),sh=shards.get(prefix)||{};
- sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPriceNote,p.offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology,o.contract,o.priceScope]),p.startingPriceScope];})];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
+ sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPriceNote,p.offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology,o.contract,o.priceScope]),p.startingPriceScope];}),getSupplementalMask(zip)];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
 }
 // Include named cities and neighborhood ZIP associations only where the adapter has evidence.
 for(const path of listCityRoutes()){const m=getCityMarket(path);if(m)addName(m.name,m.state,m.zips);}
 for(const path of listNeighborhoodResearchRoutes()){const m=getNeighborhoodMarket(path);if(m)addName(m.name,m.state,m.zips);}
 const metrics={zipRecords:listZipCodes().length,zipShards:shards.size,nameShards:names.size,maxZipGzip:0,maxNameGzip:0,bytes:0};
 function write(name,obj,kind){const s=JSON.stringify(obj);writeFileSync(join(dir,name),s);metrics.bytes+=Buffer.byteLength(s);const bytes=gzipSync(s).length;if(kind)metrics[kind]=Math.max(metrics[kind],bytes);}
-for(const [prefix,rows] of shards)write(`zip-${prefix}.json`,{providers:ids,rows},'maxZipGzip');
+for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
 for(const [prefix,rows] of names)write(`name-${prefix}.json`,[...rows.values()].map(([name,state,zips])=>[name,state,[...zips].sort()]).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])),'maxNameGzip');
 write('providers.json',ids);
 // Maps are local state-level service-presence graphics, not address-level coverage or percentages.

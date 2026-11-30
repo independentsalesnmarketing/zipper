@@ -1,5 +1,8 @@
 ---
 import Base from '@layouts/Base.astro';
+import SupplementalShopping from '@components/SupplementalShopping.astro';
+import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
+const supplemental=supplementalOffers();
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
 import ProviderCard from '@components/ProviderCard.astro';
@@ -20,14 +23,15 @@ const lowestPrice = Math.min(...allProviders.map(p => getMinPrice(p)));
 const fastestSpeed = Math.max(...allProviders.map(p => getMaxSpeed(p)));
 const totalStates = [...new Set(allProviders.flatMap(p => p.coverage))].length;
 
-const faqs=[{question:'How do I find internet providers near me?',answer:'Enter your ZIP to compare wired partner plans, advertised prices and service reports. Select your preferred plan to get connected.'},{question:'What is the lowest advertised rate?',answer:'Our partner guide includes rates from '+formatPrice(lowestPrice)+'/mo where eligible. Review offer terms and the regular rate before ordering.'},{question:'Which providers offer the fastest speeds?',answer:'Advertised tiers reach '+formatSpeed(fastestSpeed)+'. Choose a speed tier based on household use and available equipment.'},{question:'Should I choose fiber or cable?',answer:'Fiber can support high upload capacity; cable offers fast download tiers. Compare the available plan at your address.'},{question:'Do plans require contracts?',answer:partners.map(p=>p.name+': '+p.contract).join('; ')}];
+const faqs=[{question:'How do I find internet providers near me?',answer:'Enter your ZIP to compare home internet partner plans, advertised prices and service reports. Select your preferred plan to get connected.'},{question:'What is the lowest advertised rate?',answer:'Our partner guide includes rates from '+formatPrice(lowestPrice)+'/mo where eligible. Review offer terms and the regular rate before ordering.'},{question:'Which providers offer the fastest speeds?',answer:'Advertised tiers reach '+formatSpeed(fastestSpeed)+'. Choose a speed tier based on household use and available equipment.'},{question:'Should I choose fiber or cable?',answer:'Fiber can support high upload capacity; cable offers fast download tiers. Compare the available plan at your address.'},{question:'Do plans require contracts?',answer:partners.map(p=>p.name+': '+p.contract).join('; ')}];
 
 
 ---
 <Base
   title="Compare Internet Providers Near You"
-  description="Compare fiber and cable internet plans, advertised rates and offer terms. Find service near your ZIP and get connected."
+  description="Compare fiber, cable, wireless and satellite internet plans, advertised rates and offer terms. Find service near your ZIP and get connected."
   marketProviders={markets}
+  supplementalProviders={supplemental}
   schema={[
     generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Providers', url: 'https://internet-4-all.com/providers' }]),
     generateItemListSchema(allProviders.map(p => ({
@@ -56,10 +60,10 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       <div class="reveal" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); text-align: center;">
         <div style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-lg);">
           <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--brand-blue);">All</div>
-          <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em;">Major Providers</div>
+          <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em;">Provider partners</div>
         </div>
         <div style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-lg);">
-          <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--brand-blue);">Live</div>
+          <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--brand-blue);">Reported</div>
           <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em;">FCC Data</div>
         </div>
         <div style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-lg);">
@@ -94,6 +98,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
     </div>
   </section>
 
+  <section class="section"><div class="container"><SupplementalShopping options={supplemental}/></div></section>
   <!-- ===== SEARCH RESULTS (hidden until search) ===== -->
   <section class="section" id="results-section">
     <div class="container">

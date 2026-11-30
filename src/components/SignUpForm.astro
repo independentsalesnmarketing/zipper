@@ -12,18 +12,21 @@
  */
 import { getNationalAdvertisedMarket } from '@lib/commercial-market.mjs';
 import { toSignupCatalog } from '@lib/market-view.mjs';
+import { supplementalOffers } from '@lib/supplemental-catalog.mjs';
 
 interface Props {
   providerSlug?: string;
   marketProviders?: any[];
+  supplementalProviders?: any[];
   serviceZip?: string;
 }
-const { providerSlug, marketProviders, serviceZip } = Astro.props;
+const { providerSlug, marketProviders, supplementalProviders, serviceZip } = Astro.props;
 
 // Serialize partner data for client-side use
 const national=getNationalAdvertisedMarket();
-const partnerData=toSignupCatalog(marketProviders??national);
-const allProviderNames:Record<string,string>=Object.fromEntries(national.map(p=>[p.slug,p.name]));
+const additional=supplementalProviders??(marketProviders===undefined?supplementalOffers():[]);
+const partnerData=toSignupCatalog([...(marketProviders??national),...additional]);
+const allProviderNames:Record<string,string>=Object.fromEntries([...national,...supplementalOffers()].map(p=>[p.slug,p.name]));
 ---
 
 <!-- Sign-Up Modal Overlay -->
@@ -1530,7 +1533,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Partner data from server
-  interface PartnerPlan { name: string; speed: number; uploadSpeed: number|null; price: number|null; regularPrice: number|null; contract: string; dataCap: string; features: string[]; priceNote?: string; }
+  interface PartnerPlan { name: string; speed: number|null; uploadSpeed: number|null; price: number|null; regularPrice: number|null; contract: string; dataCap: string; features: string[]; priceNote?: string; }
   interface PartnerInfo { slug: string; name: string; logo: string | null; plans: PartnerPlan[]; }
   const defaultPartners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
   let partners=defaultPartners;
@@ -1915,7 +1918,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dataCap = opt.dataset.dataCap || '';
     const features = (opt.dataset.features || '').split('|').filter(Boolean);
 
-    const speedLabel = formatBandwidth(speed);
+    const speedLabel = speed>0?formatBandwidth(speed):'Confirm at your address';
     const uploadLabel = upload>0?formatBandwidth(upload):'Confirm with provider';
     const savings = regPrice - price;
 
@@ -2089,7 +2092,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(partner.logo){providerLogo.src=partner.logo;providerLogo.style.display="";}else{providerLogo.removeAttribute("src");providerLogo.style.display="none";}
       providerLogo.alt = partner.name;
       titleEl.textContent = `Sign Up for ${partner.name}`;
-      subtitleEl.textContent = `Complete the form to get started with ${partner.name}. We'll handle the rest.`;
+      subtitleEl.textContent = ['att-air','starlink'].includes(partner.slug)?`Request an address check for ${partner.name}. Plan eligibility and pricing must be confirmed.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
       modalInner.classList.add('su-branded');
 
       // Populate plans
@@ -2097,8 +2100,8 @@ document.addEventListener('DOMContentLoaded', () => {
       partner.plans.forEach(pl => {
         const opt = document.createElement('option');
         opt.value = pl.name;
-        opt.textContent = marketScoped?pl.name:formatPlanOptionLabel(pl.name, pl.speed);
-        opt.dataset.speed = String(pl.speed);
+        opt.textContent = marketScoped?pl.name:formatPlanOptionLabel(pl.name, pl.speed??0);
+        opt.dataset.speed = String(pl.speed??0);
         if(pl.uploadSpeed!=null)opt.dataset.uploadSpeed=String(pl.uploadSpeed);
         if(pl.price!=null)opt.dataset.price=String(pl.price);
         if(pl.regularPrice!=null)opt.dataset.regularPrice=String(pl.regularPrice);
@@ -2533,7 +2536,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(zip){
       void lookupZip(zip).then(m=>{
         if(seq!==requestSequence)return;
-        const catalog=(m?.providers??[]).filter(p=>Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:null,price:o.monthlyPrice,regularPrice:null,contract:o.contract??'',dataCap:'',features:[],priceNote:o.priceNote,priceScope:o.priceScope}))}));
+        const catalog=[...(m?.providers??[]),...(m?.wirelessOptions??[])].filter(p=>Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:null,price:o.monthlyPrice,regularPrice:null,contract:o.contract??'',dataCap:'',features:[],priceNote:o.priceNote,priceScope:o.priceScope}))}));
         openModal(catalog.some(p=>p.slug===slug)?slug:undefined,plan||undefined,catalog,zip);
       }).catch(()=>{if(seq===requestSequence)openModal(undefined,undefined,[],zip);});
     }else openModal(defaultPartners.some(p=>p.slug===slug)?slug:undefined,plan||undefined);

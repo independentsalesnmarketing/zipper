@@ -1,5 +1,6 @@
 /** Narrow, explicit preservation of clicked historical supporting pages. Not an expansion of the sales network. */
 import {getNationalAdvertisedMarket,getZipEvidence,listZipCodes,getStateMarket} from './commercial-market.mjs';
+import {supplementalProvider} from './supplemental-catalog.mjs';
 import {getLegacyDisposition} from './geographic-routes.mjs';
 const guides=new Map(getNationalAdvertisedMarket().map(p=>[p.slug,p]));
 const reviewed='2026-11-30';
@@ -19,7 +20,7 @@ const education={
  'tmobile-5g':{name:'T-Mobile 5G Home Internet',type:'Fixed wireless',description:'T-Mobile Home Internet uses a gateway on its cellular network. It is separate from T-Mobile Fiber, and the two products have different eligibility and performance characteristics.',source:'https://www.t-mobile.com/home-internet/plans',questions:'Verify 5G signal and typical speeds at home; do not use a fiber price as a quote for wireless service.'},
 };
 const comparisonSlugs=['altafiber-vs-att-air','altafiber-vs-att-fiber','altafiber-vs-brightspeed','altafiber-vs-spectrum','altafiber-vs-tmobile-fiber','altafiber-vs-verizon','att-air-vs-brightspeed','att-air-vs-earthlink','att-air-vs-frontier','att-air-vs-kinetic','att-air-vs-spectrum','att-air-vs-tmobile-fiber','att-air-vs-verizon','att-fiber-vs-earthlink','att-fiber-vs-kinetic','brightspeed-vs-earthlink','brightspeed-vs-kinetic','brightspeed-vs-verizon','earthlink-vs-kinetic','earthlink-vs-spectrum','earthlink-vs-tmobile-fiber','earthlink-vs-verizon','frontier-vs-kinetic','frontier-vs-verizon','kinetic-vs-spectrum','kinetic-vs-verizon','tmobile-fiber-vs-verizon'];
-const providers=['altafiber','att-air','consolidated-communications','fidium','geolinks','lumen','mediacom','verizon'];
+const providers=['altafiber','att-air','consolidated-communications','fidium','geolinks','lumen','mediacom','verizon','starlink'];
 const speedTests=['altafiber','fidium','mediacom','sparklight','starlink','tmobile-5g'];
 const records=new Map();
 for(const s of comparisonSlugs)records.set('/compare/'+s,{family:'historical-comparison',slugs:s.split('-vs-'),index:true});
@@ -32,7 +33,7 @@ const providersByZip=new Map();
 for(const z of listZipCodes())for(const v of getZipEvidence(z)){if(!providersByZip.has(v.slug))providersByZip.set(v.slug,new Set());providersByZip.get(v.slug).add(z);}
 function info(slug){
  const e=education[slug];const p=guides.get(e?.partnerSlug||slug);
- if(e)return {...e,partner:p||null,reviewed};
+ if(e)return {...e,partner:p||null,supplemental:supplementalProvider(slug),reviewed};
  if(!p)throw Error('Unrecognized historical provider '+slug);
  return {name:p.name,type:p.technologies.map(t=>t==='fiber'?'Fiber':'Cable').join(' / '),description:'Compare the listed wired plans and the actual connection type offered at your address. Published prices are not address quotes.',questions:p.contractTerms,partner:p,reviewed};
 }

@@ -1,6 +1,8 @@
 ---
 import Base from '@layouts/Base.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
+import SupplementalShopping from '@components/SupplementalShopping.astro';
+import {getSupplementalMarket} from '@lib/supplemental-market.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import ProviderCard from '@components/ProviderCard.astro';
@@ -19,6 +21,7 @@ export function getStaticPaths(){
 const {path}=Astro.props;
 const market=getTemplateMarket(path);
 if(!market)throw Error('Missing city market '+path);
+const supplemental=getSupplementalMarket(market.zipCodes);
 const cityData={name:market.name,state:market.state,slug:path.split('/').at(-1),zipCodes:market.zipLinks.map(z=>z.zip)};
 const stateName=stateNames[market.state]||market.state;
 const statePath=listTemplatePaths('state').find(p=>getRouteRecord(p).state===market.state);
@@ -68,6 +71,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
   description={meta.description}
   schema={schemas}
   marketProviders={market.providers}
+  supplementalProviders={supplemental}
 >
 <StickyCallBar text={`Best internet deals in ${cityData.name} — get connected`} />
 
@@ -87,7 +91,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     { label: 'FAQ', href: '#faq' },
   ]} />
 
-  <LocalShoppingHero location={cityData.name+", "+stateName} count={market.providers.length} scope={"Compare advertised fiber and cable plans. Service, speed and price vary by address."}/>
+  <LocalShoppingHero location={cityData.name+", "+stateName} count={market.providers.length} scope={"Compare fiber, cable and additional home internet options. Service, speed and price vary by address."}/>
 
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl);">
     <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
@@ -106,12 +110,14 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     </div>
   </div>
 
+  <SupplementalShopping options={supplemental}/>
+
   <!-- STATS BAR -->
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl);">
     <div class="stats-bar">
       <div class="stat-item">
         <div class="stat-value">{partners.length}</div>
-        <div class="stat-label">Partner options</div>
+        <div class="stat-label">Wired partner options</div>
       </div>
       <div class="stat-item">
         <div class="stat-value">{formatSpeed(maxSpd)}</div>

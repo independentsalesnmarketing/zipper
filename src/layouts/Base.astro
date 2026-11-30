@@ -17,18 +17,20 @@ interface Props {
   noSuffix?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
   marketProviders?: any[];
+  supplementalProviders?: any[];
   serviceZip?: string;
 }
 
 const {
   title,
-  description = 'Compare wired internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
+  description = 'Compare home internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
   canonical,
   ogImage = '/OG-Image.png',
   noindex = false,
   noSuffix = true,
   schema,
   marketProviders,
+  supplementalProviders,
   serviceZip,
 } = Astro.props;
 
@@ -147,7 +149,7 @@ const schemas = schema
   <Footer />
   <Assistant />
   <ConversionBoost />
-  <SignUpForm marketProviders={marketProviders} serviceZip={serviceZip} />
+  <SignUpForm marketProviders={marketProviders} supplementalProviders={supplementalProviders} serviceZip={serviceZip} />
 
   <!-- Scroll reveal observer -->
   <script>

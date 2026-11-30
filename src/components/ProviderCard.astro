@@ -17,6 +17,7 @@ const provider:any=marketProvider?toOriginalProvider(marketProvider):legacyProvi
 if(!provider)throw Error('Provider card requires a provider');
 const minPrice = marketProvider?advertisedPrice(provider):getMinPrice(provider);
 const maxSpeed = getMaxSpeed(provider);
+const requiresAddressCheck=marketProvider?.addressQualification===true;
 const callForPricing = minPrice===null||isCallForPricing(provider);
 const planPrice=(plan:any)=>plan.promoPrice==null?'Check pricing':formatPrice(plan.promoPrice);
 const cardTerms=provider.startingPriceNote||provider.plans.find((o:any)=>o.promoPrice===minPrice)?.priceNote;
@@ -47,7 +48,7 @@ const badgeLabels: Record<string, string> = {
       )}
     </a>
     {provider.isPartner && (
-      <span class="pc-recommended-chip">Service partner</span>
+      <span class="pc-recommended-chip">{requiresAddressCheck?'Address check':'Service partner'}</span>
     )}
   </div>
 
@@ -92,7 +93,7 @@ const badgeLabels: Record<string, string> = {
       {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
     </div>
     <div class="pc-metric">
-      <div class="pc-metric-label">Advertised download up to</div>
+      <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Advertised download up to'}</div>
       <div class="pc-metric-value">
         {maxSpeed>0?<><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">Explore plans</strong>}
       </div>
@@ -123,7 +124,7 @@ const badgeLabels: Record<string, string> = {
       data-event-category="conversion"
       data-event-label={`signup-${provider.slug}`}
     >
-      Get Connected
+      {requiresAddressCheck?'Check Availability':'Get Connected'}
     </a>
     <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug} aria-haspopup="dialog">
       View Plans
@@ -138,7 +139,7 @@ const badgeLabels: Record<string, string> = {
     <div class="pc-modal-header">
       <div style="display:flex;align-items:center;gap:12px;">
         {provider.logo ? (
-          <img src={provider.logo} alt={`${provider.name} internet provider logo`} width="40" height="40" style="object-fit:contain;" />
+          <img src={provider.logo} alt={`${provider.name} internet provider logo`} width="40" height="40" loading="lazy" decoding="async" style="object-fit:contain;" />
         ) : (
           <span style="font-weight:800;font-size:var(--text-xl);color:var(--brand-blue);">{provider.name.charAt(0)}</span>
         )}
@@ -156,7 +157,7 @@ const badgeLabels: Record<string, string> = {
             <span class="badge badge-blue" style="font-size:0.6rem;margin-bottom:8px;">Most Popular</span>
           )}
           <div class="pc-modal-plan-name">{plan.name}</div>
-          <div class="pc-modal-plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
+          <div class="pc-modal-plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
           {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{plan.pricePrefix}</div>}
           <div class="pc-modal-plan-price">
             {planPrice(plan)}{plan.promoPrice!=null&&<span>/mo</span>}
@@ -169,7 +170,7 @@ const badgeLabels: Record<string, string> = {
             {plan.features.slice(0, 3).map(f => <li>{f}</li>)}
           </ul>
           <a href="#get-connected" class="btn btn-cta w-full" style="margin-top:auto;font-size:var(--text-sm);" data-signup-provider={provider.slug} data-signup-plan={plan.name}>
-            Get This Plan
+            {requiresAddressCheck?'Check This Plan':'Get This Plan'}
           </a>
         </div>
       ))}
@@ -185,7 +186,7 @@ const badgeLabels: Record<string, string> = {
     {provider.plans.map((plan, i) => (
       <div class={`plan-card ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
-        <div class="plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
+        <div class="plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
         <div class="plan-speed-unit">download speed</div>
         {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
         <div class="plan-price">

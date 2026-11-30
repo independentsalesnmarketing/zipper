@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {getZipMarket,listZipCodes,getCommercialProviders,getCityMarket,listCityRoutes,getNeighborhoodMarket,listNeighborhoodResearchRoutes} from '../src/lib/commercial-market.mjs';
 import {getSupplementalMask} from '../src/lib/supplemental-market.mjs';
+import {listSupplementalNewCityRecords} from '../src/lib/supplemental-local.mjs';
 const root=new URL('../public/data/markets/',import.meta.url),dir=root.pathname;
 rmSync(dir,{recursive:true,force:true});mkdirSync(dir,{recursive:true});
 const ids=getCommercialProviders(), index=new Map(ids.map((p,i)=>[p.slug,i]));
@@ -16,6 +17,7 @@ for(const zip of listZipCodes()){
 }
 // Include named cities and neighborhood ZIP associations only where the adapter has evidence.
 for(const path of listCityRoutes()){const m=getCityMarket(path);if(m)addName(m.name,m.state,m.zips);}
+for(const m of listSupplementalNewCityRecords())addName(m.name,m.state,m.zips);
 for(const path of listNeighborhoodResearchRoutes()){const m=getNeighborhoodMarket(path);if(m)addName(m.name,m.state,m.zips);}
 const metrics={zipRecords:listZipCodes().length,zipShards:shards.size,nameShards:names.size,maxZipGzip:0,maxNameGzip:0,bytes:0};
 function write(name,obj,kind){const s=JSON.stringify(obj);writeFileSync(join(dir,name),s);metrics.bytes+=Buffer.byteLength(s);const bytes=gzipSync(s).length;if(kind)metrics[kind]=Math.max(metrics[kind],bytes);}

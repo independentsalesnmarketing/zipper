@@ -3,6 +3,7 @@ import Base from '@layouts/Base.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
 import SupplementalShopping from '@components/SupplementalShopping.astro';
 import {getSupplementalMarket} from '@lib/supplemental-market.mjs';
+import {expansionCityLinks} from '@lib/supplemental-local.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import ProviderCard from '@components/ProviderCard.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -19,6 +20,7 @@ const context=marketContext(path);
 if(!context)throw Error('Missing reconciled market: '+path);
 const {m:market,summary,stateName,name,label,zips,faqs,cityParent,statePath}=context;
 const supplemental=getSupplementalMarket(market.zipCodes);
+const additionalCities=expansionCityLinks(market.state).filter(v=>!context.cityLinks.some(x=>x.path===v.path));
 const meta={h1Prefix:'Internet Providers in',title:'Internet Providers in '+label+' | Compare Plans',description:'Compare '+market.providers.map((p:any)=>p.name).join(', ')+' internet options in '+label+'. Check ZIP-area service, plan terms and address availability.'};
 const crumbs=[{name:'Internet Providers',url:'/providers'},...(market.family!=='state'?[{name:stateName,url:statePath}]:[]),...(cityParent?[{name:cityParent.label,url:cityParent.path}]:[]),{name:label}];
 const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-all.com'},...crumbs.map((c:any)=>({name:c.name,url:'https://internet-4-all.com'+(c.url||path)}))]),generateFAQSchema(faqs)];
@@ -70,6 +72,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     </details>
   </div>
 
+  {additionalCities.length>0&&<section style="margin-bottom:var(--space-2xl)"><h2>More local internet guides in {stateName}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">{additionalCities.map(v=><a class="card" style="padding:12px" href={v.path+'/'}>{v.name}</a>)}</div></section>}
   <div id="faq" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Frequently asked questions — internet in {label}</h2>{faqs.map((faq:any)=><details class="faq-item"><summary class="faq-question">{faq.question}</summary><div class="faq-answer"><div class="faq-answer-inner">{faq.answer}</div></div></details>)}</div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><div class="card" style="padding:var(--space-xl)"><h2>Ready to get connected in {name}?</h2><p>Request help confirming service at your address, plan conditions and installation timing.</p><a href="#get-connected" class="btn btn-cta btn-lg">Get connected</a> <a href="/check-availability" class="btn btn-secondary">Check another ZIP</a></div></div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><p class="text-sm"><strong>About these listings:</strong> We show wired internet partners with reported ZIP-area service and additional wireless or satellite options for address checks. We may receive compensation when customers order through us. Other providers may serve your home. Prices and service vary by address. <a href="/methodology">Learn how we compare options</a>.</p></div>

@@ -5,10 +5,11 @@ import SearchBar from '@components/SearchBar.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import { stateNames } from '@lib/providers';
 import {stateDirectory,marketContext} from '@lib/market-context.mjs';
+import {expansionStateDirectory,expansionCityLinks,supplementalLocalContext} from '@lib/supplemental-local.mjs';
 import { generateBreadcrumbSchema } from '@lib/utils';
 
 const year = new Date().getFullYear();
-const statePages=stateDirectory().map(st=>{const ctx=marketContext(st.path);return {...st,abbr:st.state,cities:ctx.cityLinks,providers:ctx.m.providers};});
+const statePages=expansionStateDirectory().map(st=>{const ctx=marketContext(st.path),supp=ctx?null:supplementalLocalContext(st.path);const cities=[...new Set([...(ctx?.cityLinks??[]).map(v=>v.path),...expansionCityLinks(st.state).map(v=>v.path)])];return {...st,abbr:st.state,cities,providers:ctx?.m.providers??supp?.wired??[]};});
 
 const regions: Record<string, string[]> = {
   'Northeast': ['CT','DE','DC','ME','MD','MA','NH','NJ','NY','PA','RI','VT','VA','WV'],
@@ -24,7 +25,7 @@ const schema = generateBreadcrumbSchema([
 ---
 <Base
   title={`Internet Providers by State (${year})`}
-  description={`Explore state and city guides and compare wired internet plans by ZIP. `}
+  description={`Explore all 50 states and Washington, D.C. Compare wired, wireless and satellite internet plans by service ZIP. `}
   schema={[schema]}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -56,7 +57,7 @@ const schema = generateBreadcrumbSchema([
                 <a href={sp.path} class="card state-link-card" style="padding: var(--space-lg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;">
                   <div style="font-weight: 700; font-size: var(--text-lg); color: var(--text-primary); margin-bottom: var(--space-xs);">{sp.name}</div>
                   <div style="font-size: var(--text-xs); color: var(--text-tertiary);">
-                    {providerCount}+ providers · {cityCount.toLocaleString()} cities
+                    {providerCount?`${providerCount} wired partners · `:''}{cityCount.toLocaleString()} city guides
                   </div>
                 </a>
               );

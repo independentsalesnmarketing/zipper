@@ -7,6 +7,7 @@ import {getPhase5CandidatePaths,getPublicationDisposition} from './phase3-dispos
 import {getCityMarket,getNeighborhoodMarket,getZipEvidence,getCommercialProviders,getZipMarket} from './commercial-market.mjs';
 import {listHistoricalLocationPaths} from './historical-location-guides.mjs';
 import {listHistoricalEditorialPaths} from './historical-editorial-guides.mjs';
+import {listSupplementalExpansionPaths,getSupplementalExpansionFamily} from './supplemental-local.mjs';
 export const SITE='https://internet-4-all.com';
 export const normalizePath=p=>{if(typeof p!=='string'||!p.startsWith('/')||p.startsWith('//')||/[?#\\\s]/.test(p))return null;return p==='/404.html'?'/404':p.replace(/\/+$/,'')||'/';};
 export const canonicalFor=p=>{const path=normalizePath(p);if(!path)throw Error('Invalid canonical path '+p);return SITE+(path==='/'?'/':path+'/');};
@@ -55,6 +56,14 @@ for(const slug of ['spectrum','xfinity','comcast','att','cox','frontier'])utilit
 // These narrowly selected lookup guides are not commercial landing pages.
 for(const p of listHistoricalLocationPaths()){if(['INDEX','NOINDEX_FOLLOW','REDIRECT'].includes(decisions.get(p)?.decision))throw Error('Legacy location collision '+p);utility(p,'historical-location','EXACT_LEGACY_IDENTITY_AND_POSTAL_LOOKUP');}
 for(const v of listHistoricalEditorialPaths()){if(['INDEX','NOINDEX_FOLLOW','REDIRECT'].includes(decisions.get(v.path)?.decision))throw Error('Legacy editorial collision '+v.path);set(v.path,v.family,v.index?'INDEX':'NOINDEX_FOLLOW','REVIEWED_HISTORICAL_EDUCATIONAL_OR_LOOKUP_GUIDE');}
+// Supplemental publication is a distinct evidence-backed expansion; the nine wired candidate rules are unchanged.
+// Existing historical routes are upgraded in place, never duplicated or mass redirected.
+for(const p of listSupplementalExpansionPaths()){
+ const old=decisions.get(p),family=getSupplementalExpansionFamily(p);
+ if(old?.decision==='INDEX'&&!(old.family==='historical-provider'&&family==='historical-provider'))throw Error('Supplemental index collision '+p);
+ if(old?.decision==='REDIRECT'||old?.decision==='WITHHELD')throw Error('Supplemental original hold/redirect collision '+p);
+ index(p,family,'SUPPLEMENTAL_EXACT_POSTAL_NETWORK_EVIDENCE_AND_LOCAL_COMPARISON');
+}
 export function getSeoDisposition(path){return decisions.get(normalizePath(path))||null;}
 export function listSeoDispositions(){return [...decisions.values()].sort((a,b)=>a.path.localeCompare(b.path));}
 export function isIndexable(path){return isIndex(normalizePath(path));}

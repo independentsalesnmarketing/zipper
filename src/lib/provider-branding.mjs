@@ -9,6 +9,7 @@ const brands=Object.freeze({
  'att-fiber':['att-fiber','att.com','AT&T Fiber'], brightspeed:['brightspeed','brightspeed.com','Brightspeed'],
  'verizon-fios':['verizon','verizon.com','Verizon Fios'], spectrum:['spectrum','spectrum.com','Spectrum'],
  optimum:['optimum','optimum.com','Optimum'], xfinity:['xfinity','xfinity.com','Xfinity'],
+ 'tmobile-5g':['tmobile-5g','t-mobile.com','T-Mobile Home Internet'],
  'att-air':['att-air','att.com','AT&T Internet Air'], starlink:['starlink','starlink.com','Starlink'],
 });
 const aliases=Object.freeze({att:'att-fiber',tmobile:'tmobile-fiber',metronet:'tmobile-fiber','t-mobile-fiber':'tmobile-fiber',verizon:'verizon-fios','att-internet-air':'att-air'});

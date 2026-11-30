@@ -30,6 +30,7 @@ function cards(zips,state){
 }
 function market(name,state,zips){return {name,state,zips:[...new Set(zips)],providers:cards(zips,state),availabilityNote:qualifiedCopy};}
 export function getZipMarket(zip){if(typeof zip!=='string'||!/^\d{5}$/.test(zip)||!Object.hasOwn(data.zip,zip))return null;const [name,state]=data.zip[zip];return market(name,state,[zip]);}
+export function getAssociatedMarket(name,state,zips){return market(name,state,zips.filter(z=>Object.hasOwn(data.zip,z)&&data.zip[z][1]===state));}
 export function getCityMarket(path){const row=data.city[String(path).replace(/\/$/,'')];return row?market(...row):null;}
 export function getNeighborhoodMarket(route){const row=data.area[String(route).replace(/\/$/,'')];if(!row||row[4])return null;return {...market(row[0],row[1],row[2]),scopeNote:'Internet options in nearby ZIP areas. Check your service address.'};}
 export function getStateMarket(state){const key=String(state).toUpperCase();const zips=stateZips.get(key);return zips?market(key,key,zips):null;}

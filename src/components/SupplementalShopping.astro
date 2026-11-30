@@ -1,7 +1,9 @@
 ---
 import ProviderCard from '@components/ProviderCard.astro';
+import {expansionLinksForMarket} from '@lib/supplemental-local.mjs';
 interface Props { options:any[]; title?:string; }
 const {options,title='Compare wireless and satellite internet'}=Astro.props;
+const localLinks=expansionLinksForMarket(Astro.url.pathname);
 const prioritized=[...options].sort((a,b)=>Number(b.slug==='starlink')-Number(a.slug==='starlink'));
 ---
 {options.length>0&&<section class="supplemental-shopping" aria-label={title} style="margin-bottom:var(--space-2xl)">
@@ -9,4 +11,5 @@ const prioritized=[...options].sort((a,b)=>Number(b.slug==='starlink')-Number(a.
  <p class="text-secondary" style="margin-bottom:var(--space-md)">These options require an address check. Published prices and plan choices may vary by service location.</p>
  {prioritized.some(p=>p.slug==='starlink')&&<p class="text-sm text-secondary">Starlink orders are completed directly with Starlink. We may earn compensation from qualifying purchases.</p>}
  <div class="flex flex-col gap-md">{prioritized.map(p=><ProviderCard marketProvider={p}/>)}</div>
+ {localLinks.length>0&&<div class="flex flex-wrap gap-sm" style="margin-top:var(--space-md)">{localLinks.map(v=><a class="btn btn-secondary btn-sm" href={v.path+'/'}>{v.name} local guide</a>)}</div>}
 </section>}

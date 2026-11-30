@@ -1,3 +1,4 @@
+import {writeNetworkReports} from './compile-network-reports.mjs';
 import {mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
@@ -24,6 +25,7 @@ function write(name,obj,kind){const s=JSON.stringify(obj);writeFileSync(join(dir
 for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
 for(const [prefix,rows] of names)write(`name-${prefix}.json`,[...rows.values()].map(([name,state,zips])=>[name,state,[...zips].sort()]).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])),'maxNameGzip');
 write('providers.json',ids);
+metrics.networkReportShards = writeNetworkReports(dir);
 // Maps are local state-level service-presence graphics, not address-level coverage or percentages.
 const shapes=JSON.parse(readFileSync(new URL('../src/data/geography/state-map-paths.json',import.meta.url),'utf8'));
 const mapdir=new URL('../public/maps/markets/',import.meta.url).pathname;rmSync(mapdir,{recursive:true,force:true});mkdirSync(mapdir,{recursive:true});

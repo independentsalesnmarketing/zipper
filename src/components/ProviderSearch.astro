@@ -39,7 +39,7 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
   </div>
 
   <!-- Results -->
-  <div id="ps-results">
+  <div id="ps-results" tabindex="-1">
     {initialMarket && <>
       <h3>Internet options near {initialMarket.name}, {initialMarket.state} {zip}</h3>
       <p class="text-secondary">These providers report service in this ZIP area. Plans and availability depend on your service address.</p>
@@ -375,13 +375,31 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
 </style>
 
 <script>
- import {searchInto,zipFromInput} from '../lib/client/static-market.mjs';
+ import {networkReports,searchInto,zipFromInput} from '../lib/client/static-market.mjs';
  const root=document.getElementById('ps-root');
  if(root){const container=document.getElementById('ps-results');const input=document.getElementById('ps-input') as HTMLInputElement|null;const form=document.getElementById('ps-form');
  const params=new URLSearchParams(location.search);const explicit=params.get('zip')||zipFromInput(params.get('addr'))||params.get('place');const initial=explicit;
- let sequence=0;async function run(query:string){if(!container)return;const current=++sequence;const scratch=document.createElement('div');container.textContent='Finding internet options…';const result=await searchInto(scratch,query);if(current!==sequence)return;container.replaceChildren(...scratch.childNodes);const fallback=document.getElementById('static-providers');if(fallback)fallback.style.display='none';if(result)window.dispatchEvent(new CustomEvent('ps:results',{detail:{count:result.providers.length,location:'ZIP '+result.zip}}));}
+ let sequence = 0;
+ async function run(query:string) {
+   if (!container) return;
+   const current = ++sequence;
+   const scratch = document.createElement('div');
+   container.textContent = 'Finding internet options…';
+   const result = await searchInto(scratch, query);
+   if (current !== sequence) return;
+   container.replaceChildren(...scratch.childNodes);
+   const fallback = document.getElementById('static-providers');
+   if (fallback) fallback.style.display = 'none';
+   if (!location.hash && container.getBoundingClientRect().top > window.innerHeight / 2) {
+     container.focus({preventScroll:true});
+     container.scrollIntoView({block:'start'});
+   }
+   if (result) window.dispatchEvent(new CustomEvent('ps:results', {detail:{
+     count:result.providers.length, location:'ZIP ' + result.zip
+   }}));
+ }
  form?.addEventListener('submit',e=>{e.preventDefault();if(input?.value.trim())void run(input.value.trim());});
- if(initial){if(input)input.value=initial;void run(initial);}else if(params.has('addr')&&container){container.textContent='Enter the five-digit ZIP code for your address to see internet options.';}else if(root.dataset.initial==='1'){const fallback=document.getElementById('static-providers');if(fallback)fallback.style.display='none';}else if(container){container.replaceChildren();}
+ if(initial){if(input)input.value=initial;void run(initial);}else if(params.has('addr')&&container){container.textContent='Enter the five-digit ZIP code for your address to see internet options.';}else if(root.dataset.initial==='1'){if(root.dataset.zip)container?.append(networkReports(root.dataset.zip));const fallback=document.getElementById('static-providers');if(fallback)fallback.style.display='none';}else if(container){container.replaceChildren();}
  }
 </script>
 
@@ -541,4 +559,13 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
 <style is:global>
   .ps-provider-link {font-weight:800; color:var(--text-primary); text-decoration:underline; text-underline-offset:.18em}
   .ps-provider-link:hover {color:var(--brand-blue)}
+</style>
+
+<style is:global>
+  #ps-results {scroll-margin-top:6rem}
+  .zip-network-reports {margin:1rem 0; padding:.25rem 1rem; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface)}
+  .zip-network-reports summary {cursor:pointer; padding:.8rem 0; font-weight:700; color:var(--brand-blue)}
+  .zip-network-reports ul {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); padding:0; gap:.5rem; margin:1rem 0; list-style:none}
+  .zip-network-reports li {padding:.5rem .75rem; background:var(--bg-secondary); border-radius:.4rem}
+  .zip-network-reports a {display:inline-block; padding:.5rem 0; text-decoration:underline}
 </style>

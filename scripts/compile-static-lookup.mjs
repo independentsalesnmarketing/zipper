@@ -4,6 +4,8 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {getZipMarket,listZipCodes,getCommercialProviders,getCityMarket,listCityRoutes,getNeighborhoodMarket,listNeighborhoodResearchRoutes} from '../src/lib/commercial-market.mjs';
 import {getSupplementalMask} from '../src/lib/supplemental-market.mjs';
 import {listSupplementalNewCityRecords} from '../src/lib/supplemental-local.mjs';
+import {listTemplatePaths} from '../src/lib/template-market.mjs';
+const zipPages=new Set(listTemplatePaths('zip').map(path=>path.split('/').filter(Boolean).at(-1)));
 const root=new URL('../public/data/markets/',import.meta.url),dir=root.pathname;
 rmSync(dir,{recursive:true,force:true});mkdirSync(dir,{recursive:true});
 const ids=getCommercialProviders(), index=new Map(ids.map((p,i)=>[p.slug,i]));
@@ -21,7 +23,7 @@ for(const m of listSupplementalNewCityRecords())addName(m.name,m.state,m.zips);
 for(const path of listNeighborhoodResearchRoutes()){const m=getNeighborhoodMarket(path);if(m)addName(m.name,m.state,m.zips);}
 const metrics={zipRecords:listZipCodes().length,zipShards:shards.size,nameShards:names.size,maxZipGzip:0,maxNameGzip:0,bytes:0};
 function write(name,obj,kind){const s=JSON.stringify(obj);writeFileSync(join(dir,name),s);metrics.bytes+=Buffer.byteLength(s);const bytes=gzipSync(s).length;if(kind)metrics[kind]=Math.max(metrics[kind],bytes);}
-for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
+for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask,zipPages.has(zip)?1:0];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
 for(const [prefix,rows] of names)write(`name-${prefix}.json`,[...rows.values()].map(([name,state,zips])=>[name,state,[...zips].sort()]).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])),'maxNameGzip');
 write('providers.json',ids);
 // Maps are local state-level service-presence graphics, not address-level coverage or percentages.

@@ -446,9 +446,10 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
 </style>
 
 <script>
+ import {resolveZipUrl} from '../lib/client/static-market.mjs';
  const list=document.getElementById('provider-list');const wrap=document.getElementById('provider-list-container');if(wrap)wrap.style.display='';
  const items=Array.from(list?.querySelectorAll<HTMLElement>('.provider-item')||[]);let filter='all';
  function update(){const sort=(document.getElementById('sort-select') as HTMLSelectElement)?.value;const sorted=[...items];if(sort==='price')sorted.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));else if(sort==='speed')sorted.sort((a,b)=>Number(b.dataset.speed)-Number(a.dataset.speed));else if(sort==='footprint')sorted.sort((a,b)=>Number(b.dataset.footprint)-Number(a.dataset.footprint));for(const item of sorted){item.style.display=filter==='all'||item.dataset.types?.split(',').includes(filter)?'':'none';list?.append(item);}}
  document.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter||'all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));update();}));document.getElementById('sort-select')?.addEventListener('change',update);update();
- const params=new URLSearchParams(location.search);if(params.has('zip'))location.replace('/check-availability?zip='+encodeURIComponent(params.get('zip')||''));
+ const params=new URLSearchParams(location.search);if(params.has('zip'))void resolveZipUrl(params.get('zip')||'').then(destination=>location.replace(destination));
 </script>

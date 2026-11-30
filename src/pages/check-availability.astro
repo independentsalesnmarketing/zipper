@@ -136,8 +136,8 @@ const schemas = [
         </div>
       </div>
 
-      <!-- Top Providers -->
-      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+      <!-- Top Providers: national discovery only, never local search results -->
+      <div id="ca-national-providers" class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-sm);">Top Internet Providers to Check At Your Address</h2>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">
           Explore partner providers. Enter your ZIP to narrow your options before confirming your address.
@@ -222,6 +222,15 @@ const schemas = [
 </Base>
 
 <script>
+ import {resolveZipUrl,lookupUrl} from '../lib/client/static-market.mjs';
  const params=new URLSearchParams(location.search);
- if(params.has('zip')||params.has('place')||params.has('addr')){const wrap=document.getElementById('ca-ps-wrap');if(wrap)wrap.style.display='';}
+ if(params.has('zip')||params.has('place')||params.has('addr')){
+   const wrap=document.getElementById('ca-ps-wrap');if(wrap)wrap.style.display='';
+   const national=document.getElementById('ca-national-providers');if(national)national.style.display='none';
+   const duplicateSearch=document.getElementById('ps-search');if(duplicateSearch)duplicateSearch.style.display='none';
+ }
+ const zip=params.get('zip');
+ if(zip&&/^\d{5}$/.test(zip)&&!params.has('addr')&&!params.has('place')&&!params.has('lat')&&!params.has('lng')){
+   void resolveZipUrl(zip).then(destination=>{if(destination!==lookupUrl(zip))location.replace(destination);});
+ }
 </script>

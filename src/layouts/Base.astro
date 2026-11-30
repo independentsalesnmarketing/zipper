@@ -228,23 +228,7 @@ const schemas = schema
       }
     });
 
-    // Track form submissions
-    document.addEventListener('submit', (e) => {
-      const form = e.target;
-      if (form && form.getAttribute('data-form') === 'order') {
-        const eventName = 'order_form_submit';
-        const eventCategory = 'conversion';
-        const eventLabel = 'order-form';
-
-        if (typeof gtag !== 'undefined') {
-          gtag('event', eventName, {
-            'event_category': eventCategory,
-            'event_label': eventLabel
-          });
-        }
-
-      }
-    });
+    // Completed order events are emitted only by the receiver-aware form handler.
   </script>
 
   <!-- Page transition loader logic -->

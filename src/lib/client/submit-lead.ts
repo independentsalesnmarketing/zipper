@@ -3,7 +3,10 @@
  * which appends to a Google Sheet and sends email notification via Resend.
  */
 
+import {deliverLead} from './lead-receipt.mjs';
 const SHEET_URL = import.meta.env.PUBLIC_LEAD_WEBHOOK_URL || '';
+// Enable only after a controlled test verifies readable acknowledgement from the existing script.
+const ACKNOWLEDGEMENT = import.meta.env.PUBLIC_LEAD_ACKNOWLEDGEMENT === 'true';
 
 export interface LeadData {
   form_type: 'signup' | 'contact';
@@ -47,11 +50,11 @@ function validateLead(data: LeadData): string | null {
   return null;
 }
 
-export async function submitLead(data: LeadData): Promise<boolean> {
+export async function submitLead(data: LeadData): Promise<{status:'not_sent'|'unconfirmed'|'acknowledged'}> {
   // Sanitize all string fields
   const clean: LeadData = {
     form_type: data.form_type,
-    page_url: sanitize(data.page_url) || window.location.href,
+    page_url: window.location.origin + window.location.pathname,
   };
   const stringKeys: (keyof LeadData)[] = [
     'order_ref', 'first_name', 'last_name', 'phone', 'email', 'address', 'city', 'state', 'zip',
@@ -63,26 +66,7 @@ export async function submitLead(data: LeadData): Promise<boolean> {
   }
 
   const error = validateLead(clean);
-  if (error) {
-    console.error('[Lead] Validation failed:', error);
-    return false;
-  }
-
-  if (!SHEET_URL) {
-    console.error('[Lead] PUBLIC_LEAD_WEBHOOK_URL not configured — lead lost');
-    return false;
-  }
-
-  try {
-    await fetch(SHEET_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' }, // avoid CORS preflight
-      body: JSON.stringify(clean),
-      mode: 'no-cors', // Google Apps Script doesn't return CORS headers; response is opaque but request succeeds
-    });
-    // With no-cors the response is opaque (status 0) — treat any non-exception as success
-    return true;
-  } catch {
-    return false;
-  }
+  if (error || !SHEET_URL) return {status:'not_sent'};
+  const receipt = await deliverLead(SHEET_URL,clean,{acknowledgement:ACKNOWLEDGEMENT});
+  return {status:receipt.status as 'not_sent'|'unconfirmed'|'acknowledged'};
 }

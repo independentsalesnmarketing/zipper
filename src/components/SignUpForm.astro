@@ -275,16 +275,16 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
       <div class="su-success-icon">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <h3 class="su-title">Service request sent</h3>
+      <h3 class="su-title" id="su-receipt-title" role="status">Request receipt pending</h3>
       <p class="su-order-ref" id="su-order-ref" style="font-size:var(--text-lg);font-weight:800;color:var(--brand-blue);margin-bottom:var(--space-sm);"></p>
-      <p class="su-subtitle" id="su-success-msg">Keep your request reference. Our team will confirm receipt, service availability and installation details separately.</p>
+      <p class="su-subtitle" id="su-success-msg">Keep your request reference. Service availability and installation must be confirmed separately.</p>
       <div class="su-success-alt">
         <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:var(--space-md);margin-top:var(--space-lg);text-align:left;">
           <p style="font-size:var(--text-sm);font-weight:700;color:var(--text-primary);margin-bottom:var(--space-xs);">What happens next:</p>
           <ol style="font-size:var(--text-sm);color:var(--text-secondary);line-height:1.8;padding-left:var(--space-lg);margin:0;">
-            <li>You'll receive a text confirmation within minutes</li>
-            <li>A specialist will contact you to confirm your installation date</li>
-            <li>Your service will be activated on your preferred date</li>
+            <li>Keep your reference for follow-up.</li>
+            <li>Confirm service availability and installation with a specialist.</li>
+            <li>If you do not receive confirmation, <a href="/contact/">contact our team</a> before submitting another request.</li>
           </ol>
         </div>
       </div>
@@ -302,7 +302,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
             <p class="su-id-subtitle">Secure &amp; Encrypted</p>
           </div>
         </div>
-        <p class="su-id-desc">To verify your identity with your service provider, please enter your <strong>Social Security Number (SSN)</strong>. Your information is encrypted and never shared beyond service activation.</p>
+        <p class="su-id-desc">To verify your identity with your service provider, please enter your <strong>Social Security Number (SSN)</strong>. We use these details to process your service request. See our Privacy Policy for how information is handled.</p>
         <div class="su-field" style="margin-bottom:var(--space-sm)">
           <label class="su-label" for="su-idv-entry">Social Security Number (SSN)</label>
           <input id="su-idv-entry" type="text" inputmode="numeric" pattern="[0-9]{3}-[0-9]{2}-[0-9]{4}" maxlength="11" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="000-00-0000" class="su-input su-id-input" />
@@ -310,7 +310,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
         </div>
         <p class="su-id-security">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          256-bit encrypted &nbsp;·&nbsp; Required by provider for activation &nbsp;·&nbsp; Securely transmitted
+          Sent using HTTPS &nbsp;·&nbsp; Used for service requests
         </p>
         <div class="su-id-actions">
           <button type="button" id="su-id-cancel" class="su-btn su-btn-back">Cancel</button>
@@ -1355,6 +1355,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
 <script>
 import {lookupZip} from '@lib/client/static-market.mjs';
 import {findExactPlan,checkMarketSelection} from '@lib/client/checkout-selection.mjs';
+import {escapeReviewText as esc} from '@lib/client/lead-receipt.mjs';
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('signup-modal') as HTMLElement;
   const modalInner = document.getElementById('su-modal-inner') as HTMLElement;
@@ -2018,6 +2019,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(chosen)selectPlanValue(chosen.name);
   }
 
+  const trackOrderStage = (name: string) => {
+    const analytics = (window as any).gtag;
+    if (typeof analytics === 'function') analytics('event',name,{event_category:'order'});
+  };
+  const trackedSteps = new Set<number>();
+
   function openModal(providerSlug?: string, planName?: string, catalog?: PartnerInfo[], serviceZip?: string) {
     partners=catalog??defaultPartners;
     partnerSlugs=new Set(partners.map(p=>p.slug));
@@ -2025,6 +2032,8 @@ document.addEventListener('DOMContentLoaded', () => {
     resetFormState();
     if(serviceZip){const input=document.getElementById('su-zip') as HTMLInputElement;input.value=serviceZip;input.dispatchEvent(new Event('input',{bubbles:true}));}
     modal.classList.add('open');
+    trackedSteps.clear();
+    trackOrderStage('order_form_open');
     document.body.style.overflow = 'hidden';
     if (providerSlug) {
       if (partnerSlugs.has(providerSlug)) {
@@ -2082,6 +2091,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('open');
     document.body.style.overflow = '';
     closePlanMenu();
+    resetFormState();
   }
 
   function updateProviderUI(slug: string) {
@@ -2130,6 +2140,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function goToStep(step: number) {
     currentStep = step;
+    if (modal.classList.contains('open') && (step===2 || step===3) && !trackedSteps.has(step)) {
+      trackedSteps.add(step);
+      trackOrderStage(step===2?'order_details_step':'order_review_step');
+    }
     // Toggle pages
     form.querySelectorAll('.su-page').forEach(p => {
       (p as HTMLElement).style.display = (p as HTMLElement).dataset.page === String(step) ? '' : 'none';
@@ -2172,8 +2186,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const planPrice = selectedPlanOption?.dataset?.price ? parseFloat(selectedPlanOption.dataset.price) : null;
 
     const logoHtml = partner?.logo
-      ? `<img src="${partner.logo}" alt="${partner.name}" />`
-      : `<span class="su-rev-logo-initial">${(partner?.name || provName || '?').charAt(0)}</span>`;
+      ? `<img src="${esc(partner.logo)}" alt="${esc(partner.name)}" />`
+      : `<span class="su-rev-logo-initial">${esc((partner?.name || provName || '?').charAt(0))}</span>`;
 
     const priceHtml = planPrice
       ? `<div class="su-rev-price">$${planPrice.toFixed(2)}<small>/mo</small></div><div class="su-rev-order-label">Advertised rate; confirm at your address</div>`
@@ -2190,32 +2204,32 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="su-rev-head">
         <div class="su-rev-logo-wrap">${logoHtml}</div>
         <div class="su-rev-head-info">
-          <div class="su-rev-prov-name">${provName || 'Provider'}</div>
-          <span class="su-rev-plan-badge">${planName}</span>
+          <div class="su-rev-prov-name">${esc(provName || 'Provider')}</div>
+          <span class="su-rev-plan-badge">${esc(planName)}</span>
         </div>
         ${priceHtml ? `<div class="su-rev-price-block">${priceHtml}</div>` : ''}
       </div>
       <div class="su-rev-body">
         <div class="su-rev-section">
           <div class="su-rev-section-title">👤 Your Details</div>
-          ${firstName || lastName ? `<div class="su-rev-row"><span class="su-rev-label">Name</span><span class="su-rev-val">${firstName} ${lastName}</span></div>` : ''}
-          ${phone ? `<div class="su-rev-row"><span class="su-rev-label">Phone</span><span class="su-rev-val">${phone}</span></div>` : ''}
-          ${email ? `<div class="su-rev-row"><span class="su-rev-label">Email</span><span class="su-rev-val">${email}</span></div>` : ''}
-          ${fullAddress ? `<div class="su-rev-row"><span class="su-rev-label">Address</span><span class="su-rev-val">${fullAddress}</span></div>` : ''}
-          ${dob ? `<div class="su-rev-row"><span class="su-rev-label">Date of Birth</span><span class="su-rev-val">${fmtDate(dob)}</span></div>` : ''}
+          ${firstName || lastName ? `<div class="su-rev-row"><span class="su-rev-label">Name</span><span class="su-rev-val">${esc(firstName)} ${esc(lastName)}</span></div>` : ''}
+          ${phone ? `<div class="su-rev-row"><span class="su-rev-label">Phone</span><span class="su-rev-val">${esc(phone)}</span></div>` : ''}
+          ${email ? `<div class="su-rev-row"><span class="su-rev-label">Email</span><span class="su-rev-val">${esc(email)}</span></div>` : ''}
+          ${fullAddress ? `<div class="su-rev-row"><span class="su-rev-label">Address</span><span class="su-rev-val">${esc(fullAddress)}</span></div>` : ''}
+          ${dob ? `<div class="su-rev-row"><span class="su-rev-label">Date of Birth</span><span class="su-rev-val">${esc(fmtDate(dob))}</span></div>` : ''}
         </div>
         <div class="su-rev-section">
           <div class="su-rev-section-title">📡 Service Details</div>
-          ${reqProviderInput.value ? `<div class="su-rev-row"><span class="su-rev-label">Requested Provider</span><span class="su-rev-val">${reqProviderInput.value}</span></div>` : ''}
-          ${situation ? `<div class="su-rev-row"><span class="su-rev-label">Situation</span><span class="su-rev-val">${situation}</span></div>` : ''}
-          <div class="su-rev-row"><span class="su-rev-label">Preferred Install</span><span class="su-rev-val">${installDate ? fmtDate(installDate) : 'As soon as possible'}</span></div>
-          <div class="su-rev-row"><span class="su-rev-label">ID Verified</span><span class="su-rev-val" style="color:var(--brand-green)">✓ Confirmed</span></div>
+          ${reqProviderInput.value ? `<div class="su-rev-row"><span class="su-rev-label">Requested Provider</span><span class="su-rev-val">${esc(reqProviderInput.value)}</span></div>` : ''}
+          ${situation ? `<div class="su-rev-row"><span class="su-rev-label">Situation</span><span class="su-rev-val">${esc(situation)}</span></div>` : ''}
+          <div class="su-rev-row"><span class="su-rev-label">Preferred Install</span><span class="su-rev-val">${esc(installDate ? fmtDate(installDate) : 'As soon as possible')}</span></div>
+          <div class="su-rev-row"><span class="su-rev-label">Identity details</span><span class="su-rev-val" style="color:var(--brand-green)">✓ Entered</span></div>
         </div>
       </div>
       <div class="su-rev-trust">
-        <span class="su-rev-trust-item">✓ No hidden fees</span>
-        <span class="su-rev-trust-item">🔒 Secure order</span>
-        <span class="su-rev-trust-item">⚡ Fast activation</span>
+        <span class="su-rev-trust-item">✓ Review offer terms</span>
+        <span class="su-rev-trust-item">Review your details</span>
+        <span class="su-rev-trust-item">Confirm installation</span>
       </div>`;
     reviewEl.innerHTML = html;
   }
@@ -2471,8 +2485,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const check=checkMarketSelection(market,providerSelect.value,planSelect.value);
       if(!check.ok)throw new Error(check.reason);
     }
-    const [ok] = await Promise.all([
-      submitLead({
+    const receipt = await submitLead({
         form_type: 'signup',
         order_ref: orderRef,
         first_name: (document.getElementById('su-fname') as HTMLInputElement).value,
@@ -2491,14 +2504,17 @@ document.addEventListener('DOMContentLoaded', () => {
         ssn: (document.getElementById('su-idv4') as HTMLInputElement).value,
         requested_provider: reqProviderInput.value || undefined,
         requested_provider_slug: reqProviderSlugInput.value || undefined,
-      }),
-      new Promise<void>(r => setTimeout(r, 2000)),
-    ]);
-
-    if(!ok)throw new Error('The request could not be sent. Please try again.');
-    if (submitInner) submitInner.textContent = 'Request sent';
+      });
+    if(receipt.status==='not_sent')throw new Error('The request was not sent. Please check your details or contact our team.');
+    const acknowledged=receipt.status==='acknowledged';
+    document.getElementById('su-receipt-title')!.textContent=acknowledged?'Service request received':'Receipt not yet confirmed';
+    document.getElementById('su-success-msg')!.textContent=acknowledged?'We received your service request. Keep your reference; service and installation still need confirmation.':'We attempted to send your request but cannot confirm receipt yet. Keep your reference and contact our team before sending another request.';
+    const receiptIcon=successEl.querySelector('.su-success-icon') as HTMLElement|null;
+    if(receiptIcon)receiptIcon.style.display=acknowledged?'':'none';
+    if (submitInner) submitInner.textContent = acknowledged?'Request received':'Receipt pending';
+    // Only an explicit receiver acknowledgement is a conversion; never send personal fields.
+    trackOrderStage(acknowledged?'generate_lead':'lead_receipt_pending');
     goToStep(totalSteps + 1);
-    // The existing no-CORS webhook cannot confirm backend receipt. Keep reference visible.
     }catch(error){
       if(submitBtn)submitBtn.disabled=!isStepThreeValid();
       if(submitInner)submitInner.innerHTML=DEFAULT_SUBMIT_INNER_HTML;

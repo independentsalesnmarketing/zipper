@@ -1,7 +1,7 @@
 var RESEND_API_KEY = (function() {
   try {
-    return PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY') || 're_NTZ43Rgx_46UM8PmK4PA3cURQ9dwRa795';
-  } catch (e) { return 're_NTZ43Rgx_46UM8PmK4PA3cURQ9dwRa795'; }
+    return PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY') || '';
+  } catch (e) { return ''; }
 })();
 
 var SPREADSHEET_ID = (function() {

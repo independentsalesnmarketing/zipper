@@ -1,73 +1,15 @@
-# Deployment & Google Search Console Setup
+# Internet-4-All — relaunch deployment contract
 
-## Build & Sitemap (Automated)
+## Source and build
 
-```bash
-npm run build
-```
+Use only the isolated `internet4all-relaunch-2026-11-29` branch until the owner authorizes promotion. Astro is static; `npm ci` then `npm run build` compiles the local market/ZIP shards, generates HTML, validates the authoritative publication ledger, and writes the sitemap and redirect files in `dist/`. The existing Netlify project and domain remain unchanged. No new backend, coverage database, paid coverage API, SSR or prefetch is required.
 
-This now runs two steps automatically:
-1. `astro build` — generates all 19K+ city/ZIP pages in `dist/`
-2. `node scripts/generate-sitemap.mjs` — crawls `dist/`, generates `dist/sitemap.xml` (or `dist/sitemap-1.xml` ... `dist/sitemap-N.xml` + index if >10K URLs), and writes `dist/robots.txt`
+## Preview and release
 
-**The `robots.txt` and `sitemap.xml` in `public/` are development-only placeholders.** The real production files are written to `dist/` during the build.
-
----
-
-## Google Search Console: One-Time Setup
-
-### Step 1 — Verify ownership
-Go to https://search.google.com/search-console → add property `https://internet-4-all.com`
-
-Choose **HTML file verification**:
-1. Download the verification file (e.g. `googleXXXXXXXXXXXXXXXX.html`)
-2. Place it in `/workspaces/zipper/public/`
-3. Run `npm run build` to include it in `dist/`
-4. Deploy and click **Verify** in GSC
-
-### Step 2 — Submit the sitemap
-Once verified:
-1. In GSC → **Sitemaps** (left sidebar)
-2. Enter: `sitemap.xml`
-3. Click **Submit**
-
-GSC will crawl the sitemap index, discover all child sitemaps, and begin indexing.
-
-### Step 3 — Request indexing for priority pages
-For the highest-value pages, manually request indexing via the URL Inspection tool:
-- `https://internet-4-all.com/` (homepage)
-- `https://internet-4-all.com/providers`
-- `https://internet-4-all.com/affordable-internet`
-- `https://internet-4-all.com/low-income-internet`
-- `https://internet-4-all.com/bill-shock`
-- `https://internet-4-all.com/internet-affordability-index`
-- `https://internet-4-all.com/internet-monopoly-report`
-- Top 10 state pages (e.g. `/internet-providers/texas`)
-
----
-
-## Sitemap Structure (after build)
-
-| File | Contents | URLs |
-|------|----------|------|
-| `sitemap.xml` | Sitemap index | Points to child sitemaps |
-| `sitemap-1.xml` | Homepage + core pages | Priority 1.0–0.9 |
-| `sitemap-2.xml` | State pages, provider pages | Priority 0.8 |
-| `sitemap-3.xml` | City pages | Priority 0.7 |
-| `sitemap-4+.xml` | ZIP code pages | Priority 0.5 |
-
-Total expected: ~50,000+ URLs across 5–6 sitemap files.
-
----
-
-## Redeployment Checklist
-
-- [ ] Run `npm run build` (auto-runs sitemap generator)
-- [ ] Verify `dist/sitemap.xml` is a sitemap index (not a single-file)
-- [ ] Verify `dist/robots.txt` references `https://internet-4-all.com/sitemap.xml`
-- [ ] Deploy `dist/` to production host
-- [ ] In GSC → Sitemaps → re-submit `sitemap.xml` if you get "Couldn't fetch" errors
-- [ ] Check GSC Coverage report 48hrs later for indexing progress
+- Do not perform production deployment or enable `I4A_RELEASE_AUTHORIZED` until all source and rendered QA, live lead receipt, and billing/control gates pass. The default build is noindex/nofollow with an empty sitemap. Authorized output includes only approved ledger routes and exact redirects.
+- Use `node --test tests/*.test.mjs` after `node scripts/compile-static-lookup.mjs` for source regressions; this does not replace the Phase 10 full Astro build and browser tests. The generated ledger, not a fixed page count, controls sitemap eligibility. Sitemaps are split into groups of up to 10,000 URLs. Validate actual HTTP, canonical URLs, redirects, links and content before Search Console submission.
+- Confirm Netlify team credit headroom and project-specific bot/rate controls; preserve legitimate Google/Bing traffic. The 3,000-credit monthly budget is a shared-team target, not a guarantee. Validate initial shopping transfer <=300 KB compressed and <=15 requests, additional lookup <=50 KB, maps on demand; review actual traffic and usage. Do not decommission the existing database before verified no-database release and recoverable backup.
+- Existing `PUBLIC_LEAD_WEBHOOK_URL` remains the only intake endpoint. Keep its value private. Default browser delivery retains the original single no-CORS POST, but reports receipt pending, not success. `PUBLIC_LEAD_ACKNOWLEDGEMENT=true` is an opt-in for a readable JSON acknowledgement from the same endpoint, only after a controlled test proves CORS/receiver behavior. No automatic retry when delivery is ambiguous. Confirm exact reference in the receiver and notification separately. Do not send synthetic customer identity information, rotate/revoke the exposed historical credential, and verify actual script properties and data-handling procedures before release. The repository Apps Script reference copy is not a deployment instruction.
 
 ## Provider branding (Logo.dev)
 

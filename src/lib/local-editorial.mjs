@@ -18,7 +18,7 @@ export function selectCityResearch(evidence,zips){
  for(const f of evidence?.facts||[]){
   if(!allowed.has(f.category)||f.period!=='2025-12-31'||!local.has(f.zip)||!Array.isArray(f.refs)||!f.refs.length||typeof f.detail!=='string'||!f.detail.trim()||seen.has(f.category))continue;
   seen.add(f.category);out.push({zip:f.zip,detail:shoppingFact(f),period:f.period});
-  if(out.length===2)break;
+  // Preserve every distinct, dated, locally supported category in the source.
  }
  return out;
 }

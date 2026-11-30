@@ -10,6 +10,7 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import SearchBar from '@components/SearchBar.astro';
 import GeographicMarketComparison from '@components/GeographicMarketComparison.astro';
 import GeographicMarketGuide from '@components/GeographicMarketGuide.astro';
+import MarketResearchDepth from '@components/MarketResearchDepth.astro';
 import {listTemplatePaths} from '@lib/template-market.mjs';
 import {marketContext} from '@lib/market-context.mjs';
 import {formatMarketPrice as price,formatMarketSpeed as speed} from '@lib/market-view.mjs';
@@ -43,10 +44,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
 
   <LocalShoppingHero location={stateName} count={market.providers.length+supplemental.length} scope={"Compare providers reporting service in parts of this state. Check your ZIP for local options."}/>
 
-  <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Internet providers in {label}</h2><p class="text-secondary">{context.scope} Compare the plans and prices where eligible, and check the actual service address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
+  <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Internet providers in {label}</h2><p class="text-secondary">{context.scope} Compare the plans and prices where eligible, and check the actual service address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any,i:number)=><ProviderCard marketProvider={p} rank={i+1} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental}/>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>
+  <MarketResearchDepth context={context}/>
 
   <GeographicMarketGuide context={context}/>
   <!-- Broadband Glossary -->

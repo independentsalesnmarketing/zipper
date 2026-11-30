@@ -93,7 +93,7 @@ const badgeLabels: Record<string, string> = {
           ? <strong style="font-size:var(--text-base);">Explore plans</strong>
           : <><strong>{formatPrice(minPrice)}</strong><span class="pc-metric-unit">/mo</span></>}
       </div>
-      {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
+
     </div>
     <div class="pc-metric">
       <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Download up to'}</div>
@@ -129,13 +129,14 @@ const badgeLabels: Record<string, string> = {
       data-event-category="conversion"
       data-event-label={handoff?"starlink":`signup-${provider.slug}`}
     >
-      {handoff?'Shop Starlink':requiresAddressCheck?'Check Availability':'Get Connected'}
+      {handoff?'Shop Starlink':'Get Connected'}
     </a>
     <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug} aria-haspopup="dialog">
       View Plans
     </button>
   </div>
 
+  {cardTerms&&<p class="pc-offer-terms">{cardTerms}</p>}
 </div>
 
 <!-- Plans Modal -->
@@ -1537,6 +1538,10 @@ const badgeLabels: Record<string, string> = {
     .pc-modal-footer{padding:10px 14px}
   }
 
+/* Keep the original card hierarchy, correct the flattened metrics and give logo artwork room. */
+.provider-card .pc-offer-terms{font-size:12px;line-height:1.4;margin:0;color:var(--text-secondary);grid-column:1/-1;padding:0 15px 10px}.provider-card .pc-col-metrics .pc-metric{display:flex;flex-direction:column;gap:5px;min-width:0;align-items:flex-start}.provider-card .pc-col-metrics .pc-metric-value{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}.provider-card .pc-col-metrics .pc-metric-label{white-space:normal;text-align:left}.provider-card .pc-logo-link img{width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain}.provider-card .pc-col-metrics{background:#eef4f1;border-radius:9px;border:0}.provider-card.provider-card--partner{border-color:#c9d8d2;background:#fff;box-shadow:0 3px 12px #172d2320}.provider-card .pc-col-info{justify-content:center}.provider-card .pc-btn-primary{background:#087457;color:white;box-shadow:none}.provider-card .pc-btn-secondary{border-color:#aebfb6;color:#1c4135}.provider-card .pc-metric-value strong{letter-spacing:-.035em}
+@media(min-width:901px){.provider-card{grid-template-columns:minmax(150px,20%) minmax(0,1fr) minmax(225px,32%) minmax(140px,19%);min-height:0}.provider-card .pc-logo-link{height:92px;max-width:210px}.provider-card .pc-col-metrics{gap:16px;padding:12px!important}.provider-card .pc-col-logo,.provider-card .pc-col-info,.provider-card .pc-col-actions{padding:12px!important}.provider-card .pc-offer-terms{grid-column:2/-1}}
+@media(max-width:900px){.provider-card{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px;padding:10px;min-height:0}.provider-card .pc-col-logo{grid-column:1;grid-row:1;padding:0}.provider-card .pc-col-info{grid-column:2;grid-row:1;padding:0}.provider-card .pc-col-metrics{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:12px}.provider-card .pc-col-actions{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:8px}.provider-card .pc-offer-terms{grid-column:1/-1;grid-row:4;padding:0 2px}.provider-card .pc-logo-link{height:72px!important;max-width:175px!important}.provider-card:has(.pc-badge) .pc-offer-terms{grid-row:5}.provider-card:has(.pc-badge) .pc-col-logo,.provider-card:has(.pc-badge) .pc-col-info{grid-row:2}.provider-card:has(.pc-badge) .pc-col-metrics{grid-row:3}.provider-card:has(.pc-badge) .pc-col-actions{grid-row:4}}
 </style>
 
 <script>

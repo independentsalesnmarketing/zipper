@@ -1,0 +1,18 @@
+---
+import {getCityEditorialEvidence} from '@lib/commercial-market.mjs';
+import {selectCityResearch} from '@lib/local-editorial.mjs';
+interface Props{context:any}
+const {context:c}=Astro.props;
+const local=c.cityParent?selectCityResearch(getCityEditorialEvidence(c.cityParent.path),c.zips):[];
+const total=c.zipRows.length;
+const mix=c.zipRows.reduce((a:any,z:any)=>{const f=z.providers.some((p:any)=>p.fiber),b=z.providers.some((p:any)=>p.cable);a[f&&b?'both':f?'fiber':b?'cable':'none']++;return a;},{both:0,fiber:0,cable:0,none:0});
+const examples=c.zipRows.filter((z:any)=>z.providers.length>1).slice(0,4);
+const measures=[{name:'Fiber and cable',n:mix.both},{name:'Fiber only among listed partners',n:mix.fiber},{name:'Cable only among listed partners',n:mix.cable},{name:'No listed wired partner',n:mix.none}];
+---
+<section class="research-depth" aria-labelledby="local-landscape"><h2 id="local-landscape">{c.name} Internet Landscape</h2>
+<p>Compare the types of internet reported in the ZIP areas covered by this guide. These counts describe postal areas, not the percentage of households served.</p>
+<div class="research-measures">{measures.map(v=><div class="research-measure"><strong>{v.n.toLocaleString()}</strong><span>{v.name}</span><div class="research-track" aria-hidden="true"><span style={'width:'+ (total?100*v.n/total:0)+'%'}></span></div></div>)}</div>
+{examples.length>0&&<div class="research-panel"><h3>Places to compare multiple networks</h3><div class="research-examples">{examples.map((z:any)=><a href={z.path}><strong>ZIP {z.zip}</strong><span>{z.providers.map((p:any)=>p.name).join(' · ')}</span></a>)}</div></div>}
+{local.length>0&&<div class="research-panel"><h3>Local Network Differences</h3>{local.map((f:any)=><p><strong>ZIP {f.zip}:</strong> {f.detail}</p>)}<p class="text-sm">FCC fixed broadband reporting, December 2025. <a href="https://broadbandmap.fcc.gov/">Source: National Broadband Map</a>.</p></div>}
+</section>
+<style>.research-depth{margin-bottom:var(--space-2xl);border:1px solid #d1ded8;background:#f3f7f4;padding:clamp(14px,2.5vw,26px);border-radius:12px}.research-depth h2{margin-bottom:9px}.research-depth>p{color:#40544d}.research-measures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.research-measure{background:#fff;border:1px solid #d8e3dc;border-radius:9px;padding:12px;min-width:0}.research-measure strong{font-size:26px;color:#12634e;display:block}.research-measure>span{font-size:13px;line-height:1.3;display:block;min-height:34px}.research-track{height:6px;background:#e1e9e5;border-radius:5px;margin-top:9px}.research-track span{display:block;height:100%;background:#138263;border-radius:5px}.research-panel{margin-top:20px}.research-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.research-examples a{display:flex;flex-direction:column;background:white;border:1px solid #d4dfd9;border-radius:8px;padding:12px;text-decoration:none}.research-examples span{font-size:13px;color:#43554e}.research-panel p{margin:8px 0}@media(max-width:650px){.research-measures{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>

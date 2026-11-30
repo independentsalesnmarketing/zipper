@@ -93,7 +93,7 @@ const badgeLabels: Record<string, string> = {
           ? <strong style="font-size:var(--text-base);">Explore plans</strong>
           : <><strong>{formatPrice(minPrice)}</strong><span class="pc-metric-unit">/mo</span></>}
       </div>
-      {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
+
     </div>
     <div class="pc-metric">
       <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Download up to'}</div>
@@ -135,6 +135,10 @@ const badgeLabels: Record<string, string> = {
       View Plans
     </button>
   </div>
+  {cardTerms && <details class="pc-offer-terms">
+    <summary>Price and eligibility details</summary>
+    <p>{cardTerms}</p>
+  </details>}
 
 </div>
 
@@ -1612,3 +1616,11 @@ const badgeLabels: Record<string, string> = {
     if (e.key === 'Escape') closeAllPlanModals();
   });
 </script>
+
+<style>
+  .pc-offer-terms {grid-column:1/-1; width:100%; border-top:1px solid var(--border); background:var(--bg-secondary); padding:0 1rem}
+  .pc-offer-terms summary {cursor:pointer; width:fit-content; padding:.7rem 0; color:var(--brand-blue); font-weight:700; font-size:.875rem}
+  .pc-offer-terms p {margin:0 0 .85rem; max-width:78ch; line-height:1.55; color:var(--text-secondary)}
+  .provider-card .pc-col-info {align-self:center}
+  @media(max-width:900px){.pc-offer-terms {grid-row:auto}}
+</style>

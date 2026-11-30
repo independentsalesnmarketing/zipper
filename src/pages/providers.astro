@@ -1,13 +1,13 @@
 ---
 import Base from '@layouts/Base.astro';
-import SupplementalShopping from '@components/SupplementalShopping.astro';
+import references from '@data/commercial/provider-directory-references.json';
 import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
 const supplemental=supplementalOffers();
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
 import ProviderCard from '@components/ProviderCard.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getAllProviders, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed } from '@lib/providers';
+import { getAllProviders, getTypeLabel, formatSpeed, formatPrice, getMinPrice, getMaxSpeed } from '@lib/providers';
 import { generateBreadcrumbSchema, generateItemListSchema, generateFAQSchema } from '@lib/utils';
 
 import {nationalProviders} from '@lib/national-market.mjs';
@@ -18,7 +18,7 @@ const breadcrumbs = [{ name: 'Providers', url: '/providers' }];
 const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
 const partners = allProviders.filter(p => p.isPartner);
-const fiberProviders = allProviders.filter(p => p.types.includes('fiber'));
+const filters = [...new Set([...markets, ...supplemental].flatMap(p => p.technologies))];
 const lowestPrice = Math.min(...allProviders.map(p => getMinPrice(p)));
 const fastestSpeed = Math.max(...allProviders.map(p => getMaxSpeed(p)));
 const totalStates = [...new Set(allProviders.flatMap(p => p.coverage))].length;
@@ -50,16 +50,16 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       <div class="text-center conversion-landing-hero" style="margin-bottom: var(--space-xl);">
         
         <h1 class="reveal">Compare Internet Providers <span class="light-gradient-text">in Your Area</span></h1>
-        <p class="hero-subtitle reveal" style="max-width: 640px; margin-inline:auto;">Enter your ZIP code to compare internet options near you.</p>
+        <p class="hero-subtitle reveal" style="max-width: 640px; margin-inline:auto;">Enter your ZIP code to compare internet options near you.</p><nav class="directory-nav" aria-label="Provider directory"><a href="#results-section">Compare plans</a><a href="#provider-references">Browse {references.length} provider references</a></nav>
         <div class="reveal" style="display:flex; justify-content:center; margin-top: var(--space-lg);">
           <SearchBar size="large" placeholder="Enter 5-digit ZIP code" />
         </div>
       </div>
 
       <!-- Trust stats bar -->
-      <div class="reveal" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); text-align: center;">
+      <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); text-align: center;">
         <div style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-lg);">
-          <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--brand-blue);">All</div>
+          <div style="font-size: var(--text-2xl); font-weight: 800; color: var(--brand-blue);">{partners.length}</div>
           <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em;">Provider partners</div>
         </div>
         <div style="padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--radius-lg);">
@@ -84,7 +84,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       <div class="text-center reveal" style="margin-bottom: var(--space-md);">
         <p style="font-size: var(--text-sm); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em;">Compare wired internet options</p>
       </div>
-      <div class="logos-grid reveal">
+      <div class="logos-grid">
         {allProviders.map((p) => (
           <a href={`/provider/${p.slug}`} class="logo-item" title={p.name}>
             {p.logo ? (
@@ -98,7 +98,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
     </div>
   </section>
 
-  <section class="section"><div class="container"><SupplementalShopping options={supplemental}/></div></section>
+
   <!-- ===== SEARCH RESULTS (hidden until search) ===== -->
   <section class="section" id="results-section">
     <div class="container">
@@ -122,15 +122,11 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       <!-- Filters -->
       <div id="filters-bar" class="flex items-center justify-between flex-wrap gap-md" style="margin-bottom: var(--space-lg);">
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="fiber">Fiber</button>
-          <button class="filter-btn" data-filter="cable">Cable</button>
-          <button class="filter-btn" data-filter="5g">5G</button>
-          <button class="filter-btn" data-filter="dsl">DSL</button>
-          <button class="filter-btn" data-filter="satellite">Satellite</button>
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          {filters.map(type => <button type="button" class="filter-btn" data-filter={type} aria-pressed="false">{getTypeLabel(type)}</button>)}
         </div>
         <div class="flex gap-sm items-center">
-          <span class="text-sm text-tertiary">Sort:</span>
+          <label class="text-sm text-tertiary" for="sort-select">Sort by</label>
           <select class="sort-select" id="sort-select">
             <option value="recommended">Recommended</option>
             <option value="speed">Fastest Speed</option>
@@ -141,15 +137,21 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       </div>
 
       <!-- Provider List (server-rendered, all providers) -->
-      <div id="provider-list-container" style="display:none; animation: slideInUp 0.8s ease-out;">
+      <div id="provider-list-container">
         <div id="results-header" style="margin-bottom: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 2px solid var(--border);">
-          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Available Providers</h2>
-          <p class="text-secondary">Select a provider to view detailed plans and pricing</p>
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Compare provider plans</h2>
+          <p class="text-secondary">Browse wired, wireless and satellite plans. Search your ZIP to narrow the list. We may earn a commission on qualifying Starlink purchases.</p>
         </div>
         <div id="provider-list" class="flex flex-col gap-md">
           {allProviders.map((p, i) => (
-            <div class="provider-item reveal" data-provider-id={p.id} data-types={p.types.join(',')} data-speed={getMaxSpeed(p)} data-price={getMinPrice(p)} data-footprint={p.zipCount} data-partner={p.isPartner ? '1' : '0'} data-has-logo={p.logo ? '1' : '0'} style={`transition-delay: ${Math.min(i * 60, 400)}ms;`}>
+            <div class="provider-item" data-provider-id={p.id} data-types={p.types.join(',')} data-speed={getMaxSpeed(p)} data-price={getMinPrice(p)} data-footprint={p.zipCount} data-partner={p.isPartner ? '1' : '0'} data-has-logo={p.logo ? '1' : '0'} style={`transition-delay: ${Math.min(i * 60, 400)}ms;`}>
               <ProviderCard marketProvider={markets.find(m=>m.slug===p.slug)} />
+            </div>
+          ))}
+          {supplemental.map(p => (
+            <div class="provider-item" data-types={p.technologies.join(',')} data-price={p.startingPrice}
+              data-speed={Math.max(0, ...p.offers.map(o => o.downloadMbps || 0))}>
+              <ProviderCard marketProvider={p}/>
             </div>
           ))}
         </div>
@@ -321,6 +323,25 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
     </div>
   </section>
 
+  <section id="provider-references" class="section">
+    <div class="container">
+      <h2>More internet providers by brand</h2>
+      <p>Compare published prices for specific markets and plans. Follow the provider’s listing to check current terms and service at your address.</p>
+      <label class="reference-search">Find a provider
+        <input type="search" id="reference-query" placeholder="Provider name or market" />
+      </label>
+      <p id="reference-count" role="status">{references.length} provider references</p>
+      <div class="reference-grid">
+        {references.map(r => <article class="reference-card">
+          <h3><a href={r.url}>{r.name}</a></h3>
+          <p>{r.types.map(t => getTypeLabel(t.replaceAll('_','-'))).join(' · ')}</p>
+          <strong>{formatPrice(r.price)}/mo example</strong>
+          <p>{r.scope}</p>
+          <small>Reference checked <time datetime={r.date}>{r.date}</time></small>
+        </article>)}
+      </div>
+    </div>
+  </section>
   <!-- ===== ALL PROVIDERS QUICK REFERENCE ===== -->
   <section class="section" style="background: var(--bg-secondary);">
     <div class="container">
@@ -434,6 +455,15 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
 </Base>
 
 <style>
+  [hidden] {display:none !important}
+  .directory-nav {display:flex; justify-content:center; flex-wrap:wrap; gap:1rem; margin:1rem 0}
+  .directory-nav a, .reference-card a {color:var(--brand-blue); text-decoration:underline}
+  .reference-search {display:grid; gap:.4rem; max-width:28rem; margin:1rem 0; font-weight:700}
+  .reference-search input {padding:.75rem; border:1px solid var(--border); border-radius:.5rem; font:inherit}
+  .reference-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin-top:1rem}
+  .reference-card {padding:1rem; border:1px solid var(--border); border-radius:.75rem; background:var(--surface)}
+  .reference-card p, .reference-card small {color:var(--text-secondary); margin:.35rem 0}
+  #results-section, #provider-references {scroll-margin-top:6rem}
   details[open] .faq-toggle {
     transform: rotate(45deg) scale(1.2);
     opacity: 1 !important;
@@ -446,9 +476,45 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
 </style>
 
 <script>
- const list=document.getElementById('provider-list');const wrap=document.getElementById('provider-list-container');if(wrap)wrap.style.display='';
- const items=Array.from(list?.querySelectorAll<HTMLElement>('.provider-item')||[]);let filter='all';
- function update(){const sort=(document.getElementById('sort-select') as HTMLSelectElement)?.value;const sorted=[...items];if(sort==='price')sorted.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));else if(sort==='speed')sorted.sort((a,b)=>Number(b.dataset.speed)-Number(a.dataset.speed));else if(sort==='footprint')sorted.sort((a,b)=>Number(b.dataset.footprint)-Number(a.dataset.footprint));for(const item of sorted){item.style.display=filter==='all'||item.dataset.types?.split(',').includes(filter)?'':'none';list?.append(item);}}
- document.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter||'all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));update();}));document.getElementById('sort-select')?.addEventListener('change',update);update();
- const params=new URLSearchParams(location.search);if(params.has('zip'))location.replace('/check-availability?zip='+encodeURIComponent(params.get('zip')||''));
+  const list = document.querySelector<HTMLElement>('#provider-list');
+  const items = Array.from(list?.querySelectorAll<HTMLElement>('.provider-item') ?? []);
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const sort = document.querySelector<HTMLSelectElement>('#sort-select');
+  let selected = 'all';
+  function updateDirectory() {
+    const sorted = [...items];
+    const metric = sort?.value;
+    if (metric === 'price' || metric === 'speed' || metric === 'footprint') {
+      const value = (item: HTMLElement) => Number(item.dataset[metric]) || (metric === 'price' ? Infinity : 0);
+      sorted.sort((a,b) => metric === 'price' ? value(a)-value(b) : value(b)-value(a));
+    }
+    for (const item of sorted) {
+      item.hidden = selected !== 'all' && !item.dataset.types?.split(',').includes(selected);
+      list?.append(item);
+    }
+    for (const button of filters) {
+      const active = button.dataset.filter === selected;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+  }
+  for (const button of filters) button.addEventListener('click', () => {
+    selected = button.dataset.filter || 'all';
+    updateDirectory();
+  });
+  sort?.addEventListener('change', updateDirectory);
+  const query = document.querySelector<HTMLInputElement>('#reference-query');
+  const count = document.getElementById('reference-count');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.reference-card'));
+  query?.addEventListener('input', () => {
+    const term = query.value.trim().toLowerCase();
+    let matches = 0;
+    for (const card of cards) {
+      card.hidden = !card.textContent?.toLowerCase().includes(term);
+      if (!card.hidden) matches++;
+    }
+    if (count) count.textContent = matches ? matches + ' provider references' : 'No matching providers. Try another name or market.';
+  });
+  const zip = new URLSearchParams(location.search).get('zip');
+  if (zip) location.replace('/check-availability?zip=' + encodeURIComponent(zip));
 </script>

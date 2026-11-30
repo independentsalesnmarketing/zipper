@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify's documented whole-site native rate-limit pattern.
+# No forced rewrite; existing generated _redirects retain precedence.
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  [redirects.rate_limit]
+    window_limit = 600
+    window_size = 60
+    aggregate_by = ["ip", "domain"]

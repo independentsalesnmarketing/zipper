@@ -111,7 +111,8 @@ const schemas = schema
 
   <script>
     import { installProviderLogoFallback } from '@lib/client/provider-logo-fallback.mjs';
-    installProviderLogoFallback(document, import.meta.env.PUBLIC_LOGO_DEV_PUBLISHABLE_KEY || '');
+    import { LOGO_DEV_PUBLISHABLE_KEY } from '@lib/provider-branding.mjs';
+    installProviderLogoFallback(document, LOGO_DEV_PUBLISHABLE_KEY);
   </script>
 
   <!-- JSON-LD Schema -->

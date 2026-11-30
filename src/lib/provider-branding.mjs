@@ -1,6 +1,8 @@
 /** Local-first consumer artwork, adapted from FIN's reviewed Logo.dev identities.
  * This is visual enrichment only; never determines availability, partner status or rank.
  * No fuzzy-name lookups and no secret API credentials. */
+// Publishable CDN key only, already exposed by design in FIN; never use a REST secret.
+export const LOGO_DEV_PUBLISHABLE_KEY = 'pk_eb3jzanIR3GIu5laNBPhxQ';
 const brands=Object.freeze({
  'tmobile-fiber':['tmobile-fiber','t-mobile.com','T-Mobile Fiber'],
  frontier:['frontier','frontier.com','Frontier'], kinetic:['kinetic','gokinetic.com','Kinetic'],

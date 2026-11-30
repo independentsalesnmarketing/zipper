@@ -1,7 +1,7 @@
 ---
 /**
  * ConversionBoost — Global conversion optimization component
- * Adds: floating review badge, scroll-depth tracking, time-on-page tracking
+ * Adds scroll-depth and time-on-page tracking
  */
 
 ---
@@ -15,8 +15,10 @@
   const firedMilestones = new Set();
 
   window.addEventListener('scroll', () => {
+    const scrollable = document.body.scrollHeight - window.innerHeight;
+    if(scrollable<=0)return;
     const scrollPct = Math.round(
-      (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100
+      (window.scrollY / scrollable) * 100
     );
     if (scrollPct > maxScroll) maxScroll = scrollPct;
 

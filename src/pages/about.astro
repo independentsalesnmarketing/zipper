@@ -2,18 +2,15 @@
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
+import {getCommercialProviders,listZipCodes} from '@lib/commercial-market.mjs';
+import {stateDirectory} from '@lib/market-context.mjs';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
-const faqs = [
-  { question: 'Is Internet 4 ALL really free?', answer: 'Yes. Our service is 100% free for consumers. We earn commissions from partner providers when you sign up through our site, but this never increases the cost to you.' },
-  { question: 'How does Internet 4 ALL make money?', answer: 'We earn referral commissions from partner internet providers. This keeps our service free for you. We always disclose partnerships and never let them influence rankings.' },
-  { question: 'Do you cover all 50 states?', answer: 'Yes. We track providers across all 50 states plus Washington D.C. Enter your ZIP code to see exactly what is available at your address.' },
-  { question: 'Are your recommendations unbiased?', answer: 'Yes. Our ratings are based on speed, price, reliability, and customer satisfaction data — not advertising dollars. We show all available options, not just partners.' },
-];
+const faqs=[{"question":"How can I find internet for my home?","answer":"Enter your service ZIP, compare advertised internet plans from our partners, and select the plan that works for your household."},{"question":"How does Internet 4 ALL make money?","answer":"Our shopping assistance is free to consumers. We may earn compensation from partner providers when you order service."},{"question":"How do I get connected?","answer":"Choose a provider and plan, complete the service request and arrange installation with our team."},{"question":"What do the displayed rates mean?","answer":"The published offer rates include the associated eligibility conditions. Review those terms when selecting a plan."}];
 ---
 <Base
   title="About Internet4All — Independent Provider Comparison"
-  description="Internet4All is an independent service comparing every US internet provider — fiber, cable, satellite & 5G. No paid rankings. Find the best plan for your address."
+  description="Compare wired internet plans and published offers with Internet 4 ALL. Search your ZIP and get help choosing service."
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'About Us', url: 'https://internet-4-all.com/about' }]), generateFAQSchema(faqs)]}
 >
   <section class="section" style="padding-top:var(--space-xl);">
@@ -30,9 +27,9 @@ const faqs = [
         <h2 style="margin-bottom:var(--space-lg);">What We Do</h2>
         <div class="grid grid-1" style="gap:var(--space-md);">
           {[
-            { icon: '🔍', title: 'Compare Providers', desc: 'We track pricing, speeds, and availability data from every major internet provider so you can compare them in one place.' },
+            { icon: '🔍', title: 'Compare Providers', desc: 'We track pricing, speeds, and availability data from our wired partner providers so you can compare them in one place.' },
             { icon: '📞', title: 'Free Expert Help', desc: 'Reach out and speak to a real person. We\'ll help you understand your options, choose the right plan, and get connected.' },
-            { icon: '⚖️', title: 'Unbiased Recommendations', desc: 'We show you all available options — not just our partners. Our ratings are based on data, not advertising dollars.' },
+            { icon: '⚖️', title: 'Clear Plan Comparisons', desc: 'We compare our partner plans, their published prices, speed tiers and offer conditions.' },
             { icon: '🛠️', title: 'Free Tools', desc: 'Speed tests, bill analyzers, internet quizzes — all free, no signup required. Built to help you make smarter decisions.' },
           ].map(item => (
             <div class="card flex items-center" style="gap:var(--space-lg);">
@@ -48,15 +45,15 @@ const faqs = [
 
       <div class="card gradient-border reveal" style="padding:var(--space-xl);text-align:center;">
         <h3 style="margin-bottom:var(--space-sm);">How We Make Money</h3>
-        <p style="font-size:var(--text-sm);max-width:500px;margin:0 auto;">We earn commissions when you sign up with one of our partner providers through our site, chat, or Talk to Agent flows. This keeps everything free for you. We always disclose which providers are partners and never let partnerships influence our rankings or recommendations.</p>
+        <p style="font-size:var(--text-sm);max-width:500px;margin:0 auto;">We earn commissions when you sign up with one of our partner providers through our site, chat, or Talk to Agent flows. This keeps everything free for you. Our shopping results feature partner providers in the established shopping order; plan comparisons use published rates and speeds.</p>
       </div>
 
       <div class="reveal" style="margin-top:var(--space-xl);">
         <h2 style="margin-bottom:var(--space-lg);">By the Numbers</h2>
         <div class="stats-bar">
-          <div><div class="stat-value">30+</div><div class="stat-label">Providers Tracked</div></div>
-          <div><div class="stat-value">50</div><div class="stat-label">States Covered</div></div>
-          <div><div class="stat-value">500K+</div><div class="stat-label">People Helped</div></div>
+          <div><div class="stat-value">{getCommercialProviders().length}</div><div class="stat-label">Partner providers</div></div>
+          <div><div class="stat-value">{stateDirectory().length}</div><div class="stat-label">State guides</div></div>
+          <div><div class="stat-value">{listZipCodes().length.toLocaleString()}</div><div class="stat-label">ZIP records</div></div>
           <div><div class="stat-value">100%</div><div class="stat-label">Free</div></div>
         </div>
       </div>

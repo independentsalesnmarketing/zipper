@@ -9,23 +9,9 @@ import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 const partners = getPartnerProviders();
 const year = new Date().getFullYear();
 
-const faqs = [
-  { q: 'What counts as "affordable" internet?', a: 'Affordable internet typically means plans under $50/month that still deliver enough speed (25+ Mbps) for everyday use. With inflation driving up prices in 2025-2026, finding genuinely affordable plans means looking beyond standard advertised rates — including promotional pricing, assistance programs, and 5G options without long-term contracts.' },
-  { q: 'What is the most affordable home internet available?', a: 'The most affordable home internet options in 2026 are: Mint Mobile 5G ($25/mo), T-Mobile 5G Home Internet ($40-$50/mo with Magenta plan), WOW! Internet (starting $29.99/mo), Xfinity Internet Essentials ($9.95/mo w/ qualifying assistance), and AT&T Access ($30/mo for SNAP/SSI recipients). Plans vary by location.' },
-  { q: 'Is affordable internet the same as cheap internet?', a: 'Not exactly. "Cheap" internet focuses on the lowest possible upfront price, sometimes sacrificing speed or reliability. "Affordable" internet means the best value — reasonable price for reliable service. $40/mo for 300 Mbps fiber is more affordable than $30/mo for 10 Mbps DSL, even though the DSL is cheaper.' },
-  { q: 'How can I lower my current internet bill?', a: 'Contact your provider and ask for their retention department. Mention that competitors offer lower prices. Request a loyalty discount or promotional rate. If they won\'t budge, threaten to cancel — this often unlocks unpublished discounts. If you qualify, apply for Lifeline ($9.25/mo off) or a provider low-income program.' },
-  { q: 'Are there affordable internet plans with no credit check?', a: 'Yes. T-Mobile 5G Home Internet, Verizon 5G Home, AT&T Air, and most prepaid internet plans require no credit checks. These are some of the most affordable options available, typically $25-$50/mo with no contracts.' },
-  { q: 'What is the FCC 30-day cancellation right?', a: 'Under FCC broadband label rules, if your internet price increases significantly after the promotional period, you may have the right to cancel within 30 days of receiving notice of the rate change without an early termination fee. Always check your provider\'s terms and contact us if your rate has increased unexpectedly.' },
-];
+const faqs=[{"q":"How do I compare plans?","a":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"q":"What determines the total monthly cost?","a":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"q":"What speed should I choose?","a":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"q":"Do I need a contract?","a":"Read the service term and any promotional requirements for the provider and plan you select."},{"q":"How do I get connected?","a":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
 
-const plans = [
-  { name: 'Mint Mobile 5G', price: '$25', speed: 'Up to 245 Mbps', contract: 'No Contract', color: 'var(--brand-green)', note: 'Best for budget' },
-  { name: 'T-Mobile 5G Home', price: '$40–$50', speed: 'Up to 245 Mbps', contract: 'No Contract', color: 'var(--brand-blue)', note: 'Best value overall' },
-  { name: 'WOW! Internet', price: '$29.99', speed: 'Up to 200 Mbps', contract: 'No Contract', color: 'var(--brand-purple)', note: 'Regional cable value' },
-  { name: 'Xfinity Essentials', price: '$9.95', speed: '50 Mbps', contract: 'No Contract', color: 'var(--brand-amber)', note: 'Income-based only' },
-  { name: 'AT&T Access', price: '$30', speed: '10–25 Mbps', contract: 'No Contract', color: 'var(--brand-blue-light)', note: 'SNAP/SSI qualifying' },
-  { name: 'Spectrum Internet Assist', price: '$19.99', speed: '30 Mbps', contract: 'No Contract', color: 'var(--brand-green)', note: 'Income-based, stackable' },
-];
+const plans=partners.flatMap(p=>p.plans.filter(o=>o.promoPrice!=null&&o.promoPrice<=50).map(o=>({name:p.name+' '+o.name,price:formatPrice(o.promoPrice),speed:formatSpeed(o.speed),contract:o.contract,color:'var(--brand-blue)',note:o.pricePrefix||'Advertised rate',terms:o.priceNote,slug:p.slug,plan:o.name}))).sort((a,b)=>Number(a.price.slice(1))-Number(b.price.slice(1)));
 ---
 <Base
   title="Affordable Internet Plans — Low Cost Home Internet"
@@ -66,8 +52,8 @@ const plans = [
           <div style="font-size:var(--text-sm);color:var(--text-secondary);">Average internet price increase since 2022</div>
         </div>
         <div>
-          <div style="font-size:var(--text-3xl);font-weight:800;color:var(--brand-green);">$9.95/mo</div>
-          <div style="font-size:var(--text-sm);color:var(--text-secondary);">Lowest available through assistance programs</div>
+          <div style="font-size:var(--text-3xl);font-weight:800;color:var(--brand-green);">{plans[0]?.price}/mo</div>
+          <div style="font-size:var(--text-sm);color:var(--text-secondary);">Lowest listed offer</div>
         </div>
         <div>
           <div style="font-size:var(--text-3xl);font-weight:800;color:var(--brand-blue);">900%</div>
@@ -100,7 +86,7 @@ const plans = [
             <div class="flex" style="gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-md);">
               <span class="badge">{plan.speed}</span>
               <span class="badge">{plan.contract}</span>
-            </div>
+            </div><p class="text-sm" style="margin-top:12px">{plan.terms}</p><a href="#get-connected" class="btn btn-cta btn-sm" data-signup-provider={plan.slug} data-signup-plan={plan.plan}>Get this plan</a>
           </div>
         ))}
       </div>
@@ -117,10 +103,10 @@ const plans = [
       <div class="grid grid-1" style="gap:var(--space-md);max-width:700px;margin:var(--space-xl) auto 0;">
         {[
           { n: '1', title: 'Apply for Lifeline ($9.25/mo off)', body: 'If your household income is at or below 135% of the Federal Poverty Level — or you receive SNAP, Medicaid, or SSI — you qualify for the FCC Lifeline discount. It permanently reduces your bill by $9.25/month. Apply at lifelinesupport.org or use chat for help.', link: '/provider-programs', cta: 'Learn About Lifeline' },
-          { n: '2', title: 'Switch to 5G Home Internet', body: 'T-Mobile 5G Home ($40-50/mo) and Verizon 5G Home ($50/mo) are genuinely affordable internet options with no contract, no credit check, and up to 245 Mbps. Often cheaper than cable after promo periods end.', link: '/wireless-internet', cta: 'Compare 5G Plans' },
+          { n: '2', title: 'Compare wired internet options', body: 'Compare the advertised fiber and cable rates for the speed tier you need. Include equipment and the ongoing rate.', link: '/check-availability', cta: 'Compare wired plans' },
           { n: '3', title: 'Negotiate With Your Current Provider', body: 'Use provider support/chat and ask for the retention department. Say you\'ve seen lower rates elsewhere and are considering switching. Most providers have unpublished loyalty discounts — but you have to ask. The worst they can say is no.' },
           { n: '4', title: 'Look for New Customer Promotions', body: 'New customers always get the best deal. If you haven\'t switched providers in 2+ years, you\'re almost certainly paying above-promotional-period rates. A fresh signup with a new provider resets your promotional pricing.', link: '/deals', cta: 'See Current Deals' },
-          { n: '5', title: 'Check Provider-Specific Income Programs', body: 'Spectrum Internet Assist ($19.99/mo), Xfinity Internet Essentials ($9.95/mo), and AT&T Access ($30/mo) serve qualifying low-income households regardless of ACP status. Enrollment is open year-round.', link: '/provider-programs', cta: 'See All Programs' },
+          { n: '5', title: 'Check Provider-Specific Income Programs', body: 'Review current eligibility and enrollment requirements for assistance programs.', link: '/provider-programs', cta: 'See All Programs' },
         ].map((tip, i) => (
           <div class="card reveal" style={`transition-delay:${i * 60}ms;display:flex;gap:var(--space-lg);`}>
             <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:grid;place-items:center;font-weight:800;font-size:var(--text-lg);flex-shrink:0;">{tip.n}</div>

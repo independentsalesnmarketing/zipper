@@ -24,26 +24,11 @@ function formatDate(date: Date): string {
 const buildMonthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
 // FAQ schema: use post-specific FAQs if defined, otherwise generate contextual defaults
-const blogFaqs = post.data.faqs?.length
-  ? post.data.faqs
-  : [
-      {
-        question: `What is ${post.data.title}?`,
-        answer: post.data.description,
-      },
-      {
-        question: `How does ${post.data.category} affect my internet choice?`,
-        answer: `Understanding ${post.data.category} helps you identify the right internet plan, connection type, and provider for your household's needs and budget.`,
-      },
-      {
-        question: `Where can I compare internet providers near me?`,
-        answer: `Use our free comparison tool at internet-4-all.com to find available providers at your address, compare speeds and pricing, and sign up for the best deal.`,
-      },
-    ];
+const blogFaqs = post.data.faqs ?? [];
 
 const allPosts = (await getCollection('blog'))
   .filter(p => !p.data.draft && p.slug !== post.slug)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .sort((a,b)=>Number(b.data.category===post.data.category)-Number(a.data.category===post.data.category)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf())
   .slice(0, 3);
 
 const schemas = [
@@ -58,16 +43,11 @@ const schemas = [
     headline: post.data.title,
     description: post.data.description,
     datePublished: post.data.date.toISOString(),
-    dateModified: new Date().toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: post.data.author,
       url: 'https://internet-4-all.com/about',
-      jobTitle: 'Broadband Analyst',
-      sameAs: [
-        'https://internet-4-all.com/about',
-        'https://www.linkedin.com/company/internet-4-all',
-      ],
     },
     publisher: {
       '@type': 'Organization',
@@ -80,7 +60,7 @@ const schemas = [
     },
     mainEntityOfPage: `https://internet-4-all.com/blog/${post.slug}`,
   },
-  generateFAQSchema(blogFaqs),
+  ...(blogFaqs.length ? [generateFAQSchema(blogFaqs)] : []),
 ];
 ---
 <Base
@@ -124,7 +104,7 @@ const schemas = [
       <!-- CTA inside article -->
       <div class="card reveal" style="margin-top: var(--space-2xl); padding: var(--space-xl); background: linear-gradient(135deg, var(--gray-900), var(--gray-800)); text-align: center;">
         <h3 style="margin-bottom: var(--space-sm);">Ready to Find Your Perfect Internet Plan?</h3>
-        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare providers at your address and get exclusive deals — 100% free.</p>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare advertised plans near your ZIP and get help choosing your internet service.</p>
         <div class="flex justify-center gap-md">
           <a href="/providers" class="btn btn-cta">Compare Providers</a>
           <a href="/quiz" class="btn btn-secondary">Take the Quiz</a>

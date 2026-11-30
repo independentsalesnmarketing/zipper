@@ -18,7 +18,7 @@ const tvProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 
 const tvTypes = [
@@ -36,25 +36,10 @@ const streamingServices = [
   { name: 'DIRECTV STREAM', price: '$80/mo', channels: '75–150+', dvr: 'Unlimited', pros: 'No dish needed, regional sports', link: '#' },
 ];
 
-const bundleDeals = [
-  { provider: 'Spectrum', bundle: 'Internet + TV', internetSpeed: '300 Mbps', channels: '150+ channels', price: '$110/mo', highlight: 'No contract required' },
-  { provider: 'AT&T', bundle: 'Internet + DIRECTV', internetSpeed: '300 Mbps', channels: '160+ channels', price: '$100/mo', highlight: 'Save $20/mo with bundle' },
-  { provider: 'Xfinity', bundle: 'Internet + TV', internetSpeed: '400 Mbps', channels: '125+ channels', price: '$90/mo', highlight: 'Free Peacock Premium' },
-  { provider: 'EarthLink', bundle: 'Internet + Streaming', internetSpeed: '300 Mbps', channels: 'YouTube TV compatible', price: '$50/mo+', highlight: 'Works at any address nationwide' },
-  { provider: 'Cox', bundle: 'Internet + TV', internetSpeed: '250 Mbps', channels: '140+ channels', price: '$105/mo', highlight: 'Contour TV with voice remote' },
-  { provider: 'Optimum', bundle: 'Internet + TV', internetSpeed: '300 Mbps', channels: '220+ channels', price: '$100/mo', highlight: 'Stream on the go' },
-];
-
-const faqs = [
-  { question: 'What are the best TV providers in my area?', answer: `TV availability depends on your address. Cable TV (Spectrum, Xfinity, Cox) is available in most urban and suburban areas. Satellite TV (DIRECTV, DISH) is available everywhere. Streaming TV works anywhere with internet. Sign up above to find out which TV providers serve your address.` },
-  { question: 'Is it cheaper to get a TV bundle or stream?', answer: 'It depends on your watching habits. Internet + cable TV bundles typically cost $90–130/mo. Streaming live TV costs $40–80/mo on top of your internet bill. If you watch lots of sports and local channels, cable bundles often offer better value. If you watch mostly on-demand content, streaming is cheaper.' },
-  { question: 'Can I still get cable TV?', answer: `Yes! Cable TV is still widely available and remains the most popular way to watch live TV. Spectrum, Xfinity, Cox, and Optimum all offer cable TV packages. Many people pair cable TV with internet for bundle savings. Sign up to check cable TV availability at your address.` },
-  { question: 'What TV provider has the most channels?', answer: 'DIRECTV offers up to 330+ channels on its Premier tier — the most of any traditional provider. DISH offers up to 290+ channels. For cable, Spectrum offers 150–200+ channels. For streaming, fuboTV offers 180+ channels. The right choice depends on which channels you want, not just the total count.' },
-  { question: 'Should I bundle TV and internet together?', answer: `Bundling usually saves $10–30/mo compared to buying separately. Most cable and fiber providers offer internet + TV bundles. You also get one bill and one customer service number. Sign up for the best bundle deals in your area — we often have exclusive pricing not available online.` },
-  { question: 'What do I need to watch TV without cable?', answer: 'You need: 1) A fast internet connection (25+ Mbps for HD, 50+ for 4K). 2) A streaming device (smart TV, Roku, Fire Stick, Apple TV, or Chromecast). 3) A streaming service subscription (YouTube TV, Hulu Live, Netflix, etc.). That\'s it — no cable box, no dish, no contract. Our experts can set you up with the best internet for streaming.' },
-  { question: 'Is satellite TV still worth it?', answer: 'Satellite TV makes sense if: you live in a rural area without cable, you want NFL Sunday Ticket or premium sports, or you want 200+ channels. DIRECTV has moved to streaming but still offers satellite in some areas. For most urban/suburban addresses, cable or streaming will be better value.' },
-  { question: 'What internet speed do I need for streaming TV?', answer: 'For SD streaming: 3–5 Mbps per stream. For HD: 5–10 Mbps. For 4K: 25 Mbps. Multiply by the number of simultaneous viewers. A household of 4 streaming in HD needs at least 40 Mbps. We recommend 100+ Mbps for comfortable streaming across multiple devices. Visit our speed test to check your current speed.' },
-];
+import {nationalProviders} from '@lib/national-market.mjs';
+const markets=nationalProviders();
+const bundleDeals=markets.filter(p=>p.technologies.includes('cable')).map(p=>({provider:p.name,slug:p.slug,bundle:'Internet for streaming',internetSpeed:formatSpeed(Math.max(...p.offers.map(o=>o.downloadMbps))),channels:'Choose streaming or TV separately',price:formatPrice(p.startingPrice)+'/mo internet',highlight:p.startingPriceNote}));
+const faqs=[{question:'How can I watch TV over the internet?',answer:'Use a compatible streaming device and internet connection. Compare streaming subscriptions, live channels, local sports and simultaneous streams before subscribing.'},{question:'What internet speed should I choose for streaming?',answer:'Consider the number of simultaneous streams, resolution and other active devices. Compare the advertised internet tiers shown here.'},{question:'Can I compare internet and mobile offers?',answer:'Visit our bundle guide for published internet and mobile offers from our partners.'}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -67,7 +52,7 @@ const schemas = [
 <Base
   title="TV Providers — Cable, Satellite & Streaming (2026)"
   description="Find TV providers near you — cable, satellite, and streaming TV options. Channel packages and internet bundle deals available at your address right now."
-  schema={schemas}
+  schema={schemas} marketProviders={markets}
 >
   <StickyCallBar text="Find TV providers in your area — get bundle deals" />
 
@@ -139,7 +124,7 @@ const schemas = [
                   Internet: <strong style="color: var(--text-primary);">{bd.internetSpeed}</strong>
                 </div>
                 <div style="font-size: var(--text-xs); color: var(--text-tertiary);">
-                  TV: <strong style="color: var(--text-primary);">{bd.channels}</strong>
+                  Viewing options: <strong style="color: var(--text-primary);">{bd.channels}</strong>
                 </div>
               </div>
               <div class="flex items-center gap-sm" style="margin-bottom: var(--space-md);">
@@ -202,7 +187,7 @@ const schemas = [
                 <th>Connection Type</th>
                 <th>Max Speed</th>
                 <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -217,7 +202,7 @@ const schemas = [
                   <td>{p.types.map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" data-signup-provider={p.slug} class="btn btn-cta btn-sm">Order</a></td>
                 </tr>
               ))}

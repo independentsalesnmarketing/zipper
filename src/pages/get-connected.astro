@@ -7,18 +7,11 @@ import { getPartnerProviders, formatSpeed, formatPrice } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const partners = getPartnerProviders().slice(0, 6);
-const faqs = [
-  { q: 'Can I get internet if I have bad credit?', a: 'Yes! Several providers offer no credit check options or prepaid internet plans. Sign up and we\'ll find options that work for you regardless of credit history.' },
-  { q: 'I\'m behind on my internet bill — can I still get service?', a: 'If your current provider disconnected you, you may need to pay the outstanding balance before reconnecting. However, you can sign up with a different provider for a fresh start. Sign up above for options.' },
-  { q: 'What\'s the fastest way to get internet set up?', a: 'Self-install kits ship in 2-3 days. Professional installation can be scheduled within 3-5 business days. Some 5G home internet providers can activate same-day with a delivered gateway device.' },
-  { q: 'Do I need to own a home to get internet?', a: 'No — renters, apartment dwellers, and anyone with a physical address can get internet service. Some options like 5G home internet don\'t even require a wired connection to the building.' },
-  { q: 'What if I live in a rural area with limited options?', a: 'We specialize in finding solutions for underserved areas. Options include satellite internet (Starlink, Viasat, HughesNet), fixed wireless, T-Mobile/Verizon 5G home internet, and DSL. Sign up — we\'ll find something.' },
-  { q: 'Are there programs to help with the cost of internet?', a: 'Yes! The FCC Lifeline program provides a permanent $9.25/month discount for qualifying low-income households (SNAP, Medicaid, SSI, and others). Additionally, Spectrum Internet Assist ($19.99/mo), Xfinity Internet Essentials ($9.95/mo), and AT&T Access ($30/mo) all have active enrollment. Ask us about eligibility and enrollment — it\'s free to apply.' },
-];
+const faqs=[{"q":"Can I get internet after a disconnection?","a":"Compare other providers serving your ZIP. Account eligibility, deposits and past balances depend on the provider and your situation."},{"q":"How soon can I get connected?","a":"Select a plan and request installation. Appointment and self-install options depend on the provider and service address."},{"q":"How can I find internet for my home?","a":"Enter your service ZIP, compare advertised internet plans from our partners, and select the plan that works for your household."},{"q":"How does Internet 4 ALL make money?","a":"Our shopping assistance is free to consumers. We may earn compensation from partner providers when you order service."},{"q":"How do I get connected?","a":"Choose a provider and plan, complete the service request and arrange installation with our team."},{"q":"What do the displayed rates mean?","a":"The published offer rates include the associated eligibility conditions. Review those terms when selecting a plan."}];
 ---
 <Base
-  title="Get Internet Today — Same-Day Home Internet Setup"
-  description="Sign up for home internet today — same-day 5G activation available. Compare providers at your address, pick a plan, and get WiFi now. No contract required."
+  title="Get Internet Today — Home Internet Setup"
+  description="Find internet after moving or a service disconnection. Compare advertised wired plans by ZIP and request installation."
   schema={[
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://internet-4-all.com' },
@@ -34,7 +27,7 @@ const faqs = [
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
         <div>
           <p style="font-weight:700;color:var(--brand-red);margin:0;">🔴 Disconnected from Spectrum, Xfinity, or AT&T?</p>
-          <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:4px 0 0;">You can start fresh with a new provider today — no balance required, no credit check with 5G options.</p>
+          <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:4px 0 0;">Compare options with a different provider and review its service requirements.</p>
         </div>
         <a href="/disconnected-internet" class="btn btn-primary" style="flex-shrink:0;white-space:nowrap;">See Your Options →</a>
       </div>
@@ -68,7 +61,7 @@ const faqs = [
           { icon: '🆕', title: 'First Time Setup', desc: 'Never had internet at this address? We\'ll walk you through every step from choosing a provider to getting connected.' },
           { icon: '🔌', title: 'Disconnected Service', desc: 'Service got cut off? We\'ll help you reconnect with your current provider or find a new one — no judgment.' },
           { icon: '📡', title: 'Rural / Limited Options', desc: 'Think you can\'t get good internet? Satellite, 5G, and fixed wireless now reach places cable doesn\'t.' },
-          { icon: '💳', title: 'No Credit Check', desc: 'Some providers don\'t check credit. We know which ones and can get you started with minimal hassle.' },
+          { icon: '💳', title: 'Account Eligibility', desc: 'Review deposit and account requirements before ordering.' },
           { icon: '🏢', title: 'Apartment / Rental', desc: 'Renting and need internet fast? Many providers offer self-install so you can be online same-week.' },
           { icon: '👨‍👩‍👧‍👦', title: 'Low-Income Options', desc: 'Affordable internet programs exist. We\'ll find programs and plans that fit your budget.' },
         ].map((s, i) => (
@@ -87,7 +80,7 @@ const faqs = [
       <h2 class="text-center reveal">How <span class="gradient-text">Fast</span> Can You Get Online?</h2>
       <div class="grid grid-3" style="margin-top:var(--space-xl);">
         <div class="card text-center reveal reveal-delay-1" style="border-top:3px solid var(--brand-green);">
-          <div style="font-size:var(--text-3xl);font-weight:900;color:var(--brand-green);">Same Day</div>
+          <div style="font-size:var(--text-3xl);font-weight:900;color:var(--brand-green);">Plan ahead</div>
           <h4 style="margin:var(--space-sm) 0 var(--space-xs);">5G Home Internet</h4>
           <p style="font-size:var(--text-sm);">T-Mobile and Verizon ship a gateway device. Plug it in and you're online. No installation appointment needed.</p>
         </div>
@@ -111,7 +104,7 @@ const faqs = [
       <h2 class="text-center reveal">Get Started With <span class="gradient-text">Top Providers</span></h2>
       <div class="grid grid-2" style="margin-top:var(--space-xl);">
         {partners.map((p, i) => {
-          const cheapest = p.plans[0];
+          const cheapest=p.plans.find(o=>o.promoPrice===p.startingPrice)||p.plans[0];
           return (
             <div class={`card reveal`} style={`transition-delay:${i * 60}ms;`}>
               <div class="flex items-center" style="justify-content:space-between;margin-bottom:var(--space-md);">

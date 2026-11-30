@@ -31,14 +31,7 @@ const speedTiers = [
   { tier: 'Multi-Gig', speed: '1–8 Gbps', use: 'Content creators, future-proof, power users', price: '$80–300/mo' },
 ];
 
-const faqs = [
-  { question: 'What is considered high speed internet?', answer: 'The FCC defines broadband as 25 Mbps download / 3 Mbps upload, but most experts consider 100+ Mbps as true high speed internet in ' + year + '. For modern households with streaming, gaming, and remote work, 200-500 Mbps is the sweet spot.' },
-  { question: 'What is the fastest internet available?', answer: 'Fiber providers offer the fastest speeds — up to 8 Gbps from some providers. Cable internet tops out around 1.2 Gbps. 5G home internet can reach 1 Gbps in optimal conditions. Availability depends on your address.' },
-  { question: 'Is fiber internet faster than cable?', answer: 'Yes. Fiber offers speeds up to 8 Gbps with symmetrical upload, while cable maxes out at ~1.2 Gbps download with limited upload (10-35 Mbps). Fiber also has lower latency and no congestion during peak hours.' },
-  { question: 'How much does high speed internet cost?', answer: 'High speed internet (100+ Mbps) typically costs $40-100/mo depending on speed tier and provider. Gigabit plans run $60-100/mo. Many providers offer promotional pricing that can save 30-50% for the first year.' },
-  { question: 'Do I need gigabit internet?', answer: 'Most households do fine with 200-500 Mbps. Gigabit (1 Gbps) is worth it for 5+ person households, competitive gamers, content creators, or homes with many smart devices. The price difference vs. mid-tier plans is often small.' },
-  { question: 'What affects my internet speed?', answer: 'WiFi signal strength, router quality, number of connected devices, network congestion, and distance from your router all affect speed. Use ethernet for the fastest, most reliable connection. Upgrade to a WiFi 6 router for better wireless performance.' },
-];
+const faqs=[{"question":"How do I compare plans?","answer":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"question":"What determines the total monthly cost?","answer":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"question":"What speed should I choose?","answer":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"question":"Do I need a contract?","answer":"Read the service term and any promotional requirements for the provider and plan you select."},{"question":"How do I get connected?","answer":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -88,7 +81,7 @@ const schemas = [
                 <th>Type</th>
                 <th>Max Speed</th>
                 <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -103,7 +96,7 @@ const schemas = [
                   <td>{p.types.map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" class="btn btn-cta btn-sm">Get Plan</a></td>
                 </tr>
               ))}

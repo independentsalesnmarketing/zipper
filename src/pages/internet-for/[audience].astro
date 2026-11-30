@@ -308,7 +308,7 @@ const relevantProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   })
   .slice(0, 12);
 

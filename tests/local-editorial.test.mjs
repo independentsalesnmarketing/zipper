@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {selectCityResearch,summarizeZipChoices} from '../src/lib/local-editorial.mjs';
+import {getCityMarket,getCityEditorialEvidence,listCityRoutes,listZipCodes,getZipMarket} from '../src/lib/commercial-market.mjs';
+test('city editorial facts have an associated ZIP, dated evidence and no exposed raw source IDs',()=>{let withFacts=0;for(const path of listCityRoutes()){const city=getCityMarket(path);const selected=selectCityResearch(getCityEditorialEvidence(path),city.zips);assert.ok(selected.length<=2);if(selected.length)withFacts++;for(const f of selected){assert.ok(city.zips.includes(f.zip));assert.equal(f.period,'2025-12-31');assert.deepEqual(Object.keys(f).sort(),['detail','period','zip']);}}assert.equal(withFacts,6062);});
+test('ZIP choice report accounts for all ZIP records once',()=>{const {national,states}=summarizeZipChoices(listZipCodes().map(getZipMarket));assert.deepEqual(national,{total:41209,none:23581,one:10349,multiple:7279});assert.equal(states.reduce((sum,s)=>sum+s.total,0),national.total);for(const s of states)assert.equal(s.total,s.none+s.one+s.multiple);});

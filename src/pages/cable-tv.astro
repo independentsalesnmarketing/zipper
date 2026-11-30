@@ -13,7 +13,7 @@ const cableProviders = getProvidersByType('cable')
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 
 const streamingAlternatives = [
@@ -82,7 +82,7 @@ const schemas = [
                     {p.isPartner && <span class="badge badge-green" style="font-size:0.65rem;">RECOMMENDED</span>}
                   </div>
                   <div class="text-secondary" style="font-size:var(--text-sm);margin-top:var(--space-xs);">
-                    Internet from {formatPrice(getMinPrice(p))}/mo • Up to {formatSpeed(getMaxSpeed(p))} • {p.rating}/5 rating
+                    Internet from {formatPrice(getMinPrice(p))}/mo • Up to {formatSpeed(getMaxSpeed(p))} • {p.zipCount?.toLocaleString()} reported ZIP areas
                   </div>
                   <div class="flex gap-sm mt-sm flex-wrap">
                     {p.pros.slice(0, 3).map(pro => (

@@ -18,26 +18,13 @@ const phoneProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 
-const bundleOptions = [
-  { provider: 'Spectrum', bundle: 'Internet + Phone', speed: '300 Mbps', phone: 'Unlimited local & long distance', price: '$70/mo', contract: 'No contract', highlight: 'Free modem + phone adapter' },
-  { provider: 'AT&T Fiber', bundle: 'Internet + Phone', speed: '300 Mbps', phone: 'Unlimited nationwide calling', price: '$75/mo', contract: 'No contract', highlight: 'Symmetrical upload speeds' },
-  { provider: 'Frontier', bundle: 'Internet + Phone', speed: '300 Mbps', phone: 'Unlimited US calling', price: '$65/mo', contract: 'No contract', highlight: '12-month internet promotional price guarantee' },
-  { provider: 'Xfinity', bundle: 'Internet + Phone', speed: '400 Mbps', phone: 'Unlimited nationwide', price: '$65/mo', contract: '1 year', highlight: 'Most widely available' },
-  { provider: 'Cox', bundle: 'Internet + Phone', speed: '250 Mbps', phone: 'Unlimited local + long distance', price: '$80/mo', contract: 'Varies', highlight: 'Voicemail + caller ID included' },
-  { provider: 'Frontier', bundle: 'Internet + Phone', speed: '500 Mbps', phone: 'Unlimited calling', price: '$65/mo', contract: 'No contract', highlight: 'Fiber + digital phone' },
-];
-
-const triplePlayBundles = [
-  { provider: 'Spectrum', bundle: 'Internet + TV + Phone', speed: '300 Mbps', channels: '150+', phone: 'Unlimited', price: '$130/mo', contract: 'No contract' },
-  { provider: 'AT&T', bundle: 'Internet + DIRECTV + Phone', speed: '300 Mbps', channels: '160+', phone: 'Unlimited', price: '$120/mo', contract: '2 years' },
-  { provider: 'Xfinity', bundle: 'Internet + TV + Phone', speed: '400 Mbps', channels: '125+', phone: 'Unlimited', price: '$110/mo', contract: '1 year' },
-  { provider: 'Frontier', bundle: 'Internet + TV + Phone', speed: '500 Mbps', channels: '100+ (YouTube TV)', phone: 'Unlimited', price: '$120/mo', contract: 'No contract' },
-  { provider: 'Optimum', bundle: 'Internet + TV + Phone', speed: '300 Mbps', channels: '220+', phone: 'Unlimited', price: '$120/mo', contract: 'No contract' },
-];
-
+import {nationalProviders} from '@lib/national-market.mjs';
+const markets=nationalProviders();
+const bundleOptions=markets.flatMap(p=>p.bundles.map(b=>({provider:p.name,slug:p.slug,bundle:b.headline,speed:formatSpeed(Math.max(...p.offers.map(o=>o.downloadMbps))),phone:'Mobile bundle',price:formatPrice(p.startingPrice)+'/mo internet',contract:p.contract,highlight:b.conditions})));
+const triplePlayBundles=bundleOptions.map(b=>({...b,channels:'Optional TV service',phone:'Mobile offer terms'}));
 const phoneTypes = [
   { type: 'VoIP (Voice over IP)', icon: '🌐', desc: 'Phone service delivered over your internet connection. Crystal-clear calls, advanced features, and much cheaper than traditional phone lines. This is what most providers now offer.', pros: ['Cheapest option', 'Advanced features (voicemail-to-email, call forwarding)', 'Works with existing phones', 'Portable — works from any internet connection'], cons: ['Requires internet connection', 'Goes down if internet goes down', 'Emergency 911 location may need manual setup'] },
   { type: 'Traditional Landline', icon: '☎️', desc: 'Copper-wire phone service through the phone company. Being phased out but still available in many areas. Works during power outages (with corded phone).', pros: ['Works during power outages', 'Extremely reliable', 'Clear 911 location data', 'No internet needed'], cons: ['Most expensive option', 'Limited features', 'Being phased out', 'No video calling'] },
@@ -45,16 +32,7 @@ const phoneTypes = [
   { type: 'Wireless Home Phone', icon: '📱', desc: 'Uses cellular network to create a home phone line. T-Mobile and AT&T offer wireless home phone devices that connect to your existing home phones.', pros: ['No internet or cable needed', 'Works in rural areas', 'Easy setup', 'Backup if internet fails'], cons: ['Depends on cell coverage', 'Limited features vs VoIP', 'Additional monthly cost'] },
 ];
 
-const faqs = [
-  { question: 'Can I bundle internet and phone service together?', answer: `Yes! Most major internet providers offer internet + phone bundles. Cable providers (Spectrum, Xfinity, Cox) and fiber providers (AT&T Fiber, Frontier, EarthLink) all bundle phone service. Bundling typically saves $10–20/mo compared to buying separately. Sign up above for the best bundle deals in your area.` },
-  { question: 'Is VoIP better than a traditional landline?', answer: 'For most people, yes. VoIP is cheaper ($10–20/mo vs $30–50/mo for landline), offers more features (voicemail-to-email, call forwarding, video calling), and call quality is excellent on a good internet connection. Traditional landlines are only better if you need a phone that works during power outages.' },
-  { question: 'What internet speed do I need for VoIP phone service?', answer: 'Very little! A single VoIP call uses about 0.1 Mbps. Even a 25 Mbps internet plan can handle dozens of simultaneous VoIP calls. The key factor is reliability, not speed — look for a provider with consistent uptime. Fiber is best for VoIP due to its low latency and stability.' },
-  { question: 'Do I need a landline for internet?', answer: 'No! Cable, fiber, 5G, fixed wireless, and satellite internet all work without a phone line. Only DSL internet uses phone lines, and even then you can have DSL without a voice phone plan. The "internet requires a phone line" era ended long ago.' },
-  { question: 'What is a triple play bundle?', answer: `A triple play bundle combines internet + TV + phone in one package for one monthly bill. This is the best value for households that watch cable TV and want a home phone. Triple play bundles typically save $20–40/mo compared to buying all three services separately. Sign up above for triple play pricing at your address.` },
-  { question: 'Can I keep my phone number when I switch providers?', answer: 'Yes! Federal law allows you to port (transfer) your existing phone number to any new provider — landline, VoIP, or wireless. The process takes 1–3 business days. Your new provider handles the porting process. Just don\'t cancel your old service until the port is complete.' },
-  { question: 'Is internet phone reliable enough for emergencies?', answer: 'Modern VoIP and digital phone services support E911 (enhanced 911) which sends your registered address to emergency services. However, VoIP phones require power and internet to work. For maximum safety, consider keeping a charged cell phone as backup for 911 calls during outages.' },
-  { question: 'How much does internet and phone service cost together?', answer: `Internet + phone bundles typically cost $60–90/mo for a good plan. That includes 200–500 Mbps internet plus unlimited calling. Triple play (internet + TV + phone) runs $100–150/mo. VoIP-only services like Ooma or magicJack cost $5–15/mo added to your internet bill. Sign up above for exact pricing at your address.` },
-];
+const faqs=[{question:'Which internet and mobile offers can I compare?',answer:bundleOptions.map(b=>b.provider+': '+b.bundle+' — '+b.highlight).join(' ')},{question:'How should I compare home phone and TV services?',answer:'Consider whether you need a landline, mobile line or streaming service. Compare the complete recurring cost, equipment and service terms separately from the internet plan.'},{question:'How do I get connected?',answer:'Choose an internet plan and request service. Ask about the available additional services for your home.'}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -67,9 +45,9 @@ const schemas = [
 <Base
   title="Internet & Home Phone Bundles — Save $20+/mo (2026)"
   description="Find internet and home phone plans near you. Phone and internet bundles, landline packages, and TV + phone + internet deals — save when you bundle services."
-  schema={schemas}
+  schema={schemas} marketProviders={markets}
 >
-  <StickyCallBar text="Internet + Phone bundles — use chat or Talk to Agent for exclusive deals" />
+  <StickyCallBar text="Compare internet and mobile offers" />
 
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
@@ -121,9 +99,9 @@ const schemas = [
         </div>
       </div>
 
-      <!-- Triple Play Bundles -->
+      <!-- Additional Services to Consider -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-sm);">Triple Play: Internet + TV + Phone Bundles</h2>
+        <h2 style="margin-bottom: var(--space-sm);">Multiple Services: Internet, TV and Phone Buying Guide</h2>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">Get everything in one package. Maximum savings, one bill.</p>
         <div class="table-scroll">
           <table>
@@ -208,7 +186,7 @@ const schemas = [
                 <th>Connection Type</th>
                 <th>Max Speed</th>
                 <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -223,7 +201,7 @@ const schemas = [
                   <td>{p.types.map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}/5</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" class="btn btn-cta btn-sm">Get Plan</a></td>
                 </tr>
               ))}

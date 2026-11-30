@@ -7,13 +7,7 @@ import { getPartnerProviders, formatSpeed, formatPrice } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const partners = getPartnerProviders().slice(0, 6);
-const faqs = [
-  { q: 'How do I switch internet providers without losing service?', a: 'Schedule your new service install first. Keep your old service active until the new one is working. Once confirmed, cancel the old provider and return their equipment. The whole process typically takes less than a week.' },
-  { q: 'Will I have to pay an early termination fee?', a: 'If you\'re under contract, possibly. However, many providers offer to buy out your contract when you switch. Sign up above and we\'ll check if your new provider offers a buyout — potentially saving you hundreds.' },
-  { q: 'Can I keep my email address if I switch?', a: 'Provider-issued emails (like @comcast.net) may be affected. We recommend switching to a free service like Gmail before canceling. Your personal email addresses won\'t be affected.' },
-  { q: 'Will I get a better deal by switching?', a: 'Almost always, yes. New customer promotions typically save 30-50% compared to the rate your current provider charges after your promo period ends. Our average caller saves $360/year by switching.' },
-  { q: 'What about my equipment?', a: 'Return your old provider\'s equipment (modem/router) within 30 days to avoid charges. Your new provider will supply their own equipment — or you can buy your own compatible modem/router to avoid rental fees.' },
-];
+const faqs=[{"q":"How can I avoid downtime?","a":"Arrange new service, test it and then cancel the old connection."},{"q":"How do I compare prices?","a":"Compare the introductory rate, ongoing rate and equipment or installation charges."},{"q":"Can I transfer my current plan?","a":"Ask about service eligibility, promotion terms and equipment at your new address."},{"q":"When should I schedule installation?","a":"Request installation as soon as your move or switch date is known."}];
 
 const painPoints = [
   { icon: '🐌', title: 'Slow Speeds', desc: 'Buffering during Netflix? Pages loading slowly? Work calls dropping? You deserve better.' },
@@ -80,7 +74,7 @@ const painPoints = [
       <div class="grid grid-4" style="margin-top:var(--space-xl);">
         {[
           { step: '1', title: 'Sign Up', desc: 'Tell us what\'s wrong with your current service and what you need.' },
-          { step: '2', title: 'We Compare', desc: 'We check every provider at your address and find the best upgrade.' },
+          { step: '2', title: 'We Compare', desc: 'Compare reported wired provider options and choose your preferred plan.' },
           { step: '3', title: 'Schedule Install', desc: 'We help you pick a plan and schedule installation — often same week.' },
           { step: '4', title: 'Cancel Old Service', desc: 'Once your new service works, cancel the old one and return equipment.' },
         ].map((s, i) => (
@@ -101,7 +95,7 @@ const painPoints = [
       <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">New customer deals mean you'll likely pay less than what you're paying right now.</p>
       <div class="grid grid-3">
         {partners.map((p, i) => {
-          const best = p.plans[0];
+          const best=p.plans.find(o=>o.promoPrice===p.startingPrice)||p.plans[0];
           const fastest = p.plans[p.plans.length - 1];
           return (
             <div class={`card reveal`} style={`transition-delay:${i * 70}ms;`}>

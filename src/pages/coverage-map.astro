@@ -14,36 +14,7 @@ const month = new Date().toLocaleString('default', { month: 'long' });
 
 const breadcrumbs = [{ name: 'Coverage Map' }];
 
-const faqs = [
-  {
-    question: 'What is an internet coverage map?',
-    answer: 'An internet coverage map shows the geographic areas where each ISP offers service. Providers build and maintain their own infrastructure, so coverage varies significantly by address. Our map layers coverage areas for 14 major providers so you can visually compare which ones reach your neighborhood.',
-  },
-  {
-    question: 'How do I check internet availability at my specific address?',
-    answer: 'Enter your ZIP code in the search bar above. Our tool cross-references FCC broadband availability data to show every provider that serves your address — including speeds, prices, and plan options. The coverage map gives an approximate overview; entering your ZIP gives exact results.',
-  },
-  {
-    question: 'Does fiber internet cover my area?',
-    answer: 'Fiber internet (AT&T Fiber, Frontier Fiber, Spectrum Fiber, Optimum Fiber, Kinetic Fiber) is available to roughly 50–60% of US households as of 2025, but coverage is expanding rapidly. Toggle the fiber providers on the map to see if coverage reaches your ZIP code, then enter your address above to confirm.',
-  },
-  {
-    question: 'What\'s the fastest internet available in rural areas?',
-    answer: 'For rural and remote locations, Starlink satellite internet is often the fastest option at up to 200–500 Mbps — a major improvement over traditional satellite. Fixed wireless providers like EarthLink, T-Mobile Home Internet, and Verizon 5G Home Internet also serve many rural areas without cable or fiber infrastructure.',
-  },
-  {
-    question: 'Why do different providers cover different areas?',
-    answer: 'Internet providers build their own physical infrastructure — fiber lines, cable networks, wireless towers, and satellite systems. Because building physical infrastructure is expensive, each company focuses on specific markets. Urban areas typically have the most choice; rural areas often have 1–2 options. This is why checking by address matters.',
-  },
-  {
-    question: 'Can I get cable internet and fiber internet at the same address?',
-    answer: 'Yes, in many markets. Cities like Atlanta, Dallas, Los Angeles, and Chicago often have multiple competitive fiber and cable providers at the same address. In these cases you can compare speeds, prices, and contract terms side-by-side. Enter your ZIP to see what\'s actually available at your address.',
-  },
-  {
-    question: 'Is the coverage map real-time?',
-    answer: 'The coverage layer data is updated periodically based on FCC broadband availability filings and direct provider data. While it shows approximate footprints, it may not reflect the most recent expansions. For a confirmed availability check, always enter your specific address using the search tool above.',
-  },
-];
+const faqs=[{"question":"What does the coverage map show?","answer":"The map shows ZIP areas with wired partner service reports. Search your service ZIP to compare providers and plans."},{"question":"How can I find internet for my home?","answer":"Enter your service ZIP, compare advertised internet plans from our partners, and select the plan that works for your household."},{"question":"How does Internet 4 ALL make money?","answer":"Our shopping assistance is free to consumers. We may earn compensation from partner providers when you order service."},{"question":"How do I get connected?","answer":"Choose a provider and plan, complete the service request and arrange installation with our team."},{"question":"What do the displayed rates mean?","answer":"The published offer rates include the associated eligibility conditions. Review those terms when selecting a plan."}];
 
 const states = [
   { abbr: 'AL', name: 'Alabama' }, { abbr: 'AK', name: 'Alaska' }, { abbr: 'AZ', name: 'Arizona' },
@@ -68,7 +39,7 @@ const states = [
 
 <Base
   title={`Internet Coverage Map — Check Providers at Your Address (${year})`}
-  description="See every internet provider's coverage area on one interactive map. Fiber, cable, 5G, and satellite — check internet availability by address and compare plans side-by-side."
+  description="Explore wired internet partner coverage maps and compare published plans by ZIP. Select a plan and request service."
   schema={[
     generateBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Coverage Map', url: '/coverage-map' }]),
     generateFAQSchema(faqs),
@@ -231,18 +202,18 @@ const states = [
               Internet availability is confirmed at the address level — not the ZIP code level. Two neighbors on the same block can have entirely different options. A provider's coverage area may end halfway down your street, or you may be one of the first homes in a newly expanded fiber zone.
             </p>
             <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7; margin-top: var(--space-md);">
-              Broadband providers by address are confirmed through FCC Form 477 data — the most comprehensive source of broadband availability information in the US, updated twice per year.
+              Our maps use FCC Broadband Data Collection service reports aggregated to ZIP areas.
             </p>
           </div>
 
           <div class="reveal">
             <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-md);">What You'll See</h3>
             <ul style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 2; padding-left: 1.2em;">
-              <li>Every provider that serves your specific address</li>
+              <li>Reported wired partner options in your ZIP</li>
               <li>Available internet types (fiber, cable, 5G, DSL)</li>
               <li>Max advertised download and upload speeds</li>
               <li>Starting monthly prices for each plan</li>
-              <li>Customer satisfaction ratings</li>
+              <li>Published plan and offer terms</li>
               <li>Current promotions and sign-up offers</li>
             </ul>
           </div>
@@ -270,7 +241,7 @@ const states = [
           <span class="tag tag-5g" style="font-size: var(--text-xs);">5G Home Internet</span>
           <h3 style="font-size: var(--text-lg); margin: var(--space-md) 0 var(--space-sm);">T-Mobile Home Internet</h3>
           <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
-            Available to 50+ million households nationwide. Plug-and-play router, no technician needed. Fixed $50/mo with autopay — one of the best value 5G home internet plans available.
+            Cellular home internet uses a wireless gateway. Service and plan conditions vary by location.
           </p>
           <a href="/provider/tmobile-5g" style="color: var(--brand-blue); font-size: var(--text-sm); font-weight: 600; display: block; margin-top: var(--space-md);">Check T-Mobile availability →</a>
         </div>
@@ -279,7 +250,7 @@ const states = [
           <span class="tag tag-5g" style="font-size: var(--text-xs);">5G Home Internet</span>
           <h3 style="font-size: var(--text-lg); margin: var(--space-md) 0 var(--space-sm);">Verizon 5G Home Internet</h3>
           <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;">
-            Available nationwide with no annual contracts. Includes a 4-year price lock guarantee. $200–$300 Mastercard reward when you switch. Speeds up to 1 Gbps in 5G Ultra Wideband areas.
+            Wireless home internet performance depends on signal quality and network capacity.
           </p>
         </div>
 
@@ -301,7 +272,7 @@ const states = [
       <div class="text-center reveal" style="margin-bottom: var(--space-xl);">
         <h2>Our Recommended Providers</h2>
         <p class="text-secondary" style="max-width: 600px; margin-inline: auto; margin-top: var(--space-sm);">
-          These providers meet our standards for speed, pricing transparency, and customer satisfaction. Click through for current promotions and exclusive online pricing.
+          Compare our wired partner providers, advertised speed tiers and offer conditions.
         </p>
       </div>
 
@@ -345,7 +316,7 @@ const states = [
       <div class="text-center reveal" style="margin-bottom: var(--space-xl);">
         <h2>Check Internet Availability by State</h2>
         <p class="text-secondary" style="max-width: 600px; margin-inline: auto; margin-top: var(--space-sm);">
-          Find every provider available in your state — sorted by coverage, speed, and price.
+          Explore our state and city guides and compare local wired internet options.
         </p>
       </div>
       <div class="reveal" style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center;">

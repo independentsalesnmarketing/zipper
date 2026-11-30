@@ -19,7 +19,7 @@ const businessProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 
 const businessNeeds = [
@@ -68,8 +68,8 @@ const schemas = [
 ---
 <Base
   noindex
-  title="Business Internet Providers — Plans & SLAs"
-  description="Find business internet providers near you. Dedicated fiber, cable, and wireless plans with SLAs, static IPs, and priority support. Get a free quote today."
+  title="Internet Providers to Explore — Plans & SLAs"
+  description="Understand business internet needs, service-level agreements and equipment. Compare residential partner plan tiers for home offices."
   schema={schemas}
 >
   <StickyCallBar text="Business internet experts — use chat or Talk to Agent for a free quote" />
@@ -142,7 +142,7 @@ const schemas = [
 
       <!-- Provider Rankings -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-sm);">Business Internet Providers Ranked ({year})</h2>
+        <h2 style="margin-bottom: var(--space-sm);">Internet Providers to Explore Ranked ({year})</h2>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Every provider offering business-grade connections, ranked by speed and reliability.</p>
         <div class="table-scroll">
           <table>
@@ -152,8 +152,8 @@ const schemas = [
                 <th>Provider</th>
                 <th>Connection Types</th>
                 <th>Max Speed</th>
-                <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Residential guide rate</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -168,7 +168,7 @@ const schemas = [
                   <td>{p.types.map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}/5</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" class="btn btn-cta btn-sm">Get Quote</a></td>
                 </tr>
               ))}

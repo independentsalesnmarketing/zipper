@@ -248,7 +248,7 @@ const audienceLinks = audienceMap[typeSlug] || [];
                     <div style="display: flex; gap: var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--text-secondary);">
                       <span>Up to <strong style="color: var(--text-primary);">{formatSpeed(getMaxSpeed(p))}</strong></span>
                       <span>From <strong style="color: var(--text-primary);">{formatPrice(getMinPrice(p))}/mo</strong></span>
-                      <span>Rating: <strong style="color: var(--text-primary);">{p.rating}/5</strong></span>
+                      <span>Reported ZIP areas: <strong style="color: var(--text-primary);">{p.zipCount?.toLocaleString()}</strong></span>
                     </div>
                     <p style="margin-top: var(--space-sm); color: var(--text-secondary); font-size: var(--text-sm);">{p.description}</p>
                   </div>

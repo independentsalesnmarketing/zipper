@@ -16,7 +16,7 @@ const wirelessProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 const fiveGProviders = allProviders.filter(p => p.types.includes('5g'));
 const fixedWirelessProviders = allProviders.filter(p => p.types.includes('fixed-wireless'));
@@ -30,12 +30,12 @@ const wirelessTypes = [
 ];
 
 const comparisonData = [
-  { type: 'Fiber', wireless: false, speed: 'Up to 8 Gbps', latency: '1–5 ms', reliability: 'Excellent (5/5)', install: 'Professional required', contract: 'Often 1–2 years', best: 'Gamers, streamers, large households' },
-  { type: 'Cable', wireless: false, speed: 'Up to 1.2 Gbps', latency: '10–30 ms', reliability: 'Very Good (4/5)', install: 'Professional required', contract: 'Varies', best: 'Most households' },
-  { type: '5G Home', wireless: true, speed: 'Up to 1 Gbps', latency: '20–40 ms', reliability: 'Very Good (4/5)', install: 'Self-install (plug in)', contract: 'Usually none', best: 'Renters, no-contract seekers' },
-  { type: 'Fixed Wireless', wireless: true, speed: 'Up to 1 Gbps', latency: '15–50 ms', reliability: 'Good (3/5)', install: 'Antenna installation', contract: 'Varies', best: 'Rural & suburban areas' },
-  { type: 'Satellite', wireless: true, speed: 'Up to 200 Mbps', latency: '20–600 ms', reliability: 'Good (3/5)', install: 'Dish installation', contract: 'Usually none', best: 'Remote & rural areas' },
-  { type: 'DSL', wireless: false, speed: 'Up to 100 Mbps', latency: '25–50 ms', reliability: 'Good (3/5)', install: 'Professional/self', contract: 'Varies', best: 'Budget-conscious users' },
+  { type: 'Fiber', wireless: false, speed: 'Up to 8 Gbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional required', contract: 'Often 1–2 years', best: 'Gamers, streamers, large households' },
+  { type: 'Cable', wireless: false, speed: 'Up to 1.2 Gbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional required', contract: 'Varies', best: 'Most households' },
+  { type: '5G Home', wireless: true, speed: 'Up to 1 Gbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Self-install (plug in)', contract: 'Usually none', best: 'Renters, no-contract seekers' },
+  { type: 'Fixed Wireless', wireless: true, speed: 'Up to 1 Gbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Antenna installation', contract: 'Varies', best: 'Rural & suburban areas' },
+  { type: 'Satellite', wireless: true, speed: 'Up to 200 Mbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Dish installation', contract: 'Usually none', best: 'Remote & rural areas' },
+  { type: 'DSL', wireless: false, speed: 'Up to 100 Mbps', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional/self', contract: 'Varies', best: 'Budget-conscious users' },
 ];
 
 const faqs = [
@@ -75,7 +75,7 @@ const schemas = [
           Best <span class="gradient-text">Wireless Internet</span> Providers
         </h1>
         <p class="hero-subtitle" style="max-width: 720px; margin-inline: auto;">
-          No cables, no drilling, no waiting. Compare {wirelessProviders.length} wireless internet providers offering
+          Learn how wireless internet works and compare it with wired internet for your home. Explore
           5G home internet, fixed wireless, and satellite — with speeds up to 1 Gbps. Many plans start under $50/mo with no contract.
         </p>
         <div style="margin-top: var(--space-xl);">
@@ -133,7 +133,7 @@ const schemas = [
                 <th>Wireless Types</th>
                 <th>Max Speed</th>
                 <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -148,7 +148,7 @@ const schemas = [
                   <td>{p.types.filter(t => ['5g', 'fixed-wireless', 'satellite'].includes(t)).map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}/5</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" class="btn btn-cta btn-sm">Get Plan</a></td>
                 </tr>
               ))}
@@ -196,7 +196,7 @@ const schemas = [
         <div class="card" style="padding: var(--space-2xl); text-align: center; background: linear-gradient(135deg, rgba(0,82,255,0.08), rgba(0,213,132,0.08)); border: 1px solid var(--brand-blue);">
           <h2 style="margin-bottom: var(--space-sm);">Want to Go Wireless?</h2>
           <p style="color: var(--text-secondary); margin-bottom: var(--space-lg); max-width: 550px; margin-inline: auto;">
-            Our wireless internet experts will check 5G, fixed wireless, and satellite coverage at your exact address — and find the fastest, cheapest option.
+            Our team can help you compare wired internet options in your ZIP. For wireless service, consult the wireless provider's coverage and eligibility information.
           </p>
           <a href="#get-connected" class="btn btn-cta btn-lg">Get a Free Wireless Check</a>
         </div>

@@ -1,4 +1,6 @@
 ---
+import {stateDirectory} from '@lib/market-context.mjs';
+const footerStates=stateDirectory().filter(st=>['CA','TX','FL','NY','IL','PA','OH','GA','NC','MI','NJ','VA','WA','AZ','CO'].includes(st.state));
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -36,7 +38,7 @@ const year = new Date().getFullYear();
       <div class="footer-col">
         <h4>Find Internet</h4>
         <a href="/check-availability">Check Availability</a>
-        <a href="/providers">All Providers</a>
+        <a href="/providers">Compare Providers</a>
         <a href="/best-internet">Best Internet</a>
         <a href="/fastest-internet">Fastest Plans</a>
         <a href="/cheap-internet">Budget Options</a>
@@ -54,7 +56,7 @@ const year = new Date().getFullYear();
         <a href="/internet-types/satellite">Satellite Internet</a>
         <a href="/wireless-internet">Wireless Internet</a>
         <a href="/business-internet">Business Internet</a>
-        <a href="/bundles">Internet + TV Bundles</a>
+        <a href="/bundles">Internet Bundles</a>
       </div>
 
       <div class="footer-col">
@@ -82,22 +84,8 @@ const year = new Date().getFullYear();
 
     <div class="footer-states-inline">
       <span>Browse by state:</span>
-      <a href="/internet-providers/california">CA</a>
-      <a href="/internet-providers/texas">TX</a>
-      <a href="/internet-providers/florida">FL</a>
-      <a href="/internet-providers/new-york">NY</a>
-      <a href="/internet-providers/illinois">IL</a>
-      <a href="/internet-providers/pennsylvania">PA</a>
-      <a href="/internet-providers/ohio">OH</a>
-      <a href="/internet-providers/georgia">GA</a>
-      <a href="/internet-providers/north-carolina">NC</a>
-      <a href="/internet-providers/michigan">MI</a>
-      <a href="/internet-providers/new-jersey">NJ</a>
-      <a href="/internet-providers/virginia">VA</a>
-      <a href="/internet-providers/washington">WA</a>
-      <a href="/internet-providers/arizona">AZ</a>
-      <a href="/internet-providers/colorado">CO</a>
-      <span class="footer-states-more">+ <a href="/internet-providers">all 50 states</a></span>
+      {footerStates.map(st=><a href={st.path}>{st.state}</a>)}
+      <span class="footer-states-more"><a href="/internet-providers">All state guides</a></span>
     </div>
 
     <div class="footer-bottom">

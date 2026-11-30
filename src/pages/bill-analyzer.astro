@@ -9,7 +9,7 @@ const partners = getPartnerProviders();
 ---
 <Base
   title="Internet Bill Analyzer — See Where You're Overpaying"
-  description="Check your internet bill and find out if you're overpaying. See current pricing from every provider at your address — find a cheaper plan and save monthly."
+  description="Compare your current internet bill with advertised partner plan rates in your ZIP. Review offer conditions and choose a plan."
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Bill Analyzer', url: 'https://internet-4-all.com/bill-analyzer' }])]}
 >
   <section class="section" style="padding-top:var(--space-xl);">
@@ -23,7 +23,7 @@ const partners = getPartnerProviders();
       </div>
 
       <!-- Analyzer Form -->
-      <div id="bill-form" class="card reveal" style="margin-top:var(--space-2xl);padding:var(--space-xl);">
+      <div id="bill-form" data-partners={JSON.stringify(partners.map(p=>({name:p.name,slug:p.slug,plans:p.plans})))} class="card reveal" style="margin-top:var(--space-2xl);padding:var(--space-xl);">
         <h3 style="margin-bottom:var(--space-lg);">Your Current Internet Plan</h3>
         <div class="grid grid-2" style="gap:var(--space-md);">
           <div>
@@ -82,7 +82,8 @@ const partners = getPartnerProviders();
 
   <StickyCallBar text="Overpaying? Let's fix that." />
 
-<script define:vars={{ partners: partners.map(p => ({ name: p.name, slug: p.slug, phone: p.phone, types: p.types, plans: p.plans })) }}>
+<script>
+import {lookupZip} from "@lib/client/static-market.mjs";
 (function() {
   const providerEl = document.getElementById('current-provider');
   const speedEl = document.getElementById('current-speed');
@@ -94,6 +95,7 @@ const partners = getPartnerProviders();
 
   if (!providerEl || !speedEl || !priceEl || !zipEl || !analyzeBtn || !billFormEl || !resultsEl) return;
 
+  const partners=JSON.parse(billFormEl.dataset.partners||'[]');
   let contract = 'unsure';
 
   zipEl.addEventListener('input', () => {
@@ -138,16 +140,19 @@ const partners = getPartnerProviders();
     analyze(provider, speed, price, zip, contract);
   });
 
-  function analyze(currentProvider, speed, price, zip, contract) {
+  async function analyze(currentProvider, speed, price, zip, contract) {
     // Cost per Mbps
     const costPerMbps = price / speed;
-    const avgCostPerMbps = 0.40; // national avg ~$0.40/Mbps
+    let candidates=partners;
+    if(zip){try{const market=await lookupZip(zip);if(!market){alert('Please check your ZIP code and try again.');return;}candidates=market.providers.map(p=>({name:p.name,slug:p.slug,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,promoPrice:o.monthlyPrice,priceNote:o.priceNote}))}));}catch{alert('Could not load local offers. Please try again.');return;}}
+    const comparable=candidates.flatMap(p=>p.plans).filter(o=>o.promoPrice>0&&o.speed>=speed);
+    const avgCostPerMbps=comparable.length?comparable.reduce((a,o)=>a+o.promoPrice/o.speed,0)/comparable.length:0;
     
     // Find better deals from partners
     const betterDeals = [];
-    partners.forEach(p => {
+    candidates.forEach(p => {
       p.plans.forEach(plan => {
-        const planPrice = plan.promoPrice || plan.price;
+        const planPrice = plan.promoPrice; if(planPrice==null)return;
         if (plan.speed >= speed && planPrice < price) {
           betterDeals.push({
             provider: p.name,
@@ -156,6 +161,7 @@ const partners = getPartnerProviders();
             plan: plan.name,
             speed: plan.speed,
             price: planPrice,
+            terms: plan.priceNote||'',
             savings: price - planPrice,
             annualSavings: (price - planPrice) * 12,
           });
@@ -166,17 +172,17 @@ const partners = getPartnerProviders();
 
     // Calculate verdict
     let verdict, verdictColor;
-    if (costPerMbps > avgCostPerMbps * 2) {
-      verdict = 'Significantly Overpaying';
+    if(!avgCostPerMbps){verdict='Compare your internet options';verdictColor='var(--brand-blue)';}else if (costPerMbps > avgCostPerMbps * 2) {
+      verdict = 'Above listed comparable rates';
       verdictColor = 'var(--brand-red)';
     } else if (costPerMbps > avgCostPerMbps * 1.3) {
-      verdict = 'Paying Above Average';
+      verdict = 'Above listed comparable rates';
       verdictColor = '#f59e0b';
     } else if (costPerMbps > avgCostPerMbps * 0.8) {
-      verdict = 'Fair Price';
+      verdict = 'Similar cost per Mbps';
       verdictColor = 'var(--brand-blue-light)';
     } else {
-      verdict = 'Great Deal!';
+      verdict = 'Below listed comparable rates';
       verdictColor = 'var(--brand-green)';
     }
 
@@ -192,38 +198,38 @@ const partners = getPartnerProviders();
             <div style="font-size:var(--text-xl);font-weight:900;">$${costPerMbps.toFixed(2)}</div>
           </div>
           <div>
-            <div style="font-size:var(--text-xs);color:var(--text-muted);">National avg</div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);">Comparable offer average</div>
             <div style="font-size:var(--text-xl);font-weight:900;">$${avgCostPerMbps.toFixed(2)}</div>
           </div>
           ${maxSave > 0 ? `
           <div>
-            <div style="font-size:var(--text-xs);color:var(--text-muted);">You could save</div>
-            <div style="font-size:var(--text-xl);font-weight:900;color:var(--brand-green);">$${maxSave.toFixed(0)}/yr</div>
+            <div style="font-size:var(--text-xs);color:var(--text-muted);">Monthly rate difference</div>
+            <div style="font-size:var(--text-xl);font-weight:900;color:var(--brand-green);">$${(maxSave/12).toFixed(2)}/mo</div>
           </div>
           ` : ''}
         </div>
         <p style="font-size:var(--text-sm);max-width:420px;margin:0 auto;">
           You're paying <strong>$${price.toFixed(2)}/mo</strong> for <strong>${speed >= 1000 ? (speed/1000).toFixed(1) + ' Gbps' : speed + ' Mbps'}</strong>.
-          ${costPerMbps > avgCostPerMbps ? `That's <strong style="color:var(--brand-red);">${((costPerMbps / avgCostPerMbps - 1) * 100).toFixed(0)}% above</strong> the national average cost per Mbps.` : `That's <strong style="color:var(--brand-green);">${((1 - costPerMbps / avgCostPerMbps) * 100).toFixed(0)}% below</strong> the national average — nice!`}
+          Compare advertised rates and offer terms. These are not guaranteed ongoing savings.
         </p>
       </div>
     `;
 
     if (betterDeals.length > 0) {
-      html += `<h3 style="margin:var(--space-xl) 0 var(--space-lg);">${betterDeals.length} Better ${betterDeals.length === 1 ? 'Deal' : 'Deals'} Found</h3>`;
+      html += `<h3 style="margin:var(--space-xl) 0 var(--space-lg);">${betterDeals.length} Lower-priced advertised ${betterDeals.length === 1 ? 'plan' : 'plans'}</h3>`;
       betterDeals.slice(0, 5).forEach((d, i) => {
         html += `
           <div class="card" style="margin-bottom:var(--space-md);${i === 0 ? 'border-left:3px solid var(--brand-green);' : ''}">
             <div class="ba-deal-row" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
               <div>
-                ${i === 0 ? '<span class="badge" style="background:rgba(34,197,94,0.15);color:var(--brand-green);font-size:var(--text-xs);margin-bottom:var(--space-xs);display:inline-block;">Best Savings</span>' : ''}
+                ${i === 0 ? '<span class="badge" style="background:rgba(34,197,94,0.15);color:var(--brand-green);font-size:var(--text-xs);margin-bottom:var(--space-xs);display:inline-block;">Largest advertised difference</span>' : ''}
                 <h4>${d.provider}</h4>
                 <div style="font-size:var(--text-sm);">${d.plan} — <strong>${d.speed >= 1000 ? (d.speed/1000) + ' Gbps' : d.speed + ' Mbps'}</strong></div>
               </div>
               <div class="ba-deal-price" style="text-align:right;">
                 <div style="font-size:var(--text-xl);font-weight:900;color:var(--brand-green);">$${d.price.toFixed(2)}<span style="font-size:var(--text-xs);font-weight:400;">/mo</span></div>
-                <div style="font-size:var(--text-sm);color:var(--brand-green);">Save $${d.savings.toFixed(2)}/mo ($${d.annualSavings.toFixed(0)}/yr)</div>
-                <a href="#get-connected" class="btn btn-cta" data-signup-provider="${d.slug}" style="margin-top:var(--space-xs);font-size:var(--text-sm);">Switch Now</a>
+                <p style="font-size:var(--text-xs);">${d.terms}</p><div style="font-size:var(--text-sm);color:var(--brand-green);">Advertised rate difference: ${d.savings.toFixed(2)}/mo</div>
+                <a href="#get-connected" class="btn btn-cta" data-signup-provider="${d.slug}" data-signup-plan="${d.plan.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" data-market-zip="${zip}" style="margin-top:var(--space-xs);font-size:var(--text-sm);">Switch Now</a>
               </div>
             </div>
           </div>

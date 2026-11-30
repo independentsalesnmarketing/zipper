@@ -6,6 +6,8 @@ import { getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const partners = getPartnerProviders();
+import {comparisonDirectory,nationalProviders} from '@lib/national-market.mjs';
+const comparisons=comparisonDirectory();
 const year = new Date().getFullYear();
 const breadcrumbs = [{ name: 'Compare Providers', url: '/compare' }];
 
@@ -19,6 +21,7 @@ const faqs = [
 <Base
   title={`Compare Internet Providers Side-by-Side (${year})`}
   description="Side-by-side internet comparison: fiber vs cable, 5G vs satellite. Compare speeds, prices, data caps & contracts from 25+ providers. Find your best ISP."
+  marketProviders={nationalProviders()}
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Compare', url: 'https://internet-4-all.com/compare' }]), generateFAQSchema(faqs)]}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -40,9 +43,9 @@ const faqs = [
               <th>Max Speed</th>
               <th>Max Upload</th>
               <th>Starting Price</th>
-              <th>Data Cap</th>
+              <th>Plan choices</th>
               <th>Contract</th>
-              <th>Rating</th>
+              <th>Reported ZIP areas</th>
               <th></th>
             </tr>
           </thead>
@@ -75,12 +78,11 @@ const faqs = [
                     <td class={isFastest ? 'highlight' : ''}>{formatSpeed(maxSpeed)}</td>
                     <td>{formatSpeed(maxUpload)}</td>
                     <td class={isCheapest ? 'highlight' : ''}>{formatPrice(minPrice)}/mo</td>
-                    <td>{p.plans[0]?.dataCap || 'N/A'}</td>
-                    <td>{p.plans[0]?.contract || 'None'}</td>
+                    <td>{p.plans.length+' plan tiers'}</td>
+                    <td>{p.contract}</td>
                     <td>
                       <span class="rating" style="font-size: var(--text-xs);">
-                        <span class="star-filled">{'★'.repeat(Math.floor(p.rating))}</span>
-                        <span class="rating-value">{p.rating}</span>
+                        {p.zipCount?.toLocaleString()}
                       </span>
                     </td>
                     <td>
@@ -123,10 +125,10 @@ const faqs = [
                 <div class="cmw-stats">
                   <div class="cmw-stat"><div class="cmw-stat-label">Max Speed</div><div class="cmw-stat-val">{formatSpeed(mxSpeed)}</div></div>
                   <div class="cmw-stat"><div class="cmw-stat-label">Starting</div><div class="cmw-stat-val">{formatPrice(mnPrice)}/mo</div></div>
-                  <div class="cmw-stat"><div class="cmw-stat-label">Contract</div><div class="cmw-stat-val">{p.plans[0]?.contract || 'None'}</div></div>
+                  <div class="cmw-stat"><div class="cmw-stat-label">Contract</div><div class="cmw-stat-val">{p.contract}</div></div>
                   <div class="cmw-stat">
-                    <div class="cmw-stat-label">Rating</div>
-                    <div class="cmw-stat-val" style="color:var(--brand-amber);">{'★'.repeat(Math.floor(p.rating))} <span style="color:var(--text-primary);font-size:var(--text-sm);">{p.rating}</span></div>
+                    <div class="cmw-stat-label">Reported ZIP areas</div>
+                    <div class="cmw-stat-val">{p.zipCount?.toLocaleString()}</div>
                   </div>
                 </div>
                 {p.promo && (
@@ -166,39 +168,26 @@ const faqs = [
       <!-- Key Insights -->
       <div class="grid grid-3 reveal" style="margin-top: var(--space-3xl);">
         <div class="card text-center">
-          <h4>Fastest Provider</h4>
+          <h4>Highest advertised tier</h4>
           <p style="margin-top:var(--space-sm);">
             <strong>{partners.reduce((a, b) => getMaxSpeed(a) > getMaxSpeed(b) ? a : b).name}</strong> offers the fastest max speed at {formatSpeed(Math.max(...partners.map(p => getMaxSpeed(p))))}.
           </p>
         </div>
         <div class="card text-center">
-          <h4>Best Value</h4>
+          <h4>Lowest advertised rate</h4>
           <p style="margin-top:var(--space-sm);">
             <strong>{partners.reduce((a, b) => getMinPrice(a) < getMinPrice(b) ? a : b).name}</strong> has the lowest starting price at {formatPrice(Math.min(...partners.map(p => getMinPrice(p))))}/mo.
           </p>
         </div>
         <div class="card text-center">
-          <h4>Highest Rated</h4>
-          <p style="margin-top:var(--space-sm);">
-            <strong>{partners.reduce((a, b) => a.rating > b.rating ? a : b).name}</strong> leads with a {partners.reduce((a, b) => a.rating > b.rating ? a : b).rating} star rating.
-          </p>
+          <h4>Reported service areas</h4><p>Compare the number of ZIP areas with provider service reports. Search your ZIP for local offers.</p>
         </div>
       </div>
       <!-- Popular Head-to-Head Comparisons -->
       <div class="reveal" style="margin-top: var(--space-3xl);">
         <h3 style="margin-bottom: var(--space-lg);">Popular Provider Comparisons</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-md);">
-          {partners.slice(0, 6).flatMap((a, i) =>
-            partners.slice(i + 1, Math.min(i + 3, partners.length)).map(b => {
-              const [first, second] = [a, b].sort((x, y) => x.name.localeCompare(y.name));
-              return (
-                <a href={`/compare/${first.slug}-vs-${second.slug}`} class="card" style="padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;">
-                  <span style="font-weight:600;font-size:var(--text-sm);">{first.name} vs {second.name}</span>
-                  <span style="font-size:var(--text-xs);color:var(--brand-blue);">Compare →</span>
-                </a>
-              );
-            })
-          )}
+          {comparisons.map(c=><a href={c.path} class="card" style="padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;">{c.name}</span><span>Compare →</span></a>)}
         </div>
       </div>
 

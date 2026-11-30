@@ -7,14 +7,9 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import { getAllProviders, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed } from '@lib/providers';
 import { generateBreadcrumbSchema, generateItemListSchema, generateFAQSchema } from '@lib/utils';
 
-const allProviders = getAllProviders().sort((a, b) => {
-  // Providers with logos first, then partners first, then by rating
-  if (a.logo && !b.logo) return -1;
-  if (!a.logo && b.logo) return 1;
-  if (a.isPartner && !b.isPartner) return -1;
-  if (!a.isPartner && b.isPartner) return 1;
-  return b.rating - a.rating;
-});
+import {nationalProviders} from '@lib/national-market.mjs';
+const markets=nationalProviders();
+const allProviders=getAllProviders();
 const breadcrumbs = [{ name: 'Providers', url: '/providers' }];
 
 const year = new Date().getFullYear();
@@ -25,22 +20,14 @@ const lowestPrice = Math.min(...allProviders.map(p => getMinPrice(p)));
 const fastestSpeed = Math.max(...allProviders.map(p => getMaxSpeed(p)));
 const totalStates = [...new Set(allProviders.flatMap(p => p.coverage))].length;
 
-const faqs = [
-  { question: 'How do I find internet providers at my address?', answer: 'Enter your 5-digit ZIP code in the search bar above. We check real-time FCC broadband data to show you every provider available at your exact location — including speeds, prices, and plan details.' },
-  { question: 'What types of internet are available?', answer: 'The main types are: Fiber (fastest, lowest latency, best for gaming/streaming), Cable (widely available, fast downloads), 5G Home Internet (wireless, no installation), DSL (available over phone lines), and Satellite (available everywhere, including rural). Use the filter buttons above to narrow by type.' },
-  { question: `What is the cheapest internet plan in ${year}?`, answer: `The most affordable plans start as low as $${lowestPrice.toFixed(2)}/mo. Budget-friendly options include Metronet Fiber 100 ($24.95/mo), Kinetic Fiber 100 ($19.99/mo), and Optimum Fiber 300 ($35/mo). Low-income households may qualify for even cheaper plans through provider discount programs.` },
-  { question: `What is the fastest internet available in ${year}?`, answer: `The fastest residential internet reaches up to ${formatSpeed(fastestSpeed)}. AT&T Fiber offers up to 5 Gig, Frontier up to 7 Gig, and Optimum’s advertised plans up to 2 Gig. However, most households only need 100–300 Mbps. Fiber provides the most consistent real-world speeds.` },
-  { question: 'How many internet providers does the average American have access to?', answer: 'The FCC reports the average US address has access to 3–5 broadband providers. Urban areas typically have more options (5–8+), while rural areas may only have 1–2. Entering your ZIP above gives you the exact count for your location.' },
-  { question: 'Should I choose fiber or cable internet?', answer: 'Fiber is better in almost every way: symmetrical speeds, lower latency, no data caps, and no slowdowns during peak hours. The only downside is availability — fiber covers roughly 43% of US addresses. If fiber is available at your address, it\'s almost always the best choice. Cable is an excellent runner-up with wide availability.' },
-  { question: 'What internet speed do I need?', answer: '1–2 people, basic browsing: 25–50 Mbps. Small family, streaming + work from home: 100–200 Mbps. Large family, gaming + 4K streaming: 300–500 Mbps. Power users, content creators: 500–1000 Mbps. Most households are well-served by 100–300 Mbps.' },
-  { question: 'Are there internet plans with no contract?', answer: `Yes — the majority of providers now offer no-contract plans. Many providers offer month-to-month options. Qualifying Frontier promotions may include an early termination fee during months 1–12; review provider Offer Details before ordering.` },
-];
+const faqs=[{question:'How do I find internet providers near me?',answer:'Enter your ZIP to compare wired partner plans, advertised prices and service reports. Select your preferred plan to get connected.'},{question:'What is the lowest advertised rate?',answer:'Our partner guide includes rates from '+formatPrice(lowestPrice)+'/mo where eligible. Review offer terms and the regular rate before ordering.'},{question:'Which providers offer the fastest speeds?',answer:'Advertised tiers reach '+formatSpeed(fastestSpeed)+'. Choose a speed tier based on household use and available equipment.'},{question:'Should I choose fiber or cable?',answer:'Fiber can support high upload capacity; cable offers fast download tiers. Compare the available plan at your address.'},{question:'Do plans require contracts?',answer:partners.map(p=>p.name+': '+p.contract).join('; ')}];
 
 
 ---
 <Base
-  title="Internet Providers in My Area — All Local ISPs Near Me"
-  description="Compare 25+ internet providers independently rated on speed, price, and reliability. See every ISP in your area — fiber, cable, 5G, and wireless."
+  title="Compare Internet Providers Near You"
+  description="Compare fiber and cable internet plans, advertised rates and offer terms. Find service near your ZIP and get connected."
+  marketProviders={markets}
   schema={[
     generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Providers', url: 'https://internet-4-all.com/providers' }]),
     generateItemListSchema(allProviders.map(p => ({
@@ -91,7 +78,7 @@ const faqs = [
   <section style="padding: var(--space-lg) 0; background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="text-center reveal" style="margin-bottom: var(--space-md);">
-        <p style="font-size: var(--text-sm); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em;">Trusted by millions — every major provider, one place</p>
+        <p style="font-size: var(--text-sm); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em;">Compare wired internet options</p>
       </div>
       <div class="logos-grid reveal">
         {allProviders.map((p) => (
@@ -123,7 +110,7 @@ const faqs = [
             <div style="width: 48px; height: 48px; border: 4px solid var(--border); border-top: 4px solid var(--brand-blue); border-radius: 50%; animation: spin 1s linear infinite;"></div>
           </div>
           <p style="font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-sm);">Finding Providers...</p>
-          <p style="color: var(--text-secondary); font-size: var(--text-sm);">Searching FCC data for available options in your area</p>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm);">Finding local internet options</p>
         </div>
       </div>
 
@@ -143,7 +130,7 @@ const faqs = [
             <option value="recommended">Recommended</option>
             <option value="speed">Fastest Speed</option>
             <option value="price">Lowest Price</option>
-            <option value="rating">Highest Rated</option>
+            <option value="footprint">Reported ZIP areas</option>
           </select>
         </div>
       </div>
@@ -156,8 +143,8 @@ const faqs = [
         </div>
         <div id="provider-list" class="flex flex-col gap-md">
           {allProviders.map((p, i) => (
-            <div class="provider-item reveal" data-provider-id={p.id} data-types={p.types.join(',')} data-speed={getMaxSpeed(p)} data-price={getMinPrice(p)} data-rating={p.rating} data-partner={p.isPartner ? '1' : '0'} data-has-logo={p.logo ? '1' : '0'} style={`transition-delay: ${Math.min(i * 60, 400)}ms;`}>
-              <ProviderCard provider={p} rank={i + 1} />
+            <div class="provider-item reveal" data-provider-id={p.id} data-types={p.types.join(',')} data-speed={getMaxSpeed(p)} data-price={getMinPrice(p)} data-footprint={p.zipCount} data-partner={p.isPartner ? '1' : '0'} data-has-logo={p.logo ? '1' : '0'} style={`transition-delay: ${Math.min(i * 60, 400)}ms;`}>
+              <ProviderCard marketProvider={markets.find(m=>m.slug===p.slug)} />
             </div>
           ))}
         </div>
@@ -165,7 +152,7 @@ const faqs = [
 
       <div id="no-results" class="card text-center" style="display:none; padding: var(--space-3xl);">
         <h3>No Providers Found</h3>
-        <p style="margin-top:var(--space-sm);">No providers matched your ZIP code. Showing all available providers instead.</p>
+        <p style="margin-top:var(--space-sm);">Explore other options with our team.</p>
         <button id="show-all-btn" class="btn btn-primary" style="margin-top: var(--space-md);">Show All Providers</button>
       </div>
     </div>
@@ -228,8 +215,8 @@ const faqs = [
                 <div style="font-weight: 700; font-size: var(--text-lg);">{formatSpeed(getMaxSpeed(p))}</div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase;">Rating</div>
-                <div style="font-weight: 700; font-size: var(--text-lg);">&#9733; {p.rating}</div>
+                <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase;">Reported ZIP areas</div>
+                <div style="font-weight: 700; font-size: var(--text-lg);">{p.zipCount?.toLocaleString()}</div>
               </div>
             </div>
             {p.promo && <div style="font-size: var(--text-xs); color: var(--brand-blue-dark); background: var(--brand-blue-50); padding: 6px 10px; border-radius: var(--radius-md); line-height: 1.4;">{p.promo}</div>}
@@ -250,12 +237,12 @@ const faqs = [
         <div class="reveal" style="text-align: center;">
           <div style="width: 64px; height: 64px; background: var(--brand-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: var(--text-2xl); font-weight: 800;">1</div>
           <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-sm);">Enter Your ZIP Code</h3>
-          <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6;">We query live FCC broadband data to identify every provider that actually serves your specific address — not just nationwide estimates.</p>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6;">Search reported wired service in your ZIP area, then select your preferred plan.</p>
         </div>
         <div class="reveal" style="text-align: center;">
           <div style="width: 64px; height: 64px; background: var(--brand-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: var(--text-2xl); font-weight: 800;">2</div>
           <h3 style="font-size: var(--text-lg); margin-bottom: var(--space-sm);">Compare Plans Side-by-Side</h3>
-          <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6;">See real speeds, real prices, and real customer ratings. Filter by technology (fiber, cable, 5G) or sort by what matters most to you.</p>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6;">Compare advertised speeds, rates and offer conditions. Filter by technology (fiber, cable, 5G) or sort by what matters most to you.</p>
         </div>
         <div class="reveal" style="text-align: center;">
           <div style="width: 64px; height: 64px; background: var(--brand-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: var(--text-2xl); font-weight: 800;">3</div>
@@ -333,7 +320,7 @@ const faqs = [
   <section class="section" style="background: var(--bg-secondary);">
     <div class="container">
       <div class="text-center reveal" style="margin-bottom: var(--space-xl);">
-        <h2>Every Provider at a Glance</h2>
+        <h2>Partner Providers at a Glance</h2>
         <p class="text-secondary" style="max-width: 600px; margin-inline: auto; margin-top: var(--space-sm);">Quick reference for every provider we track — click any row for full details.</p>
       </div>
       <div style="overflow-x: auto;">
@@ -344,7 +331,7 @@ const faqs = [
               <th style="padding: var(--space-sm) var(--space-md); font-weight: 700;">Type</th>
               <th style="padding: var(--space-sm) var(--space-md); font-weight: 700;">Starting Price</th>
               <th style="padding: var(--space-sm) var(--space-md); font-weight: 700;">Max Speed</th>
-              <th style="padding: var(--space-sm) var(--space-md); font-weight: 700;">Rating</th>
+              <th style="padding: var(--space-sm) var(--space-md); font-weight: 700;">Reported ZIP areas</th>
             </tr>
           </thead>
           <tbody>
@@ -364,7 +351,7 @@ const faqs = [
                 </td>
                 <td style="padding: var(--space-sm) var(--space-md); font-weight: 600;">{formatPrice(getMinPrice(p))}/mo</td>
                 <td style="padding: var(--space-sm) var(--space-md);">{formatSpeed(getMaxSpeed(p))}</td>
-                <td style="padding: var(--space-sm) var(--space-md);">&#9733; {p.rating}</td>
+                <td style="padding: var(--space-sm) var(--space-md);">{p.zipCount?.toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
@@ -456,7 +443,7 @@ const faqs = [
 <script>
  const list=document.getElementById('provider-list');const wrap=document.getElementById('provider-list-container');if(wrap)wrap.style.display='';
  const items=Array.from(list?.querySelectorAll<HTMLElement>('.provider-item')||[]);let filter='all';
- function update(){const sort=(document.getElementById('sort-select') as HTMLSelectElement)?.value;const sorted=[...items];if(sort==='price')sorted.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));else if(sort==='speed')sorted.sort((a,b)=>Number(b.dataset.speed)-Number(a.dataset.speed));else if(sort==='rating')sorted.sort((a,b)=>Number(b.dataset.rating)-Number(a.dataset.rating));for(const item of sorted){item.style.display=filter==='all'||item.dataset.types?.split(',').includes(filter)?'':'none';list?.append(item);}}
+ function update(){const sort=(document.getElementById('sort-select') as HTMLSelectElement)?.value;const sorted=[...items];if(sort==='price')sorted.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));else if(sort==='speed')sorted.sort((a,b)=>Number(b.dataset.speed)-Number(a.dataset.speed));else if(sort==='footprint')sorted.sort((a,b)=>Number(b.dataset.footprint)-Number(a.dataset.footprint));for(const item of sorted){item.style.display=filter==='all'||item.dataset.types?.split(',').includes(filter)?'':'none';list?.append(item);}}
  document.querySelectorAll<HTMLButtonElement>('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter||'all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));update();}));document.getElementById('sort-select')?.addEventListener('change',update);update();
  const params=new URLSearchParams(location.search);if(params.has('zip'))location.replace('/check-availability?zip='+encodeURIComponent(params.get('zip')||''));
 </script>

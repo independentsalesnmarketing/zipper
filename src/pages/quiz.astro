@@ -9,7 +9,7 @@ const partners = getPartnerProviders();
 ---
 <Base
   title="Internet Provider Quiz — Find Your Perfect Plan (2026)"
-  description="Answer a few quick questions about your home and usage — we'll match you with the best internet providers and plans available at your address. Takes 60 seconds."
+  description="Answer five questions about household internet use and budget to compare advertised plan examples."
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Internet Quiz', url: 'https://internet-4-all.com/quiz' }])]}
 >
   <section class="section" style="padding-top:var(--space-xl);">
@@ -19,7 +19,7 @@ const partners = getPartnerProviders();
       <div class="text-center reveal">
         <div class="badge" style="margin-bottom:var(--space-md);">❓ 60-Second Quiz</div>
         <h1>What Internet Plan <span class="gradient-text">Do You Need?</span></h1>
-        <p class="hero-subtitle" style="max-width:480px;margin:var(--space-sm) auto 0;">Answer 5 quick questions. We'll recommend the perfect speed and plan for your household.</p>
+        <p class="hero-subtitle" style="max-width:480px;margin:var(--space-sm) auto 0;">Answer 5 quick questions. Get a suggested speed range and compare advertised plan examples.</p>
       </div>
 
       <!-- Quiz Container -->
@@ -102,12 +102,15 @@ const partners = getPartnerProviders();
   if (!quizRoot) return;
 
   const answers = {};
+  let advancing = false;
   let current = 1;
   const total = 5;
 
   document.querySelectorAll('.quiz-opt').forEach(btn => {
     btn.addEventListener('click', function() {
       const q = parseInt(this.closest('.quiz-question').dataset.q);
+      if (advancing || q !== current) return;
+      advancing = true;
       answers[q] = this.dataset.value;
       
       // Highlight selected
@@ -133,6 +136,7 @@ const partners = getPartnerProviders();
           // Show results
           showResults();
         }
+        advancing = false;
       }, 300);
     });
   });
@@ -175,15 +179,16 @@ const partners = getPartnerProviders();
     // Find matching plans from partners
     const matches = [];
     partners.forEach(p => {
-      const plan = [...p.plans].filter(pl=>pl.speed>=tier&&pl.promoPrice!=null&&pl.promoPrice<=budget).sort((a,b)=>a.promoPrice-b.promoPrice)[0];
-      const any = p.plans.find(pl => pl.speed >= tier);
+      const priced = [...p.plans].filter(pl => pl.speed >= tier && Number.isFinite(pl.promoPrice) && pl.promoPrice > 0).sort((a,b)=>a.promoPrice-b.promoPrice);
+      const plan = priced.find(pl => pl.promoPrice <= budget);
+      const any = priced[0];
       if (plan) {
         matches.push({ provider: p, plan, exact: true });
       } else if (any) {
         matches.push({ provider: p, plan: any, exact: false });
       }
     });
-    matches.sort((a, b) => (a.plan.promoPrice || a.plan.price) - (b.plan.promoPrice || b.plan.price));
+    matches.sort((a, b) => a.plan.promoPrice - b.plan.promoPrice);
 
     let html = `
       <div class="card" style="text-align:center;padding:var(--space-2xl);margin-bottom:var(--space-xl);border-top:3px solid ${gradeColor};">
@@ -202,9 +207,9 @@ const partners = getPartnerProviders();
     `;
 
     if (matches.length > 0) {
-      html += `<h3 style="margin-bottom:var(--space-lg);">Advertised Plans From Our Partners</h3>`;
+      html += `<h3 style="margin-bottom:var(--space-lg);">Advertised Plans From Our Partners</h3><p class="text-sm text-secondary">These are national plan examples. Check your ZIP and address for available speeds and offers.</p>`;
       matches.slice(0, 4).forEach(m => {
-        const price = m.plan.promoPrice || m.plan.price;
+        const price = m.plan.promoPrice;
         html += `
           <div class="card" style="margin-bottom:var(--space-md);${m.exact ? '' : 'opacity:0.85;'}">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
@@ -224,7 +229,7 @@ const partners = getPartnerProviders();
     } else {
       html += `
         <div class="card text-center" style="padding:var(--space-xl);">
-          <p>We didn't find an exact match within your speed + budget range. Sign up above — we'll find creative solutions!</p>
+          <p>No matching advertised price was found. Check your ZIP for local options.</p>
           <a href="#get-connected" class="btn btn-cta" style="margin-top:var(--space-md);font-size:var(--text-lg);">Get Connected</a>
         </div>
       `;
@@ -250,6 +255,7 @@ const partners = getPartnerProviders();
         b.classList.add('btn-secondary');
       });
       current = 1;
+      advancing = false;
       document.getElementById('quiz-step').textContent = 'Question 1 of 5';
       document.getElementById('quiz-pct').textContent = '0%';
       document.getElementById('quiz-bar').style.width = '0%';

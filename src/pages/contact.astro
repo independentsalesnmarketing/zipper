@@ -5,9 +5,9 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const faqs = [
-  { question: 'How can I get help choosing an internet provider?', answer: 'Use our AI chat assistant available 24/7, take our internet quiz, or submit the contact form below. We provide free, personalized recommendations.' },
-  { question: 'How quickly will I get a response?', answer: 'Our AI chat assistant responds instantly, 24/7. Contact form submissions are reviewed and responded to within one business day.' },
-  { question: 'Does contacting you cost anything?', answer: 'No. All of our services — chat, recommendations, and support — are completely free. We never charge consumers.' },
+  { question: 'How can I get help choosing an internet provider?', answer: 'Compare plans by ZIP, take our internet quiz, or submit the contact form below for free help choosing a plan.' },
+  { question: 'How quickly will I get a response?', answer: 'Submit the contact form and our team will review your request. Response times may vary.' },
+  { question: 'Does contacting you cost anything?', answer: 'No. Our internet comparison assistance and support are free.' },
 ];
 ---
 <Base
@@ -28,7 +28,7 @@ const faqs = [
         <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xl);">
           Get Connected
         </a>
-        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Available 24/7</p>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Submit a request anytime</p>
       </div>
 
       <!-- Contact Options -->

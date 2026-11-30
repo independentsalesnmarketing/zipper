@@ -67,7 +67,7 @@ const lowest=Math.min(...partners.map(p=>p.startingPrice));
   <section class="section">
     <div class="container">
       <h2 class="text-center reveal">Today's <span class="gradient-text">Best Prices</span></h2>
-      <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">Sorted by lowest price. New customer promo rates — use chat or Talk to Agent for exact pricing at your address.</p>
+      <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">Sorted by lowest price. New customer promo rates — check availability to confirm pricing at your address.</p>
       <div class="grid grid-2">
         {dealProviders.map((p, i) => {
           const cheapest = p.plans.find(o=>o.promoPrice===p.startingPrice)||p.plans[0];
@@ -241,5 +241,5 @@ const lowest=Math.min(...partners.map(p=>p.startingPrice));
 
 
 
-  <StickyCallBar text="Stop overpaying. Use chat or Talk to Agent for today's best deal." />
+  <StickyCallBar text="Compare internet deals and request service at your address." />
 </Base>

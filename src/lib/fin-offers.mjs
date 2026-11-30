@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 const source=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/fin-wired-offer-evidence.json'),'utf8'));
 export const finOfferEvidence=source.programs;
+const optimumCable={name:'Internet 500 Mbps',downloadMbps:500,monthlyUsd:25};
 const publicRecord=r=>({headline:r.headline,conditions:r.conditions});
 export function programEvidence(program){
  const e=finOfferEvidence[program];if(!e)throw Error('Missing FIN wired program '+program);
@@ -18,7 +19,7 @@ export function guideOffers(p,mask,rule=0,state=''){
  // The FIN November 27 offer evidence specifically documents the cable promotion;
  // don't relabel the Fiber 300/500/1 Gig schedule as confirmed cable prices.
  if(p.slug==='optimum'&&!fiber&&cable){
-  return [create({name:'Internet 500 Mbps',downloadMbps:500,monthlyUsd:25},'cable','select-market','Select new residential addresses; 12-month cable promotion with eligible AutoPay and paperless billing. Taxes and fees extra; rate increases after promotion.')];
+  return [create(optimumCable,'cable','select-market','Select new residential addresses; 12-month cable promotion with eligible AutoPay and paperless billing. Taxes and fees extra; rate increases after promotion.')];
  }
  if(!mixed&&!fiber)return [];
  const stateExample=e.states.length>0&&state&&!e.states.includes(state);
@@ -31,4 +32,5 @@ export function priceHeadline(offers){
  const best=candidates.reduce((a,o)=>!a||o.monthlyPrice<a.monthlyPrice?o:a,null);
  return best?{startingPrice:best.monthlyPrice,startingPriceScope:best.priceScope,startingPriceNote:best.priceNote}:{startingPrice:null,startingPriceScope:null,startingPriceNote:null};
 }
-export function guidePlanNames(p){return [...new Set([...finOfferEvidence[p.program].plans.map(o=>o.name),...(p.slug==='optimum'?['Internet 500 Mbps']:[])])];}
+export function guideCheckoutPlans(p){const e=finOfferEvidence[p.program];if(!e)throw Error('Missing FIN guide '+p.program);return [...e.plans,...(p.slug==='optimum'?[optimumCable]:[])].map(o=>({name:o.name,speed:o.downloadMbps}));}
+export function guidePlanNames(p){return guideCheckoutPlans(p).map(o=>o.name);}

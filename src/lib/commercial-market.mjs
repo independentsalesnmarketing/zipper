@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {resolve} from 'node:path';
-import {guideOffers,priceHeadline,programEvidence,guidePlanNames} from './fin-offers.mjs';
+import {guideOffers,priceHeadline,programEvidence,guidePlanNames,guideCheckoutPlans} from './fin-offers.mjs';
 const load = name => {
   // Astro may bundle this server-only module during static generation; source data stays in the project root.
   let bytes;try {bytes=readFileSync(resolve(process.cwd(),'src/data/commercial',name));}
@@ -35,7 +35,7 @@ export function getStateMarket(state){const key=String(state).toUpperCase();cons
 export function getProviderMarket(slug,market){return market?.providers.find(p=>p.slug===slug)||null;}
 export function getCommercialProviders(){return data.catalog.map(identity);}
 // Exact names for later wiring into original three-step signup's catalog, not a second checkout.
-export function getCheckoutCatalog(){return data.catalog.map(p=>({...identity(p),plans:guidePlanNames(p).map(name=>({name,speed:p.plans.find(x=>x.name===name)?.speed??500}))}));}
+export function getCheckoutCatalog(){return data.catalog.map(p=>({...identity(p),plans:guideCheckoutPlans(p)}));}
 export function getCheckoutSelection(slug,plan){const i=bySlug.get(slug);if(i===undefined)return null;return plan==null||guidePlanNames(data.catalog[i]).includes(plan)?{provider:slug,plan:plan??null}:null;}
 // Build-time static ZIP coverage compatibility for original getZipCoverageSummary; consumer wording must be migrated in Phase 5.
 export function getZipEvidence(zip){return (data.zip[zip]?.[2]||[]).map(([i,mask])=>({slug:data.catalog[i].slug,technologies:tech(mask)}));}

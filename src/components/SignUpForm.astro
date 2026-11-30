@@ -1356,6 +1356,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
 <script>
 import {lookupZip} from '@lib/client/static-market.mjs';
 import {findExactPlan,checkMarketSelection} from '@lib/client/checkout-selection.mjs';
+import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import {escapeReviewText as esc} from '@lib/client/lead-receipt.mjs';
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('signup-modal') as HTMLElement;
@@ -2103,7 +2104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(partner.logo){providerLogo.src=partner.logo;providerLogo.style.display="";}else{providerLogo.removeAttribute("src");providerLogo.style.display="none";}
       providerLogo.alt = partner.name;
       titleEl.textContent = `Sign Up for ${partner.name}`;
-      subtitleEl.textContent = ['att-air','starlink'].includes(partner.slug)?`Request an address check for ${partner.name}. Plan eligibility and pricing must be confirmed.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
+      subtitleEl.textContent = partner.slug==='att-air'?`Request an address check for ${partner.name}. Plan eligibility and pricing must be confirmed.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
       modalInner.classList.add('su-branded');
 
       // Populate plans
@@ -2547,13 +2548,15 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     if(submitting)return;
     const slug = target.dataset.signupProvider || '';
+    const handoff=providerHandoffUrl(slug);
+    if(handoff){window.location.assign(handoff);return;}
     const plan = target.dataset.signupPlan || '';
     const seq=++requestSequence;
     const zip=target.dataset.marketZip||modal.dataset.serviceZip;
     if(zip){
       void lookupZip(zip).then(m=>{
         if(seq!==requestSequence)return;
-        const catalog=[...(m?.providers??[]),...(m?.wirelessOptions??[])].filter(p=>Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:null,price:o.monthlyPrice,regularPrice:null,contract:o.contract??'',dataCap:'',features:[],priceNote:o.priceNote,priceScope:o.priceScope}))}));
+        const catalog=[...(m?.providers??[]),...(m?.wirelessOptions??[])].filter(p=>!providerHandoffUrl(p.slug)&&Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:null,price:o.monthlyPrice,regularPrice:null,contract:o.contract??'',dataCap:'',features:[],priceNote:o.priceNote,priceScope:o.priceScope}))}));
         openModal(catalog.some(p=>p.slug===slug)?slug:undefined,plan||undefined,catalog,zip);
       }).catch(()=>{if(seq===requestSequence)openModal(undefined,undefined,[],zip);});
     }else openModal(defaultPartners.some(p=>p.slug===slug)?slug:undefined,plan||undefined);

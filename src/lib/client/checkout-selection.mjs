@@ -1,6 +1,8 @@
 /** Exact catalog selection; never substitute another speed tier or provider. */
+import {isDirectHandoff} from '../provider-handoff.mjs';
 export function findExactPlan(plans,name){return typeof name==='string'&&name?plans.find(p=>p.name===name)??null:null;}
 export function checkMarketSelection(market,slug,plan){
+ if(isDirectHandoff(slug))return {ok:false,reason:'Order this service directly with Starlink.'};
  if(slug==='other')return {ok:true};
  if(!market)return {ok:false,reason:'ZIP results could not be confirmed. Check your ZIP and try again.'};
  const provider=[...market.providers,...(market.wirelessOptions??[])].find(p=>p.slug===slug);

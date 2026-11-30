@@ -1,5 +1,6 @@
 ---
 import type { Provider } from '@lib/providers';
+import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import { formatPrice, formatSpeed, getMinPrice, getMaxSpeed, getSpeedValue, getSpeedUnit, getTypeLabel, isCallForPricing } from '@lib/providers';
 
@@ -18,6 +19,7 @@ if(!provider)throw Error('Provider card requires a provider');
 const minPrice = marketProvider?advertisedPrice(provider):getMinPrice(provider);
 const maxSpeed = getMaxSpeed(provider);
 const requiresAddressCheck=marketProvider?.addressQualification===true;
+const handoff=providerHandoffUrl(provider.slug);
 const callForPricing = minPrice===null||isCallForPricing(provider);
 const planPrice=(plan:any)=>plan.promoPrice==null?'Check pricing':formatPrice(plan.promoPrice);
 const cardTerms=provider.startingPriceNote||provider.plans.find((o:any)=>o.promoPrice===minPrice)?.priceNote;
@@ -118,14 +120,16 @@ const badgeLabels: Record<string, string> = {
       </div>
     )}
     <a
-      href="#get-connected"
+      href={handoff||"#get-connected"}
       class="pc-btn-primary"
-      data-signup-provider={provider.slug}
-      data-event="provider-signup"
+      target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined}
+      data-signup-provider={handoff?undefined:provider.slug}
+      data-provider-handoff={handoff?provider.slug:undefined}
+      data-event={handoff?"provider_checkout_handoff":"provider-signup"}
       data-event-category="conversion"
-      data-event-label={`signup-${provider.slug}`}
+      data-event-label={handoff?"starlink":`signup-${provider.slug}`}
     >
-      {requiresAddressCheck?'Check Availability':'Get Connected'}
+      {handoff?'Shop Starlink':requiresAddressCheck?'Check Availability':'Get Connected'}
     </a>
     <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug} aria-haspopup="dialog">
       View Plans
@@ -172,8 +176,8 @@ const badgeLabels: Record<string, string> = {
           <ul class="pc-modal-plan-features">
             {plan.features.slice(0, 3).map(f => <li>{f}</li>)}
           </ul>
-          <a href="#get-connected" class="btn btn-cta w-full" style="margin-top:auto;font-size:var(--text-sm);" data-signup-provider={provider.slug} data-signup-plan={plan.name}>
-            {requiresAddressCheck?'Check This Plan':'Get This Plan'}
+          <a href={handoff||"#get-connected"} class="btn btn-cta w-full" style="margin-top:auto;font-size:var(--text-sm);" target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined} data-signup-provider={handoff?undefined:provider.slug} data-signup-plan={handoff?undefined:plan.name} data-provider-handoff={handoff?provider.slug:undefined} data-event={handoff?"provider_checkout_handoff":undefined} data-event-label={handoff?"starlink":undefined}>
+            {handoff?'Shop Starlink':requiresAddressCheck?'Check This Plan':'Get This Plan'}
           </a>
         </div>
       ))}
@@ -204,8 +208,8 @@ const badgeLabels: Record<string, string> = {
         <ul class="plan-features">
           {plan.features.map(f => <li>{f}</li>)}
         </ul>
-        <a href="#get-connected" class="btn btn-cta w-full" style="margin-top: var(--space-lg);" data-signup-provider={provider.slug} data-signup-plan={plan.name}>
-          Get Connected
+        <a href={handoff||"#get-connected"} class="btn btn-cta w-full" style="margin-top: var(--space-lg);" target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined} data-signup-provider={handoff?undefined:provider.slug} data-signup-plan={handoff?undefined:plan.name} data-provider-handoff={handoff?provider.slug:undefined} data-event={handoff?"provider_checkout_handoff":undefined} data-event-label={handoff?"starlink":undefined}>
+          {handoff?'Shop Starlink':'Get Connected'}
         </a>
       </div>
     ))}
@@ -1559,7 +1563,7 @@ const badgeLabels: Record<string, string> = {
   document.addEventListener('click', (e) => {
     // If a sign-up CTA is clicked from inside the plan modal, close the modal first
     // so the SignUpForm behind it becomes visible immediately.
-    const signupTrigger = (e.target as HTMLElement).closest('[data-signup-provider]') as HTMLElement | null;
+    const signupTrigger = (e.target as HTMLElement).closest('[data-signup-provider], [data-provider-handoff]') as HTMLElement | null;
     if (signupTrigger && signupTrigger.closest('.pc-modal-overlay')) {
       closeAllPlanModals();
       // Let the event continue bubbling — SignUpForm's delegated listener will catch it.

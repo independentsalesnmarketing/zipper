@@ -93,7 +93,7 @@ const badgeLabels: Record<string, string> = {
       {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
     </div>
     <div class="pc-metric">
-      <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Advertised download up to'}</div>
+      <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Download up to'}</div>
       <div class="pc-metric-value">
         {maxSpeed>0?<><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">Explore plans</strong>}
       </div>
@@ -158,6 +158,7 @@ const badgeLabels: Record<string, string> = {
           )}
           <div class="pc-modal-plan-name">{plan.name}</div>
           <div class="pc-modal-plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
+          <div class="pc-modal-price-block">
           {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{plan.pricePrefix}</div>}
           <div class="pc-modal-plan-price">
             {planPrice(plan)}{plan.promoPrice!=null&&<span>/mo</span>}
@@ -165,6 +166,7 @@ const badgeLabels: Record<string, string> = {
           {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
             <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-decoration:line-through;">Reg. {formatPrice(plan.price)}/mo</div>
           )}
+          </div>
           <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;">{plan.priceNote||[plan.contract,plan.dataCap].filter(Boolean).join(" · ")}</div>
           <ul class="pc-modal-plan-features">
             {plan.features.slice(0, 3).map(f => <li>{f}</li>)}
@@ -186,15 +188,15 @@ const badgeLabels: Record<string, string> = {
     {provider.plans.map((plan, i) => (
       <div class={`plan-card ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
-        <div class="plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
-        <div class="plan-speed-unit">download speed</div>
-        {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
+        <div class="plan-speed-block"><div class="plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
+        <div class="plan-speed-unit">download speed</div></div>
+        <div class="plan-rate-block">{plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
         <div class="plan-price">
           {planPrice(plan)} {plan.promoPrice!=null&&<span>/mo</span>}
         </div>
         {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
           <div class="plan-original-price">Reg. {formatPrice(plan.price)}/mo</div>
-        )}
+        )}</div>
         <div style="margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--text-tertiary);">
           {plan.priceNote||[plan.contract,plan.dataCap].filter(Boolean).join(" · ")}
         </div>
@@ -1476,6 +1478,43 @@ const badgeLabels: Record<string, string> = {
   @media(max-width:900px){.provider-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}.pc-col-logo{grid-column:1;grid-row:1;border:0;align-self:center}.pc-col-info{grid-column:2;grid-row:1;padding:14px}.pc-col-metrics{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--border);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;text-align:left}.pc-col-actions{grid-column:1/-1;grid-row:3;padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pc-logo-link{max-width:148px;height:70px}.pc-col-metrics .pc-metric{width:auto}.pc-recommended-chip{white-space:normal;text-align:center}}
   @media(max-width:400px){.pc-col-logo,.pc-col-info{padding:10px}.pc-col-actions{grid-template-columns:minmax(0,1fr)}.pc-col-metrics{grid-template-columns:minmax(0,1fr);gap:8px}.pc-col-metrics .pc-metric-value{justify-content:flex-start}.pc-name{font-size:var(--text-base)}}
   @media(prefers-reduced-motion:reduce){.provider-card,.provider-card:hover{transition:none;transform:none}}
+
+  /* Mobile shopping: keep brand recognition and readable terms without stacked metric/action blocks. */
+  @media(max-width:768px){
+    .provider-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:12px;gap:7px 10px;min-height:0;border-radius:12px;align-items:start}
+    .provider-card .pc-col-logo{grid-column:1;grid-row:1;align-self:center;min-width:0;padding:0;border:0;gap:4px}
+    .provider-card .pc-logo-link{width:100%;max-width:160px;height:58px;padding:0;margin:0;min-height:0}
+    .provider-card .pc-logo-link img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+    .provider-card .pc-recommended-chip{position:static;transform:none;inset:auto;align-self:center;font-size:10px;line-height:1.25;padding:3px 5px;white-space:normal;text-transform:none;letter-spacing:0}
+    .provider-card .pc-col-info{grid-column:2;grid-row:1;padding:0;gap:3px;min-width:0;min-height:0;border:0;align-items:flex-start;justify-content:center;align-self:center;text-align:left}
+    .provider-card .pc-name{font-size:17px;line-height:1.16;font-weight:800;margin:0;overflow-wrap:anywhere}
+    .provider-card .pc-tags{gap:4px;margin:0;flex-wrap:wrap;justify-content:flex-start}
+    .provider-card .pc-tags :global(.tag){font-size:11px;line-height:1.25;padding:2px 6px}
+    .provider-card .pc-contract,.provider-card .pc-promo{font-size:12px;line-height:1.3;margin:0;padding:0;max-width:100%;overflow-wrap:anywhere}
+    .provider-card .pc-col-metrics{grid-column:1/-1;grid-row:2;padding:8px 0 0;gap:4px 8px;min-height:0;border:0;border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;text-align:left}
+    .provider-card .pc-col-metrics .pc-metric{display:contents}
+    .provider-card .pc-metric-label{font-size:11px;line-height:1.25;margin:0;grid-row:1;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}
+    .provider-card .pc-metric-value{grid-row:2;font-size:24px;line-height:1.1;margin:0;gap:3px;justify-content:flex-start;align-items:baseline;min-width:0;flex-wrap:wrap}
+    .provider-card .pc-metric-value strong{font-size:clamp(24px,7vw,30px);font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+    .provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(21px,6vw,27px)}
+    .provider-card .pc-metric-unit{font-size:12px;white-space:nowrap}
+    .provider-card .pc-col-metrics p{grid-column:1/-1;grid-row:3;font-size:12px;line-height:1.35;margin:2px 0 0!important;text-align:left}
+    .provider-card .pc-col-actions{grid-column:1/-1;grid-row:3;padding:3px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0}
+    .provider-card .pc-rating{grid-column:1/-1}
+    .provider-card .pc-btn-primary,.provider-card .pc-btn-secondary{width:100%;min-width:0;min-height:44px;font-size:13px;font-weight:800;padding:7px 5px;margin:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+    .provider-card .pc-badge{position:static;grid-column:1/-1;grid-row:auto;justify-self:start;margin:0;transform:none}
+    .provider-card:has(.pc-badge) .pc-col-logo,.provider-card:has(.pc-badge) .pc-col-info{grid-row:2}
+    .provider-card:has(.pc-badge) .pc-col-metrics{grid-row:3}.provider-card:has(.pc-badge) .pc-col-actions{grid-row:4}
+    .pc-modal-header{padding:12px;gap:8px}.pc-modal-header img{width:90px;height:44px;max-width:30vw}.pc-modal-close{min-width:44px;min-height:44px;flex-shrink:0}
+    .pc-modal-body{padding:10px;gap:8px}.pc-modal-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;padding:12px;align-items:start;min-width:0}
+    .pc-modal-plan>*{min-width:0;overflow-wrap:anywhere}.pc-modal-plan-name{grid-column:1/-1;font-size:15px;font-weight:800;margin:0}
+    .pc-modal-plan-speed{font-size:21px;align-self:center}.pc-modal-plan-price{font-size:24px;font-weight:900;margin:0;text-align:right}.pc-modal-price-block{grid-column:2!important;text-align:right;min-width:0;align-self:center}
+    .pc-modal-plan>div:not(.pc-modal-plan-name):not(.pc-modal-plan-speed):not(.pc-modal-price-block),.pc-modal-plan-features,.pc-modal-plan>.badge,.pc-modal-plan>a{grid-column:1/-1}
+    .pc-modal-plan-features{margin:0;display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px}.pc-modal-plan-features li{padding:2px 0}
+    .pc-modal-plan>a{min-height:44px;padding:9px 10px!important;font-size:14px!important;line-height:1.2;margin-top:4px!important;font-weight:800;box-shadow:none}
+    .pc-modal-footer{padding:10px 14px}
+  }
+
 </style>
 
 <script>

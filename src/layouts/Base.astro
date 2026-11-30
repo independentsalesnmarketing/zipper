@@ -247,5 +247,10 @@ const schemas = schema
       if (el) { el.classList.remove('active'); el.setAttribute('aria-hidden', 'true'); }
     });
   </script>
+  <script>
+    const mobileDisclosures = window.matchMedia('(max-width: 600px)');
+    const syncDisclosures = () => document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-collapse]').forEach(el => { el.open = !mobileDisclosures.matches; });
+    syncDisclosures(); mobileDisclosures.addEventListener('change', syncDisclosures);
+  </script>
 </body>
 </html>

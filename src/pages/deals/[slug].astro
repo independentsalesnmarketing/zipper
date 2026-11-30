@@ -94,9 +94,9 @@ const schemas = [
                   </div>
                 )}
                 <div class="plan-name">{plan.name}</div>
-                <div class="plan-speed">{formatSpeed(plan.speed)}</div>
-                <div class="plan-speed-unit">download speed</div>
-                <div class="plan-price" style="margin-top: var(--space-md);">
+                <div class="plan-speed-block"><div class="plan-speed">{formatSpeed(plan.speed)}</div>
+                <div class="plan-speed-unit">download speed</div></div>
+                <div class="plan-rate-block"><div class="plan-price" style="margin-top: var(--space-md);">
                   {formatPrice(plan.promoPrice)} <span>/mo</span>
                 </div>
                 {savings > 0 && (
@@ -106,7 +106,7 @@ const schemas = [
                 )}
                 {savings > 0 && (
                   <div class="plan-original-price">Reg. {formatPrice(plan.price)}/mo</div>
-                )}
+                )}</div>
                 <div style="margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--text-tertiary);">
                   {plan.priceNote}<br/>{plan.contract} {plan.dataCap&&<>· {plan.dataCap}</>}
                 </div>

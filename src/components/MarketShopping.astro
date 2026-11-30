@@ -20,7 +20,7 @@ const zipLinks=m.zipLinks.filter((z:any)=>z.path!==m.path);
 </section>}
 {children.length>0&&<section style="margin-bottom:var(--space-lg)">
   <h2>{m.family==='state'?'Find internet by city':'Explore local areas and provider options'}</h2>
-  <ul class="market-directory">{children.map((c:any)=><li><a href={c.path}>{c.label}</a></li>)}</ul>
+  <ul class="market-directory">{children.slice(0,8).map((c:any)=><li><a href={c.path}>{c.label}</a></li>)}</ul>{children.length>8&&<details open data-mobile-collapse class="market-directory-more"><summary>More areas ({children.length-8})</summary><ul class="market-directory">{children.slice(8).map((c:any)=><li><a href={c.path}>{c.label}</a></li>)}</ul></details>}
 </section>}
 <section class="card" style="margin-bottom:var(--space-lg)">
   <h2>Before you choose a plan</h2>
@@ -36,5 +36,6 @@ const zipLinks=m.zipLinks.filter((z:any)=>z.path!==m.path);
 <style>
   .market-directory{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
   .market-directory a{display:block;padding:8px;border-bottom:1px solid var(--border)}
+  .market-directory-more summary{min-height:44px;padding:10px 0;color:var(--brand-blue)} @media(max-width:600px){.market-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}.market-directory a{padding:8px 4px;overflow-wrap:anywhere;font-size:13px}}
   summary{cursor:pointer;font-weight:600}details p{margin-top:12px}
 </style>

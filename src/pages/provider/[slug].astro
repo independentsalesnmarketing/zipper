@@ -365,7 +365,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
         scroll-margin-top: 92px;
       }
     }
-  </style>
+  @media(max-width:600px){.provider-hero{padding:14px!important}.provider-hero>.flex{gap:10px;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr)}.provider-hero .brand-logo-wrap{width:100%;height:64px;border-radius:8px}.provider-hero .brand-logo-wrap img{width:100%;height:100%;padding:4px;object-fit:contain}.provider-hero h1{font-size:clamp(1.35rem,5vw,1.75rem)!important}.provider-hero .provider-hero-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.provider-hero .provider-hero-actions .btn{min-height:44px;min-width:0;white-space:normal;font-size:13px;padding:8px 6px}.provider-hero .stats-bar{margin-top:12px!important;gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;margin-bottom:0;padding:10px 0}.provider-hero .stat-item{min-width:0;padding:4px}.provider-hero .stat-value{font-size:clamp(1.1rem,4.5vw,1.5rem)!important;overflow-wrap:anywhere}.provider-hero .stat-label{font-size:11px}}
+</style>
 
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
@@ -477,9 +478,9 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
             <div class={`plan-card brand-plan-card `}>
               
               <div class="plan-name">{plan.name}</div>
-              <div class="plan-speed">{formatSpeed(plan.speed)}</div>
-              <div class="plan-speed-unit">download {plan.uploadSpeed!=null&&<>· {formatSpeed(plan.uploadSpeed)} upload</>}</div>
-              {plan.pricePrefix && (
+              <div class="plan-speed-block"><div class="plan-speed">{formatSpeed(plan.speed)}</div>
+              <div class="plan-speed-unit">download {plan.uploadSpeed!=null&&<>· {formatSpeed(plan.uploadSpeed)} upload</>}</div></div>
+              <div class="plan-rate-block">{plan.pricePrefix && (
                 <div style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: var(--space-sm);">{plan.pricePrefix}</div>
               )}
               <div class="plan-price">
@@ -487,7 +488,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
               </div>
               {plan.price!=null && plan.promoPrice!=null && plan.promoPrice < plan.price && (
                 <div class="plan-original-price">Reg. {formatPrice(plan.price)}/mo</div>
-              )}
+              )}</div>
               <div style="font-size: var(--text-xs); color: var(--text-tertiary); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); margin-bottom: var(--space-sm);">
                 {plan.priceNote}<br/>{plan.contract} {plan.dataCap&&<>· {plan.dataCap}</>}
               </div>

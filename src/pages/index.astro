@@ -127,13 +127,22 @@ const faqs = [
         <p class="section-subtitle" style="max-width: 550px;">Compare our wired provider partners. Advertised plans and prices vary by service address and offer eligibility.</p>
       </div>
       <div class="flex flex-col gap-md" style="margin-top: var(--space-2xl);">
-        {topProviders.map((p, i) => (
+        {topProviders.slice(0,4).map((p, i) => (
           <div class="reveal" style={`transition-delay: ${i * 80}ms;`}>
             <ProviderCard
               marketProvider={p}
             />
           </div>
         ))}
+        {topProviders.length>4&&<details open data-mobile-collapse class="mobile-provider-more"><summary>Compare {topProviders.length-4} more providers</summary><div class="flex flex-col gap-md">
+        {topProviders.slice(4).map((p, i) => (
+          <div class="reveal" style={`transition-delay: ${(i+4) * 80}ms;`}>
+            <ProviderCard
+              marketProvider={p}
+            />
+          </div>
+        ))}
+        </div></details>}
       </div>
       <div class="text-center" style="margin-top: var(--space-xl);">
         <a href="/providers" class="btn btn-secondary btn-lg">View All Providers →</a>

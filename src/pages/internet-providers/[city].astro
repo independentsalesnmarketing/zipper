@@ -45,6 +45,7 @@ const zipCoverageSummary=market.zipLinks.map(z=>({zip:z.zip,providers:(getZipMar
 const hasZipCoverage=zipCoverageSummary.some(z=>z.providers.length);
 const zipLink=(z:string)=>market.zipLinks.find(x=>x.zip===z)?.path||'/check-availability?zip='+z;
 const cityNhs=market.children.filter(c=>c.family==='neighborhood');
+const cityProviders=market.children.filter(c=>c.family==='provider-city');
 const otherCities=listTemplatePaths('city').filter(p=>p!==path&&getRouteRecord(p).state===market.state).map(p=>({path:p,name:getRouteRecord(p).name})).slice(0,28);
 const techHighlight=fiberProviders.length?fiberProviders.map(p=>p.name).join(', ')+' report fiber service in ZIP areas associated with this city.':cableProviders.length?cableProviders.map(p=>p.name).join(', ')+' report cable service in associated ZIP areas.':'Check your ZIP for available options.';
 const faqs=[
@@ -805,4 +806,5 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
 
   });
 </script>
+{cityProviders.length>0&&<section class="section"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
 </Base>

@@ -11,7 +11,7 @@ const month = new Date().toLocaleString('en-US', { month: 'long' });
 const allProviders = getAllProviders();
 const partners = getPartnerProviders();
 
-// Broadband = 25+ Mbps (FCC definition), sorted by partner status then rating
+// List the actual wired partner plans; this is not an FCC broadband classification.
 const broadbandProviders = allProviders
   .filter(p => getMaxSpeed(p) >= 25)
   .sort((a, b) => {
@@ -69,7 +69,7 @@ const schemas = [
       <!-- All Broadband Providers Table -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-sm);">Broadband Internet Providers ({year})</h2>
-        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Every broadband provider with 25+ Mbps plans. Partners listed first.</p>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare our wired partner plans and verify available speed tiers at your address.</p>
         <div class="table-scroll">
           <table>
             <thead>

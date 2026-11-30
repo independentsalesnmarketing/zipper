@@ -5,9 +5,9 @@ import {resolve,dirname} from 'node:path';
 const read=p=>readFileSync(p,'utf8');
 const all=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()?all(dir+'/'+x.name):[dir+'/'+x.name]);
 const inventory=JSON.parse(read('src/data/geography/original-template-inventory.json'));
-test('all 58 original page templates remain, one provider-local template added and all 37 articles retained',()=>{
+test('all 58 original page templates remain, provider-local and historical lookup templates added and all 37 articles retained',()=>{
  assert.equal(inventory.templates.length,58);for(const p of inventory.templates)assert.ok(existsSync('src/pages/'+p),p);
- assert.equal(all('src/pages').filter(p=>p.endsWith('.astro')).length,59);
+ assert.equal(all('src/pages').filter(p=>p.endsWith('.astro')).length,60);
  assert.ok(existsSync('src/pages/provider/[slug]/[market].astro'));
  assert.equal(all('src/content/blog').filter(p=>p.endsWith('.md')).length,37);
 });

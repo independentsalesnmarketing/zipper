@@ -109,6 +109,11 @@ const schemas = schema
     })();
   </script>
 
+  <script>
+    import { installProviderLogoFallback } from '@lib/client/provider-logo-fallback.mjs';
+    installProviderLogoFallback(document, import.meta.env.PUBLIC_LOGO_DEV_PUBLISHABLE_KEY || '');
+  </script>
+
   <!-- JSON-LD Schema -->
   {schemas.map(s => (
     <script type="application/ld+json" set:html={JSON.stringify(s).replace(/<\//g, '<\/')} />

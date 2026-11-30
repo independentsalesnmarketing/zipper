@@ -68,3 +68,7 @@ Total expected: ~50,000+ URLs across 5–6 sitemap files.
 - [ ] Deploy `dist/` to production host
 - [ ] In GSC → Sitemaps → re-submit `sitemap.xml` if you get "Couldn't fetch" errors
 - [ ] Check GSC Coverage report 48hrs later for indexing progress
+
+## Provider branding (Logo.dev)
+
+All 9 wired programs and the 2 enabled supplemental programs use bundled WebP artwork first. An optional `PUBLIC_LOGO_DEV_PUBLISHABLE_KEY` (publishable `pk_` key only) enables the reviewed domain-matched CDN fallback if a local image fails; otherwise branded initials appear. No runtime search API, secret key, additional backend, or remote fetch is required for healthy bundled assets. Set the publishable key in the existing build environment if CDN fallback is wanted; the footer attribution appears when configured. Do not use a REST API secret or change the provider eligibility/ranking for artwork. Validate the fallback and live CDN at final browser testing.

@@ -218,7 +218,7 @@
       "id": "frontier",
       "slug": "frontier",
       "name": "Frontier",
-      "logo": "/frontier-logo.png",
+      "logo": "/frontier-logo.webp",
       "types": [
         "fiber"
       ],
@@ -492,7 +492,7 @@
       "id": "kinetic",
       "slug": "kinetic",
       "name": "Kinetic",
-      "logo": "/kinetic-logo.png",
+      "logo": "/kinetic-logo.webp",
       "types": [
         "fiber"
       ],
@@ -946,7 +946,7 @@
       "id": "brightspeed",
       "slug": "brightspeed",
       "name": "Brightspeed",
-      "logo": "/brightspeed-logo.png",
+      "logo": "/brightspeed-logo.webp",
       "types": [
         "fiber"
       ],
@@ -1436,7 +1436,7 @@
       "id": "optimum",
       "slug": "optimum",
       "name": "Optimum",
-      "logo": "/optimum-logo.png",
+      "logo": "/optimum-logo.webp",
       "types": [
         "fiber",
         "cable"

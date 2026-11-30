@@ -14,7 +14,8 @@ const bySlug=new Map(data.catalog.map((p,i)=>[p.slug,i]));
 const stateZips=new Map();
 for(const [zip, row] of Object.entries(data.zip)) {if(!stateZips.has(row[1]))stateZips.set(row[1],[]);stateZips.get(row[1]).push(zip);}
 const tech = mask => [mask&1?'fiber':null,mask&2?'cable':null].filter(Boolean);
-const identity = p => ({slug:p.slug,name:p.name,logo:p.logo});
+import {localProviderLogo} from './provider-branding.mjs';
+const identity = p => ({slug:p.slug,name:p.name,logo:localProviderLogo(p.slug,p.logo)});
 const qualifiedCopy = 'Check availability at your address.';
 // Keep FIN's actual published prices visible. A guide price is not an address quote.
 function cards(zips,state){

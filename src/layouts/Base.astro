@@ -6,6 +6,7 @@ import Assistant from '@components/Assistant.astro';
 import ConversionBoost from '@components/ConversionBoost.astro';
 import SignUpForm from '@components/SignUpForm.astro';
 import { generateWebsiteSchema, generateOrganizationSchema } from '@lib/utils';
+import { canonicalFor, isIndexable, SITE } from '@lib/seo-publication.mjs';
 
 interface Props {
   title: string;
@@ -21,7 +22,7 @@ interface Props {
 
 const {
   title,
-  description = 'Find every internet provider at your address — fiber, cable, 5G, and wireless plans. See the cheapest home internet options available near you right now.',
+  description = 'Compare wired internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
   canonical,
   ogImage = '/OG-Image.png',
   noindex = false,
@@ -33,7 +34,11 @@ const {
 
 const siteName = 'Internet 4 ALL';
 const fullTitle = noSuffix || title === siteName ? title : `${title} | ${siteName}`;
-const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site ?? 'https://internet-4-all.com').toString();
+const canonicalUrl = canonicalFor(Astro.url.pathname);
+if(canonical && new URL(canonical,SITE).href!==canonicalUrl) throw Error('Conflicting canonical for '+Astro.url.pathname);
+const releaseAuthorized=process.env.I4A_RELEASE_AUTHORIZED==='true';
+const indexable=!noindex&&isIndexable(Astro.url.pathname);
+const robots=releaseAuthorized?(indexable?'index, follow':'noindex, follow'):'noindex, nofollow';
 const schemas = schema
   ? (Array.isArray(schema) ? [generateWebsiteSchema(), generateOrganizationSchema(), ...schema] : [generateWebsiteSchema(), generateOrganizationSchema(), schema])
   : [generateWebsiteSchema(), generateOrganizationSchema()];
@@ -58,7 +63,7 @@ const schemas = schema
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  {(noindex || import.meta.env.I4A_RELEASE_AUTHORIZED !== 'true') && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="robots" content={robots} />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />

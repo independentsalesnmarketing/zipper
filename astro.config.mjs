@@ -12,6 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   site: 'https://internet-4-all.com',
   output: 'static',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
   prefetch: false,
   integrations: [],
   vite: {

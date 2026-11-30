@@ -37,7 +37,7 @@ const rankedByPrice=[...providers].filter(p=>getMinPrice(p)!==null).sort((a,b)=>
 const fastest=rankedBySpeed[0]||null,cheapest=rankedByPrice[0]||null;
 const maxSpd=fastest?getMaxSpeed(fastest):null,minPrc=cheapest?getMinPrice(cheapest):null;
 const year=new Date().getFullYear();
-const lastUpdatedDisplay=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
+
 const localResearch=selectCityResearch(getCityEditorialEvidence(path),cityData.zipCodes);
 const awards=[{label:'Highest advertised download tier',provider:fastest,reason:fastest?formatSpeed(maxSpd):''},{label:'Lowest listed promotional rate',provider:cheapest,reason:priceLabel(minPrc)}].filter(a=>a.provider);
 const connectionTypes=[{type:'fiber',label:'Fiber',icon:'',providers:fiberProviders,link:'/internet-types/fiber'},{type:'cable',label:'Cable',icon:'',providers:cableProviders,link:'/internet-types/cable'}].filter(x=>x.providers.length);
@@ -643,10 +643,10 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
         <strong>Editorial Disclosure:</strong> Our listings use reported ZIP-area service evidence and advertised plan information. We may earn a commission when you sign up through our partner links — this helps keep our comparison service free. Partners are indicated with a phone icon. Our recommendations are based on objective criteria and are not influenced by partner status. <a href="/methodology" style="color:var(--brand-blue);">Read our full methodology →</a>
       </p>
       <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin:0;">
-        Last updated: {lastUpdatedDisplay} · Data for {cityData.name}, {stateName} ({cityData.zipCodes.length} ZIP codes) · Coverage may vary by address
+        Data for {cityData.name}, {stateName} ({cityData.zipCodes.length} ZIP codes) · Coverage may vary by address
       </p>
       <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);margin-bottom:0;">
-        <strong>Guide edition:</strong> {lastUpdatedDisplay}. Network observations and advertised plan information have separate source dates; check current terms and availability at your address.
+        <strong>Data dates:</strong> Local network research uses December 31, 2025 observations where cited; advertised offer information was compiled separately in November 2026; check current terms and availability at your address.
       </p>
     </div>
   </div>

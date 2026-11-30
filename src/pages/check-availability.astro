@@ -20,7 +20,7 @@ const cableProviders = allProviders.filter(p => p.types.includes('cable'));
 const steps = [
   { icon: '📍', title: 'Enter Your Address', desc: 'Enter your ZIP code or city to find internet options nearby.' },
   { icon: '📊', title: 'Compare Available Providers', desc: 'Compare providers reporting service in your ZIP.' },
-  { icon: '✅', title: 'Get Connected', desc: 'Sign up for the best deal and get set up hassle-free.' },
+  { icon: '✅', title: 'Get Connected', desc: 'Select a plan and request service at your address.' },
 ];
 
 const coverageTypes = [
@@ -47,7 +47,7 @@ const schemas = [
   description="Compare internet plans and advertised rates from fiber and cable providers near your ZIP. Choose a plan and get connected."
   schema={schemas}
 >
-  <StickyCallBar text="Check internet at your address — get instant results" />
+  <StickyCallBar text="Compare internet near your ZIP" />
 
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
@@ -66,7 +66,7 @@ const schemas = [
         <div style="max-width: 580px; margin: var(--space-xl) auto 0; position: relative; z-index: 2100;">
           <SearchBar size="large" mode="address" placeholder="Enter ZIP code or city" />
           <p style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: var(--space-sm);">
-            No signup required • Works for any US address • Results in 10 seconds
+            No signup required • Compare by ZIP • Confirm exact address before ordering
           </p>
         </div>
 
@@ -80,7 +80,7 @@ const schemas = [
       <!-- Live provider results when arriving with ?zip=XXXXX -->
       <div id="ca-ps-wrap" style="display:none; margin-bottom:var(--space-3xl);">
         <div id="ca-ps-heading" style="margin-bottom:var(--space-lg);">
-          <h2 id="ca-ps-title">Providers Available in Your Area</h2>
+          <h2 id="ca-ps-title">Providers reporting service near you</h2>
           <p style="color:var(--text-secondary);">Explore internet options in your ZIP area. Confirm availability at your address.</p>
         </div>
         <ProviderSearch

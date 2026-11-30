@@ -86,7 +86,7 @@ const faqs = [
           Find Internet Providers <span class="gradient-text">in Your Area</span>
         </h1>
         <p class="hero-subtitle">
-          Compare fiber and cable providers in your ZIP area, explore advertised plans, and request help getting connected.
+          Compare fiber and cable plans near you. Enter your ZIP to find options and request service.
         </p>
       </div>
 
@@ -116,6 +116,28 @@ const faqs = [
     </div>
   </section>
 
+  <!-- Top Providers -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="text-center reveal">
+        <h2>Explore Internet Providers</h2>
+        <p class="section-subtitle" style="max-width: 550px;">Compare our wired provider partners. Advertised plans and prices vary by service address and offer eligibility.</p>
+      </div>
+      <div class="flex flex-col gap-md" style="margin-top: var(--space-2xl);">
+        {topProviders.map((p, i) => (
+          <div class="reveal" style={`transition-delay: ${i * 80}ms;`}>
+            <ProviderCard
+              marketProvider={p}
+            />
+          </div>
+        ))}
+      </div>
+      <div class="text-center" style="margin-top: var(--space-xl);">
+        <a href="/providers" class="btn btn-secondary btn-lg">View All Providers →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- What brings you here? (Trigger Grid) -->
   <section class="section">
     <div class="container">
@@ -137,7 +159,7 @@ const faqs = [
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <h4>I Need Faster Internet</h4>
-          <p>Upgrade to blazing speeds — or switch away from your current provider</p>
+          <p>Compare faster plans or switch to a different provider</p>
           <div class="card-meta">Compare speeds and plan terms</div>
         </a>
         <a href="/deals" class="trigger-card trigger-card--price reveal reveal-delay-3">
@@ -156,28 +178,6 @@ const faqs = [
           <p>Check options and ask about the earliest available installation</p>
           <div class="card-meta">Confirm installation at your address</div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Top Providers -->
-  <section class="section" style="background: var(--bg-secondary);">
-    <div class="container">
-      <div class="text-center reveal">
-        <h2>Explore Internet Providers</h2>
-        <p class="hero-subtitle" style="max-width: 550px;">Compare our wired provider partners. Advertised plans and prices vary by service address and offer eligibility.</p>
-      </div>
-      <div class="flex flex-col gap-md" style="margin-top: var(--space-2xl);">
-        {topProviders.map((p, i) => (
-          <div class="reveal" style={`transition-delay: ${i * 80}ms;`}>
-            <ProviderCard
-              marketProvider={p}
-            />
-          </div>
-        ))}
-      </div>
-      <div class="text-center" style="margin-top: var(--space-xl);">
-        <a href="/providers" class="btn btn-secondary btn-lg">View All Providers →</a>
       </div>
     </div>
   </section>

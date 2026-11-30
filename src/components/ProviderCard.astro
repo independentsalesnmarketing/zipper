@@ -68,6 +68,7 @@ const badgeLabels: Record<string, string> = {
         <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>
       ))}
     </div>
+    {provider.contract&&<p class="pc-contract">{provider.contract}</p>}
     {provider.promo && (
       <div class="pc-promo">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -91,7 +92,7 @@ const badgeLabels: Record<string, string> = {
       {cardTerms&&<p class="text-sm" style="margin-top:8px">{cardTerms}</p>}
     </div>
     <div class="pc-metric">
-      <div class="pc-metric-label">Speeds Up To</div>
+      <div class="pc-metric-label">Advertised download up to</div>
       <div class="pc-metric-value">
         {maxSpeed>0?<><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">Explore plans</strong>}
       </div>
@@ -124,7 +125,7 @@ const badgeLabels: Record<string, string> = {
     >
       Get Connected
     </a>
-    <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug}>
+    <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug} aria-haspopup="dialog">
       View Plans
     </button>
   </div>
@@ -133,7 +134,7 @@ const badgeLabels: Record<string, string> = {
 
 <!-- Plans Modal -->
 <div class="pc-modal-overlay" data-modal-for={provider.slug} style="display:none;">
-  <div class="pc-modal">
+  <div class="pc-modal" role="dialog" aria-modal="true" aria-label={`${provider.name} plans`}>
     <div class="pc-modal-header">
       <div style="display:flex;align-items:center;gap:12px;">
         {provider.logo ? (
@@ -143,7 +144,7 @@ const badgeLabels: Record<string, string> = {
         )}
         <div>
           <div style="font-weight:700;font-size:var(--text-lg);">{provider.name} Plans</div>
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{provider.plans.length} plans available</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{provider.plans.length} advertised plans</div>
         </div>
       </div>
       <button type="button" class="pc-modal-close" aria-label="Close">&times;</button>
@@ -1465,6 +1466,15 @@ const badgeLabels: Record<string, string> = {
       gap: 12px;
     }
   }
+  /* Phase 6: original four-column layout, responsive without fixed-width overflow. */
+  .provider-card{grid-template-columns:minmax(112px,18%) minmax(0,1fr) minmax(0,29%) minmax(125px,19%);gap:0;min-height:0;overflow:hidden;box-shadow:0 4px 18px rgba(10,23,55,.045);border-width:1px;border-left:3px solid var(--brand-blue)}
+  .pc-col-logo,.pc-col-info,.pc-col-metrics,.pc-col-actions{min-width:0;padding:clamp(12px,1.5vw,20px)}
+  .pc-logo-link{width:100%;max-width:164px;height:82px;padding:9px;border:0;box-shadow:none}
+  .pc-name{white-space:normal;overflow-wrap:anywhere}.pc-contract{font-size:var(--text-xs);color:var(--text-secondary);margin:0;overflow-wrap:anywhere}
+  .pc-metric-value{flex-wrap:wrap;white-space:normal}.pc-metric{min-width:0;max-width:100%}.pc-col-metrics p{font-size:var(--text-xs);overflow-wrap:anywhere;line-height:1.45}.pc-btn-primary,.pc-btn-secondary{white-space:normal;min-width:0;width:100%;min-height:44px;text-align:center}
+  @media(max-width:900px){.provider-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}.pc-col-logo{grid-column:1;grid-row:1;border:0;align-self:center}.pc-col-info{grid-column:2;grid-row:1;padding:14px}.pc-col-metrics{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--border);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;text-align:left}.pc-col-actions{grid-column:1/-1;grid-row:3;padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pc-logo-link{max-width:148px;height:70px}.pc-col-metrics .pc-metric{width:auto}.pc-recommended-chip{white-space:normal;text-align:center}}
+  @media(max-width:400px){.pc-col-logo,.pc-col-info{padding:10px}.pc-col-actions{grid-template-columns:minmax(0,1fr)}.pc-col-metrics{grid-template-columns:minmax(0,1fr);gap:8px}.pc-col-metrics .pc-metric-value{justify-content:flex-start}.pc-name{font-size:var(--text-base)}}
+  @media(prefers-reduced-motion:reduce){.provider-card,.provider-card:hover{transition:none;transform:none}}
 </style>
 
 <script>
@@ -1472,14 +1482,19 @@ const badgeLabels: Record<string, string> = {
     document.querySelectorAll<HTMLElement>('.pc-modal-overlay').forEach((m) => {
       m.style.display = 'none';
     });
-    document.body.style.overflow = '';
+    if(!document.getElementById('signup-modal')?.classList.contains('open'))document.body.style.overflow = '';
   }
 
   // Move all plan modals to document.body so they escape any
   // parent stacking contexts (transforms, overflow:hidden, etc.)
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll<HTMLElement>('.pc-modal-overlay').forEach((m) => {
-      document.body.appendChild(m);
+    document.querySelectorAll<HTMLElement>('.provider-card').forEach((card,i) => {
+      const overlay=card.nextElementSibling as HTMLElement|null;
+      const button=card.querySelector<HTMLElement>('.pc-view-plans-btn');
+      if(!overlay?.classList.contains('pc-modal-overlay')||!button)return;
+      overlay.id='provider-plans-'+i;
+      button.setAttribute('aria-controls',overlay.id);
+      document.body.appendChild(overlay);
     });
   });
 
@@ -1496,9 +1511,9 @@ const badgeLabels: Record<string, string> = {
     // Open modal
     const btn = (e.target as HTMLElement).closest('.pc-view-plans-btn') as HTMLElement | null;
     if (btn) {
-      const slug = btn.getAttribute('data-provider-slug');
+      const id = btn.getAttribute('aria-controls');
       closeAllPlanModals();
-      const modal = document.querySelector<HTMLElement>(`.pc-modal-overlay[data-modal-for="${slug}"]`);
+      const modal = id?document.getElementById(id):null;
       if (modal) {
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';

@@ -1,5 +1,6 @@
 ---
 import Base from '@layouts/Base.astro';
+import LocalShoppingHero from '@components/LocalShoppingHero.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import ProviderCard from '@components/ProviderCard.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -35,74 +36,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
 
   <Breadcrumb items={crumbs} toc={[{label:"Providers",href:"#static-providers"},{label:"Compare",href:"#compare"},{label:"Plans",href:"#plans"},{label:"About",href:"#about"},{label:"FAQ",href:"#faq"}]} />
 
-  <div class="reveal nh-hero-wrap" style="margin-bottom:var(--space-xl);">
-    <div class="nh-hero-grid">
-      <div class="nh-hero-main">
-        <div class="nh-hero-pills">
-          <span class="nh-pill nh-pill-confirmed">
-            <span style="color:var(--brand-green);">&#10003;</span>
-            {market.providers.length} partner options
-          </span>
-          <span class="nh-pill">Nearby ZIP areas</span>
-          <span class="nh-pill">Address check required</span>
-        </div>
-        <h1 class="nh-hero-title">
-          {meta.h1Prefix} <span class="gradient-text">{name}, {stateName}</span>
-        </h1>
-        <p class="nh-hero-brief">
-          {context.intro}
-        </p>
-        <div class="nh-key-takeaway">
-          <strong>Check your service ZIP:</strong> {zips.join(", ")}. Provider options may differ within each ZIP.
-        </div>
-      </div>
-      <aside class="nh-hero-side" aria-label="Neighborhood broadband snapshot">
-        <h2 class="nh-side-title">Neighborhood Broadband Snapshot</h2>
-        <div class="nh-snapshot-grid">
-          <div class="nh-kpi">
-            <div class="nh-kpi-label">Associated ZIPs</div>
-            <div class="nh-kpi-value">{zips.slice(0,3).join(", ")}</div>
-          </div>
-          <div class="nh-kpi">
-            <div class="nh-kpi-label">Max Speed</div>
-            <div class="nh-kpi-value">{speed(summary.highest)}</div>
-          </div>
-          <div class="nh-kpi">
-            <div class="nh-kpi-label">Starting Price</div>
-            <div class="nh-kpi-value">{price(summary.lowest)}</div>
-          </div>
-          <div class="nh-kpi">
-            <div class="nh-kpi-label">ZIP areas with reports</div>
-            <div class="nh-kpi-value">{context.positive}</div>
-          </div>
-        </div>
-        <p class="nh-side-note">
-          {context.scope}
-        </p>
-      </aside>
-    </div>
-  </div>
+  <LocalShoppingHero location={label} count={market.providers.length} scope={"Explore providers in nearby ZIP areas. Confirm service at your street address."}/>
 
-  <div class="trust-bar reveal" style="margin-bottom:var(--space-lg);">
-    <div class="trust-item">
-      <svg class="trust-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span><strong>{zips.length}</strong> ZIP Codes</span>
-    </div>
-    <div class="trust-item">
-      <svg class="trust-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-      <span><strong>{market.providers.length}</strong> Partner options</span>
-    </div>
-    <div class="trust-item">
-      <svg class="trust-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.44 2.78.7 2.81.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.28.12 2.81.7 2.81.7A2 2 0 0122 16.92z"/></svg>
-      <span><strong>Free</strong> Expert Advice</span>
-    </div>
-    <div class="trust-item">
-      <svg class="trust-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-      <span><strong>{context.fiber.length}</strong> Fiber options</span>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-bottom:var(--space-xl)"><div class="availability-section"><div class="availability-info"><div class="availability-badge">Check availability</div><h2>Find internet near your address in {name}</h2><p>{context.scope} Use your five-digit ZIP to narrow the results, then confirm the street address before ordering.</p></div><div class="availability-search-card"><SearchBar placeholder="Enter ZIP code or city"/><div class="zip-quick-links">{market.family!=='state'&&context.zipRows.slice(0,12).map((z:any)=><a class="btn btn-secondary btn-sm" href={z.path}>{z.zip}</a>)}</div></div></div></div>
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Internet providers in {label}</h2><p class="text-secondary">{context.scope} Compare the plans and prices where eligible, and check the actual service address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>

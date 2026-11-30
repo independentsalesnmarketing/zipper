@@ -42,12 +42,12 @@ const { placeholder = 'Enter your ZIP code', size = 'default', mode = 'zip' } = 
 
   .sb-input-wrap {
     flex: 1 1 auto;
-    min-width: 180px;
+    min-width: 0;
   }
 
-  .sb-input-wrap > input {
-    width: 100%;
-  }
+  .sb-input-wrap > input { width:100%;min-width:0; }
+  .search-bar{max-width:100%;min-width:0}.search-bar .btn{flex-shrink:0;min-height:44px}
+  @media(max-width:400px){.search-bar{gap:6px;padding:6px}.search-bar>.btn{padding:8px 10px;min-width:0}.search-bar>.btn svg{display:none}.search-bar>svg{width:16px}}
 </style>
 
 <!-- Dropdown styles must be global: li/.sg-main/.sg-meta are injected via innerHTML

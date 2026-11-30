@@ -44,8 +44,8 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
       <h3>Internet options near {initialMarket.name}, {initialMarket.state} {zip}</h3>
       <p class="text-secondary">These providers report service in this ZIP area. Plans and availability depend on your service address.</p>
       {!initialMarket.providers.length && <p>We don’t have a matching internet option for this ZIP yet. Let us help you check your address.</p>}
-      {initialMarket.providers.map(p=><div class="ps-row"><img class="ps-logo" src={p.logo} alt={p.name} width="100" height="60" loading="lazy"/><div class="ps-info"><strong>{p.name}</strong><p>{p.technologies.map(t=>t==='fiber'?'Fiber':'Cable').join(' / ')}</p></div><div class="ps-metrics"><strong>{p.startingPrice===null?'Check plans':`From $${p.startingPrice.toFixed(2)}/mo`}</strong>{p.startingPrice!==null&&<p class="text-sm">{p.offers.find(o=>o.monthlyPrice===p.startingPrice)?.priceNote}</p>}</div><a href="#get-connected" class="btn btn-cta" data-signup-provider={p.slug}>Get Connected</a></div>)}
-      <a href="#get-connected" class="btn btn-secondary">Get help finding internet</a>
+      {initialMarket.providers.map(p=><div class="ps-row"><img class="ps-logo" src={p.logo} alt={p.name} width="100" height="60" loading="lazy"/><div class="ps-info"><strong>{p.name}</strong><p>{p.technologies.map(t=>t==='fiber'?'Fiber':'Cable').join(' / ')}</p></div><div class="ps-metrics"><strong>{p.startingPrice===null?'Check plans':`${p.startingPriceScope==='select-market'?'Select-market offer: ':p.startingPriceScope==='regional-example'?'Published regional rate: ':'From '}$${p.startingPrice.toFixed(2)}/mo`}</strong>{p.startingPrice!==null&&<p class="text-sm">{p.offers.find(o=>o.monthlyPrice===p.startingPrice)?.priceNote}</p>}</div><a href="#get-connected" class="btn btn-cta" data-signup-provider={p.slug} data-market-zip={zip}>Get Connected</a></div>)}
+      <a href="#get-connected" class="btn btn-secondary" data-market-zip={zip}>Get help finding internet</a>
     </>}
   </div>
 </section>
@@ -59,7 +59,7 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
   }
   .ps-input-group {
     flex: 1;
-    min-width: 260px;
+    min-width: min(100%, 180px);
     position: relative;
   }
   .ps-icon {
@@ -366,6 +366,12 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
     :global(.ps-actions) { width: 100%; flex-direction: column; }
     :global(.ps-actions .btn) { width: 100%; white-space: nowrap; }
   }
+  :global(.ps-row){display:grid;grid-template-columns:minmax(100px,18%) minmax(0,1fr) minmax(0,30%) minmax(110px,20%);gap:14px;padding:16px;min-height:0;align-items:center;border-width:1px;border-left:3px solid var(--brand-blue)}
+  :global(.ps-logo){width:100%;max-width:150px;height:76px;object-fit:contain;padding:6px}
+  :global(.ps-info),:global(.ps-metrics){min-width:0;overflow-wrap:anywhere}
+  :global(.ps-metrics){display:block;width:auto;text-align:left}
+  :global(.ps-row .btn){min-width:0;white-space:normal;min-height:44px;text-align:center}
+  @media(max-width:760px){:global(.ps-row){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}:global(.ps-metrics),:global(.ps-row>.btn){grid-column:1/-1}:global(.ps-info){text-align:left}}
 </style>
 
 <script>

@@ -1,5 +1,6 @@
 ---
 import Base from '@layouts/Base.astro';
+import LocalShoppingHero from '@components/LocalShoppingHero.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import ProviderCard from '@components/ProviderCard.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -24,7 +25,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
   title={meta.title}
   description={meta.description}
   schema={schemas}
-  marketProviders={market.providers}
+  marketProviders={market.providers} serviceZip={context.r.market}
 >
 <StickyCallBar text={"Compare internet options in "+name}/>
 
@@ -34,37 +35,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
 
   <Breadcrumb items={crumbs} toc={[{label:"Providers",href:"#static-providers"},{label:"Compare",href:"#compare"},{label:"Plans",href:"#plans"},{label:"About",href:"#about"},{label:"FAQ",href:"#faq"}]} />
 
-  <div class="reveal zip-hero-wrap" style="margin-bottom:var(--space-lg);">
-    <div class="zip-hero">
-      <!-- Left: Hero content -->
-      <div style="flex:1;min-width:0;">
-        <div class="zip-hero-pills">
-          <span id="hero-badge" class="zip-pill zip-pill-confirmed">
-            <span style="color:var(--brand-green);">&#10003;</span> <span id="hero-badge-text">{market.providers.length} partner options near {context.r.market}</span>
-          </span>
-          <span class="zip-pill">ZIP-based comparison</span>
-        </div>
-        <h1 id="hero-title" class="zip-hero-title">
-          {meta.h1Prefix} <span class="gradient-text" id="hero-location">{context.r.market}</span> — <span id="hero-city">{name}, {stateName}</span>
-        </h1>
-        {context.neighborhoods.length>0&&<p class="zip-hero-nhs">Related communities: {context.neighborhoods.slice(0,5).map((n:any)=><a href={n.path} style="margin-right:8px">{n.name}</a>)}</p>}
-        <p class="zip-hero-brief">{context.intro}</p>
-      </div>
+  <LocalShoppingHero location={"ZIP "+context.r.market+" — "+name+", "+stateName} count={market.providers.length} scope={"Compare providers reporting service in this ZIP. Check your address for available plans."}/>
 
-      <!-- Right: Refinement search (ZIP page only) -->
-      <div id="hero-refine" class="zip-hero-side">
-        <div style="padding:var(--space-lg);background:linear-gradient(135deg,rgba(0,82,255,0.05),rgba(0,213,132,0.05));border:2px solid rgba(0,82,255,0.15);border-radius:var(--radius-lg);">
-        <div style="margin-bottom:var(--space-md);">
-          <p style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary);margin-bottom:var(--space-xs);">Try Different Address</p>
-          <p style="font-size:var(--text-xs);color:var(--text-tertiary);">Search another ZIP or address</p>
-        </div>
-        <SearchBar placeholder="Enter ZIP code or city" />
-      </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-bottom:var(--space-xl)"><div class="availability-section"><div class="availability-info"><div class="availability-badge">Check availability</div><h2>Find internet near your address in {name}</h2><p>{context.scope} Use your five-digit ZIP to narrow the results, then confirm the street address before ordering.</p></div><div class="availability-search-card"><SearchBar placeholder="Enter ZIP code or city"/><div class="zip-quick-links">{market.family!=='state'&&context.zipRows.slice(0,12).map((z:any)=><a class="btn btn-secondary btn-sm" href={z.path}>{z.zip}</a>)}</div></div></div></div>
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Internet providers in {label}</h2><p class="text-secondary">{context.scope} Compare the plans and prices where eligible, and check the actual service address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>

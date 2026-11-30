@@ -16,6 +16,7 @@ interface Props {
   noSuffix?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
   marketProviders?: any[];
+  serviceZip?: string;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   noSuffix = true,
   schema,
   marketProviders,
+  serviceZip,
 } = Astro.props;
 
 const siteName = 'Internet 4 ALL';
@@ -140,7 +142,7 @@ const schemas = schema
   <Footer />
   <Assistant />
   <ConversionBoost />
-  <SignUpForm marketProviders={marketProviders} />
+  <SignUpForm marketProviders={marketProviders} serviceZip={serviceZip} />
 
   <!-- Scroll reveal observer -->
   <script>

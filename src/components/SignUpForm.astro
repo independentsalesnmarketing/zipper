@@ -16,8 +16,9 @@ import { toSignupCatalog } from '@lib/market-view.mjs';
 interface Props {
   providerSlug?: string;
   marketProviders?: any[];
+  serviceZip?: string;
 }
-const { providerSlug, marketProviders } = Astro.props;
+const { providerSlug, marketProviders, serviceZip } = Astro.props;
 
 // Serialize partner data for client-side use
 const national=getNationalAdvertisedMarket();
@@ -27,7 +28,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries(national.map(p=>
 
 <!-- Sign-Up Modal Overlay -->
 <a id="get-connected" aria-hidden="true" style="position:absolute;visibility:hidden;"></a>
-<div class="su-overlay" id="signup-modal" data-market-scoped={marketProviders!==undefined?"true":"false"} data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
+<div class="su-overlay" id="signup-modal" data-market-scoped={marketProviders!==undefined?"true":"false"} data-service-zip={serviceZip||""} data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
   <div class="su-modal" id="su-modal-inner">
     <button class="su-close" id="su-close" aria-label="Close">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -271,9 +272,9 @@ const allProviderNames:Record<string,string>=Object.fromEntries(national.map(p=>
       <div class="su-success-icon">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <h3 class="su-title">Order Received!</h3>
+      <h3 class="su-title">Service request sent</h3>
       <p class="su-order-ref" id="su-order-ref" style="font-size:var(--text-lg);font-weight:800;color:var(--brand-blue);margin-bottom:var(--space-sm);"></p>
-      <p class="su-subtitle" id="su-success-msg">Your order is being processed. You'll receive a confirmation text shortly. A confirmation specialist will contact you to schedule your installation.</p>
+      <p class="su-subtitle" id="su-success-msg">Keep your request reference. Our team will confirm receipt, service availability and installation details separately.</p>
       <div class="su-success-alt">
         <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:var(--space-md);margin-top:var(--space-lg);text-align:left;">
           <p style="font-size:var(--text-sm);font-weight:700;color:var(--text-primary);margin-bottom:var(--space-xs);">What happens next:</p>
@@ -1350,6 +1351,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries(national.map(p=>
 
 <script>
 import {lookupZip} from '@lib/client/static-market.mjs';
+import {findExactPlan,checkMarketSelection} from '@lib/client/checkout-selection.mjs';
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('signup-modal') as HTMLElement;
   const modalInner = document.getElementById('su-modal-inner') as HTMLElement;
@@ -1802,7 +1804,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const shown = Number.isInteger(gig) ? String(gig) : gig.toFixed(1).replace(/\.0$/, '');
       return `${shown} Gig`;
     }
-    return `${value} MB`;
+    return `${value} Mbps`;
   }
 
   function formatPlanOptionLabel(name: string, speed: number): string {
@@ -2009,15 +2011,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function selectPlan(planName?: string) {
     if (!planName) return;
-    const target = planName.trim().toLowerCase();
-    if (!target) return;
-    const options = Array.from(planSelect.options || []);
-    const exact = options.find(o => o.value.trim().toLowerCase() === target);
-    const partial = options.find(o => o.value.trim().toLowerCase().includes(target) || target.includes(o.value.trim().toLowerCase()));
-    const chosen = marketScoped ? exact : exact || partial;
-    if (chosen) {
-      selectPlanValue(chosen.value);
-    }
+    const chosen=findExactPlan(Array.from(planSelect.options).filter(o=>o.value).map(o=>({name:o.value})),planName);
+    if(chosen)selectPlanValue(chosen.name);
   }
 
   function openModal(providerSlug?: string, planName?: string, catalog?: PartnerInfo[], serviceZip?: string) {
@@ -2079,6 +2074,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeModal() {
+    if(submitting)return;
     requestSequence++;
     modal.classList.remove('open');
     document.body.style.overflow = '';
@@ -2087,10 +2083,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateProviderUI(slug: string) {
     const partner = partners.find(p => p.slug === slug);
-    if (partner && partner.logo) {
+    if (partner) {
       logoRow.style.display = 'flex';
       defaultHeader.style.display = 'none';
-      providerLogo.src = partner.logo;
+      if(partner.logo){providerLogo.src=partner.logo;providerLogo.style.display="";}else{providerLogo.removeAttribute("src");providerLogo.style.display="none";}
       providerLogo.alt = partner.name;
       titleEl.textContent = `Sign Up for ${partner.name}`;
       subtitleEl.textContent = `Complete the form to get started with ${partner.name}. We'll handle the rest.`;
@@ -2430,14 +2426,15 @@ document.addEventListener('DOMContentLoaded', () => {
     goToStep(3);
   });
 
-  document.getElementById('su-back-3')?.addEventListener('click', () => goToStep(2));
+  document.getElementById('su-back-3')?.addEventListener('click', () => {if(!submitting)goToStep(2);});
 
   let lastSubmitTime = 0;
+  let submitting=false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const now = Date.now();
-    if (now - lastSubmitTime < 10000) return; // 10-second cooldown
-    lastSubmitTime = now;
+    if (submitting || currentStep!==3 || now-lastSubmitTime<10000) return;
+    if(!isStepOneValid()||!isStepTwoValid()){goToStep(isStepOneValid()?2:1);return;}
     const consent = document.getElementById('su-consent') as HTMLInputElement;
     if (!consent.checked) {
       if (consentErr) consentErr.style.display = '';
@@ -2447,6 +2444,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (consentErr) consentErr.style.display = 'none';
 
+    submitting=true;
+    lastSubmitTime=now;
     // Show submitting state
     if (submitBtn) submitBtn.disabled = true;
     if (submitInner) submitInner.innerHTML = '<span class="su-spin"></span>Submitting…';
@@ -2455,7 +2454,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const orderRef = 'IA-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase();
     if (orderRefEl) orderRefEl.textContent = 'Order #' + orderRef;
 
-    // Submit to Google Sheet (minimum 2s spinner)
+    // Preserve existing Apps Script delivery and payload. Recheck the exact ZIP/plan before sending.
+    try {
     const { submitLead } = await import('@lib/client/submit-lead');
     const providerSelect = document.getElementById('su-provider') as HTMLSelectElement;
     const planSelect = document.getElementById('su-plan') as HTMLSelectElement;
@@ -2463,7 +2463,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const city = (document.getElementById('su-city') as HTMLInputElement).value.trim();
     const state = (document.getElementById('su-state') as HTMLSelectElement).value.trim();
     const zip = (document.getElementById('su-zip') as HTMLInputElement).value.trim();
-    const fullAddress = [addressLine, [city, state].filter(Boolean).join(', '), zip].filter(Boolean).join(', ').replace(', ,', ',');
+    if(providerSelect.value!=='other'){
+      const market=await lookupZip(zip);
+      const check=checkMarketSelection(market,providerSelect.value,planSelect.value);
+      if(!check.ok)throw new Error(check.reason);
+    }
     const [ok] = await Promise.all([
       submitLead({
         form_type: 'signup',
@@ -2477,7 +2481,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state,
         zip,
         provider: providerSelect.options[providerSelect.selectedIndex]?.text || '',
-        plan: planSelect.options[planSelect.selectedIndex]?.text || '',
+        plan: planSelect.value || '',
         need: (document.getElementById('su-need') as HTMLSelectElement).value,
         dob: normalizeDobToIso((document.getElementById('su-dob') as HTMLInputElement).value),
         install_date: (document.getElementById('su-install-date') as HTMLInputElement).value,
@@ -2488,22 +2492,16 @@ document.addEventListener('DOMContentLoaded', () => {
       new Promise<void>(r => setTimeout(r, 2000)),
     ]);
 
-    if (!ok) {
-      // Reset button on error
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitInner) submitInner.innerHTML = DEFAULT_SUBMIT_INNER_HTML;
-      alert('Something went wrong while submitting your order. Please try again.');
-      return;
-    }
-
-    if (submitInner) submitInner.textContent = 'Submitted';
+    if(!ok)throw new Error('The request could not be sent. Please try again.');
+    if (submitInner) submitInner.textContent = 'Request sent';
     goToStep(totalSteps + 1);
-
-    // Prevent stale success/submitted state when user reopens the form.
-    setTimeout(() => {
-      closeModal();
-      resetFormState();
-    }, 3500);
+    // The existing no-CORS webhook cannot confirm backend receipt. Keep reference visible.
+    }catch(error){
+      if(submitBtn)submitBtn.disabled=!isStepThreeValid();
+      if(submitInner)submitInner.innerHTML=DEFAULT_SUBMIT_INNER_HTML;
+      alert(error instanceof Error?error.message:'Something went wrong while submitting your request. Please try again.');
+      lastSubmitTime=0;
+    }finally{submitting=false;}
   });
 
   // Enable/disable submit button based on consent checkbox
@@ -2527,10 +2525,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = (e.target as HTMLElement).closest('a[href="#get-connected"], [data-open-modal], [data-signup-modal], [data-signup-provider]') as HTMLElement | null;
     if (!target) return;
     e.preventDefault();
+    if(submitting)return;
     const slug = target.dataset.signupProvider || '';
     const plan = target.dataset.signupPlan || '';
     const seq=++requestSequence;
-    const zip=target.dataset.marketZip;
+    const zip=target.dataset.marketZip||modal.dataset.serviceZip;
     if(zip){
       void lookupZip(zip).then(m=>{
         if(seq!==requestSequence)return;

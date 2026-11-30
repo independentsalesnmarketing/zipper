@@ -22,7 +22,7 @@ Frontier advertises a wide range of fiber tiers, from an entry-level connection 
 | [Frontier](/provider/frontier) | Fiber 5 Gig | $104.99 |
 | [Frontier](/provider/frontier) | Fiber 7 Gig | $124.99 |
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 ## Service terms and equipment
 

@@ -33,13 +33,13 @@ A 100–300 Mbps plan may suit ordinary office work; consider 500 Mbps or gigabi
 | [Frontier](/provider/frontier) | Fiber 1 Gig | $64.99 |
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35 |
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 1 Gig | $55 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
-| [Kinetic](/provider/kinetic) | Fiber 1 Gig | $59.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
+| [Kinetic](/provider/kinetic) | Fiber 1 Gig | $39.99 |
 
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 - **T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
-- **Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+- **Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
 ## Build a reliable home office
 

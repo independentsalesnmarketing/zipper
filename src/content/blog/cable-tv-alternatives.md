@@ -35,7 +35,7 @@ Replacing cable works best when you start with the shows, live channels and loca
 
 - **Spectrum:** Eligible new customers; typically a first-year promotional rate.
 - **Xfinity:** Advertised five-year promotional pricing; eligible AutoPay and paperless billing.
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
 ## Create a monthly viewing budget

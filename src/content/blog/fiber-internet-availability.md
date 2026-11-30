@@ -18,10 +18,10 @@ Fiber availability is a local question. A provider may report fiber service in a
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35.00 |
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
 | [Frontier](/provider/frontier) | Fiber 500 | $44.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
-| [Brightspeed](/provider/brightspeed) | Fiber 200 (select markets) | $29.99 |
+| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30.00 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 500 Mbps | $65.00 |
@@ -30,17 +30,17 @@ Fiber availability is a local question. A provider may report fiber service in a
 
 **T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
-**Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
-**Brightspeed:** Fiber rates for eligible addresses; promotional pricing varies by market.
+**Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 
 **Verizon Fios:** Qualifying AutoPay; mobile bundle and address eligibility may affect price.
 
-**Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+**Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 
 ## Check your address and building
 

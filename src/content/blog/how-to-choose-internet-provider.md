@@ -24,8 +24,8 @@ Estimate simultaneous streaming, work calls and downloads. Consider upload rate 
 | Provider | Plan | Monthly advertised rate |
 |---|---|---:|
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35.00 |
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
@@ -35,7 +35,7 @@ Estimate simultaneous streaming, work calls and downloads. Consider upload rate 
 
 **T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
 
-**Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 

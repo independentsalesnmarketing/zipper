@@ -29,14 +29,32 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Plan pricing and offer terms",
         "paragraphs": [
-          "AutoPay and paperless billing in eligible markets; speed tiers vary by location."
+          "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional."
         ]
       },
       {
         "title": "Service agreement",
         "paragraphs": [
           "No annual service commitment",
-          "Individual promotions may have separate redemption requirements."
+          "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply."
+        ]
+      },
+      {
+        "title": "Promotional terms",
+        "paragraphs": [
+          "Prices are guaranteed for 12 months for eligible new residential internet customers. Offers and availability vary by address. A prorated early termination fee applies to qualifying promotional gift-card service canceled in months 1–12, based on $100 or the selected gift-card value."
+        ]
+      },
+      {
+        "title": "AutoPay and billing",
+        "paragraphs": [
+          "Qualifying prices require bank-account AutoPay and paperless billing. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exemptions."
+        ]
+      },
+      {
+        "title": "Equipment and speeds",
+        "paragraphs": [
+          "Qualifying plans may include an eero router. A $50 equipment restocking fee per household applies on disconnection; unreturned equipment charges up to $500 per device may apply. Maximum speeds are measured on eligible wired connections; actual speeds vary. Compatible devices and wiring required for multi-gig."
         ]
       }
     ]
@@ -46,26 +64,33 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Plan pricing and offer terms",
         "paragraphs": [
-          "Includes a $5 monthly AutoPay credit; regional rates vary."
+          "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location."
         ]
       },
       {
         "title": "Service agreement",
         "paragraphs": [
           "No annual contract",
-          "Fiber availability and regional price tiers vary. Check equipment and final billing terms."
-        ]
-      },
-      {
-        "title": "Internet and mobile savings",
-        "paragraphs": [
-          "Save with AT&T Wireless — Kinetic advertises savings for qualifying fiber customers with a new or existing AT&T wireless plan. Check regional eligibility and full terms."
+          "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply."
         ]
       },
       {
         "title": "Additional fiber tiers",
         "paragraphs": [
           "Fiber plans by location — Published pricing varies by state and service address. Compare your available fiber tiers before choosing."
+        ]
+      },
+      {
+        "title": "Promotional eligibility and billing",
+        "paragraphs": [
+          "Qualifying new residential customers must not have received Kinetic internet service in the previous 30 days. Offers are limited-time and vary by location. Credit restrictions and Kinetic service terms apply.",
+          "Qualifying advertised prices include a $5 monthly AutoPay credit. Separate enrollment required; credit may take two billing cycles. Taxes, surcharges and equipment charges are additional."
+        ]
+      },
+      {
+        "title": "Equipment and Wi-Fi",
+        "paragraphs": [
+          "Standard Wi-Fi gateway $10.99/mo; up to two eligible extenders $10/mo and additional extenders $5/mo each when not included. A $100 unreturned-equipment charge may apply. Actual Wi-Fi speeds depend on equipment, devices and home layout."
         ]
       }
     ]
@@ -110,27 +135,32 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Plan pricing and offer terms",
         "paragraphs": [
-          "Select qualifying markets only. Fiber rates for eligible addresses; promotional pricing varies by market.",
-          "Fiber rates for eligible addresses; promotional pricing varies by market."
+          "Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period."
         ]
       },
       {
         "title": "Service agreement",
         "paragraphs": [
           "No annual contract",
-          "Brightspeed advertises fiber without termination fees; check your service agreement."
-        ]
-      },
-      {
-        "title": "Additional advertised offers",
-        "paragraphs": [
-          "200 Mbps for $19.99/mo — Holiday promotion for new customers at select addresses. Includes $10 monthly credits for the first 12 billing cycles and eligible AutoPay/paperless discounts; taxes and fees extra."
+          "Qualifying service only. Speed based on wired connection; Wi-Fi speeds vary. Promotions may use bill credits and require redemption."
         ]
       },
       {
         "title": "Additional fiber tiers",
         "paragraphs": [
           "Fiber tiers up to 8 Gig — 8 Gig service is advertised only for select areas and requires compatible equipment and professional installation. Check local pricing."
+        ]
+      },
+      {
+        "title": "Availability and speeds",
+        "paragraphs": [
+          "Limited availability in select areas. Limited-time offer; speeds based on wired connections. Wi-Fi speeds may vary."
+        ]
+      },
+      {
+        "title": "Promotional pricing",
+        "paragraphs": [
+          "Qualifying new Brightspeed customers and select plans only. Subject to change. Promotional pricing may be offered through bill credits; standard rates apply after the promotion. Taxes and fees additional."
         ]
       }
     ]
@@ -180,26 +210,28 @@ export const offerDetails: Record<string, OfferDetails> = {
       {
         "title": "Plan pricing and offer terms",
         "paragraphs": [
-          "Eligible AutoPay and paperless billing; offers vary by market."
+          "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional."
         ]
       },
       {
         "title": "Service agreement",
         "paragraphs": [
           "No annual contract",
-          "Promotional rates can change; review cancellation and equipment terms."
+          "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply."
         ]
       },
       {
-        "title": "Additional advertised offers",
+        "title": "Pricing and price guarantee",
         "paragraphs": [
-          "500 Mbps for $25/mo — New residential customers at qualifying addresses; published 12-month cable and 36-month fiber offer versions differ. Includes eligible AutoPay and paperless billing; then increases toward standard rates. Taxes and fees extra."
+          "Fiber 300 Mbps $35/mo; 500 Mbps $45/mo; 1 Gig $55/mo; 2 Gig $65/mo.",
+          "Advertised pricing includes a $10/mo discount with eligible checking-account AutoPay and paperless billing. Promotional pricing applies for 12 months; then rates may increase by no more than $15/mo per year until standard rates. Taxes and fees extra.",
+          "For eligible new residential customers in qualifying areas and accounts in good standing. Nontransferable. Service renews monthly until canceled; billing-period cancellation and state exceptions apply."
         ]
       },
       {
-        "title": "Internet and mobile savings",
+        "title": "Internet speeds and equipment",
         "paragraphs": [
-          "$20 monthly internet credit — Current residential customers with 300 Mbps or higher internet and eligible Unlimited or Unlimited Max mobile; complete signup within 30 days. Cannot combine with some offers."
+          "Advertised maximum speeds are measured over wired connections. Actual and Wi-Fi speeds vary by equipment, location and network conditions. Equipment and professional installation charges may apply."
         ]
       }
     ]

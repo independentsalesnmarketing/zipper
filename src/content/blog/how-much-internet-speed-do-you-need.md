@@ -40,7 +40,7 @@ Three streams at an assumed 25 Mbps each consume 75 Mbps before other traffic. A
 | [Spectrum](/provider/spectrum) | Internet Premier 500 | $40.00 |
 | [Spectrum](/provider/spectrum) | Internet Gig | $60.00 |
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 

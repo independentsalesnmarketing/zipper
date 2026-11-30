@@ -19,16 +19,16 @@ Visit [Lifeline's official site](https://www.lifelinesupport.org/) for current e
 
 | Provider | Plan | Monthly advertised rate |
 |---|---|---:|
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30.00 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
 | [Optimum](/provider/optimum) | Fiber 300 | $35.00 |
 
-**Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
@@ -36,7 +36,7 @@ Visit [Lifeline's official site](https://www.lifelinesupport.org/) for current e
 
 **Spectrum:** Eligible new customers; typically a first-year promotional rate.
 
-**Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+**Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 
 These are standard or introductory advertised prices, not assistance program benefits. Check the associated payment and promotional requirements.
 

@@ -17,24 +17,24 @@ A low monthly internet price is most useful when it covers the speed your househ
 |---|---|---:|
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35 |
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35 |
-| [Brightspeed](/provider/brightspeed) | Fiber 200 (select markets) | $29.99 |
+| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30 |
 | [Optimum](/provider/optimum) | Fiber 300 | $35 |
 
 - **T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
-- **Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
+- **Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
-- **Brightspeed:** Fiber rates for eligible addresses; promotional pricing varies by market.
+- **Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 - **Verizon Fios:** Qualifying AutoPay; mobile bundle and address eligibility may affect price.
 - **Spectrum:** Eligible new customers; typically a first-year promotional rate.
-- **Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+- **Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 - **Xfinity:** Advertised five-year promotional pricing; eligible AutoPay and paperless billing.
 
-Brightspeed's separate $19.99 holiday offer was documented November 27 for select new-customer addresses, with first-12-billing-cycle credits and qualifying payment discounts. Optimum also documented a select-market 500 Mbps cable offer at $25 with eligible AutoPay and paperless billing for 12 months. Check eligibility and the post-promotion rate.
+Compare Brightspeed’s listed fiber packages and current address-specific offers.
 
 ## When a smaller plan is enough
 

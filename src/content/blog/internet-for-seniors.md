@@ -16,15 +16,15 @@ A useful internet plan should support the activities you care about without unne
 | Provider | Plan | Monthly advertised rate |
 |---|---|---:|
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30.00 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
-**Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 

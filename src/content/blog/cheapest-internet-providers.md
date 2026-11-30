@@ -17,10 +17,10 @@ The cheapest provider for your home depends on your address, the speed tier and 
 |---|---|---:|
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35 |
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35 |
-| [Brightspeed](/provider/brightspeed) | Fiber 200 (select markets) | $29.99 |
+| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30 |
 | [Optimum](/provider/optimum) | Fiber 300 | $35 |
@@ -32,11 +32,11 @@ AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible a
 
 ### Frontier
 
-AutoPay and paperless billing in eligible markets; speed tiers vary by location. No annual service commitment. Individual promotions may have separate redemption requirements. See [plans and terms](/provider/frontier).
+12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional. No annual service commitment. Individual promotions may have separate redemption requirements. See [plans and terms](/provider/frontier).
 
 ### Kinetic
 
-Includes a $5 monthly AutoPay credit; regional rates vary. No annual contract. Fiber availability and regional price tiers vary. Check equipment and final billing terms. See [plans and terms](/provider/kinetic).
+Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location. No annual contract. Fiber availability and regional price tiers vary. Check equipment and final billing terms. See [plans and terms](/provider/kinetic).
 
 ### AT&T Fiber
 
@@ -44,7 +44,7 @@ Eligible new customers with applicable discounts; introductory rate for 12 month
 
 ### Brightspeed
 
-Fiber rates for eligible addresses; promotional pricing varies by market. No annual contract. Brightspeed advertises fiber without termination fees; check your service agreement. See [plans and terms](/provider/brightspeed).
+Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period. No annual contract. Brightspeed advertises fiber without termination fees; check your service agreement. See [plans and terms](/provider/brightspeed).
 
 ### Verizon Fios
 
@@ -56,7 +56,7 @@ Eligible new customers; typically a first-year promotional rate. No contract on 
 
 ### Optimum
 
-Eligible AutoPay and paperless billing; offers vary by market. No annual contract. Promotional rates can change; review cancellation and equipment terms. See [plans and terms](/provider/optimum).
+1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional. No annual contract. Promotional rates can change; review cancellation and equipment terms. See [plans and terms](/provider/optimum).
 
 ### Xfinity
 

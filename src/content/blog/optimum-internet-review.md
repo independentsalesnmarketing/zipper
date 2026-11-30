@@ -1,6 +1,6 @@
 ---
 title: "Optimum internet plans: fiber and cable guide for 2027"
-description: "Compare Optimum fiber prices, the documented cable promotion and service terms."
+description: "Compare Optimum fiber prices, cable availability and service terms."
 date: 2026-02-18
 updated: 2026-11-30
 author: "Internet 4 ALL Team"
@@ -18,20 +18,19 @@ Optimum offers different network technologies across its service areas. A fiber-
 | [Optimum](/provider/optimum) | Fiber 300 | $35.00 |
 | [Optimum](/provider/optimum) | Fiber 500 | $45.00 |
 | [Optimum](/provider/optimum) | Fiber 1 Gig | $55.00 |
+| [Optimum](/provider/optimum) | Fiber 2 Gig | $65.00 |
 
-**Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+**Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 
 ## Cable offer
 
-A separate 500 Mbps cable promotion at $25 per month was documented for select new residential addresses, with eligible AutoPay and paperless billing for 12 months. Taxes and fees are extra and the rate increases after the promotion. Do not treat this as a universal fiber price.
+Compare the cable offer for your street address; the listed fiber rates do not establish cable pricing.
 
 ## Service and promotion terms
 
 **No annual contract.** Promotional rates can change; review cancellation and equipment terms.
 
-**$20 monthly internet credit.** Current residential customers with 300 Mbps or higher internet and eligible Unlimited or Unlimited Max mobile; complete signup within 30 days. Cannot combine with some offers.
 
-**500 Mbps for $25/mo.** New residential customers at qualifying addresses; published 12-month cable and 36-month fiber offer versions differ. Includes eligible AutoPay and paperless billing; then increases toward standard rates. Taxes and fees extra.
 
 ## Choosing the speed tier
 

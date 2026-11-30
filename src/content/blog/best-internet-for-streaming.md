@@ -30,10 +30,10 @@ Allow roughly 15–25 Mbps per 4K stream as a planning estimate and additional c
 | [Xfinity](/provider/xfinity) | 300 Mbps | $45 |
 | [Xfinity](/provider/xfinity) | 500 Mbps | $50 |
 
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 - **Spectrum:** Eligible new customers; typically a first-year promotional rate.
-- **Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+- **Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 - **Xfinity:** Advertised five-year promotional pricing; eligible AutoPay and paperless billing.
 
 ## Check data and equipment terms

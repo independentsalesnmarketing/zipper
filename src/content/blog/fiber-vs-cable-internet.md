@@ -37,7 +37,7 @@ Both fiber and cable can support streaming, video meetings and online gaming. Th
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 **Spectrum:** Eligible new customers; typically a first-year promotional rate.
 

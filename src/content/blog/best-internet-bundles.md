@@ -1,6 +1,6 @@
 ---
 title: "Internet bundles for 2027: compare mobile, TV and home internet"
-description: "Compare six published bundle offers and calculate the total household cost."
+description: "Compare home internet and mobile bundles, then calculate the total household cost before switching."
 date: 2026-02-22
 updated: 2026-11-30
 author: "Internet 4 ALL Team"
@@ -17,9 +17,9 @@ The right bundle depends on what you actually use. Start with the internet-only 
 
 Qualifying credit, eligible postpaid voice line as fiber account phone number, and fiber plan of 500 Mbps or higher required. Published credit amounts vary by offer; confirm the amount at checkout. See [internet plans](/provider/tmobile-fiber).
 
-### Kinetic — Save with AT&T Wireless
+### Kinetic — Compare internet and mobile costs
 
-Kinetic advertises savings for qualifying fiber customers with a new or existing AT&T wireless plan. Check regional eligibility and full terms. See [internet plans](/provider/kinetic).
+Start with your available Kinetic internet rate and compare any eligible wireless savings before bundling. See [internet plans](/provider/kinetic).
 
 ### AT&T Fiber — 20% off eligible fiber service
 
@@ -29,9 +29,9 @@ Eligible wireless plan required. New internet/wireless and existing-customer off
 
 Spectrum One combines internet, Advanced WiFi and an Unlimited Mobile line; confirm address, new-customer and offer conditions. See [internet plans](/provider/spectrum).
 
-### Optimum — $20 monthly internet credit
+### Optimum — Compare internet and mobile costs
 
-Current residential customers with 300 Mbps or higher internet and eligible Unlimited or Unlimited Max mobile; complete signup within 30 days. Cannot combine with some offers. See [internet plans](/provider/optimum).
+Compare the internet-only rate with the total cost of any eligible mobile package. See [internet plans](/provider/optimum).
 
 ### Xfinity — Internet + mobile offers
 
@@ -43,7 +43,7 @@ Xfinity Internet required for Xfinity Mobile; check eligible plans and the mobil
 |---|---|---:|
 | [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35 |
 | [Frontier](/provider/frontier) | Fiber 500 | $44.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
@@ -56,13 +56,13 @@ Xfinity Internet required for Xfinity Mobile; check eligible plans and the mobil
 | [Xfinity](/provider/xfinity) | 500 Mbps | $50 |
 
 - **T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
-- **Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
+- **Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
-- **Brightspeed:** Fiber rates for eligible addresses; promotional pricing varies by market.
+- **Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 - **Verizon Fios:** Qualifying AutoPay; mobile bundle and address eligibility may affect price.
 - **Spectrum:** Eligible new customers; typically a first-year promotional rate.
-- **Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
+- **Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 - **Xfinity:** Advertised five-year promotional pricing; eligible AutoPay and paperless billing.
 
 ## Compare the full package

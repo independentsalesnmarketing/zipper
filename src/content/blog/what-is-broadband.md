@@ -36,7 +36,7 @@ Mbps measures data transferred per second. A higher number can reduce large file
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
 | [Spectrum](/provider/spectrum) | Internet Premier 500 | $40.00 |
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 

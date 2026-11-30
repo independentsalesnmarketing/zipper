@@ -15,16 +15,16 @@ Before choosing an internet plan for the new year, collect the same cost details
 
 | Provider | Plan | Advertised monthly rate |
 |---|---|---:|
-| [Kinetic](/provider/kinetic) | Fiber 100 | $24.99 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
+| [Kinetic](/provider/kinetic) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
 | [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
 | [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
 | [Spectrum](/provider/spectrum) | Internet Premier 500 | $40.00 |
 
-**Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
-**Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 

@@ -1,5 +1,5 @@
 {
-  "source": "FIN commercial market adapter",
+  "source": "Internet 4 ALL commercial pricing authority",
   "priceScope": "advertised guide, not an address quote",
   "providers": [
     {
@@ -231,10 +231,10 @@
           "price": null,
           "promoPrice": 29.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -247,10 +247,10 @@
           "price": null,
           "promoPrice": 44.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -263,10 +263,10 @@
           "price": null,
           "promoPrice": 64.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -279,10 +279,10 @@
           "price": null,
           "promoPrice": 79.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -295,10 +295,10 @@
           "price": null,
           "promoPrice": 104.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -311,10 +311,10 @@
           "price": null,
           "promoPrice": 124.99,
           "priceScope": "published-guide",
-          "priceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+          "priceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual service commitment",
-          "contractTerms": "Individual promotions may have separate redemption requirements.",
+          "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
           "dataCap": null,
           "features": [
             "No annual service commitment"
@@ -364,9 +364,9 @@
       "marketEvidence": true,
       "startingPrice": 29.99,
       "startingPriceScope": "published-guide",
-      "startingPriceNote": "AutoPay and paperless billing in eligible markets; speed tiers vary by location.",
+      "startingPriceNote": "12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.",
       "contract": "No annual service commitment",
-      "contractTerms": "Individual promotions may have separate redemption requirements.",
+      "contractTerms": "A qualifying gift-card promotion may incur a prorated early termination fee in months 1–12. Credit-card AutoPay adds $5/mo; no AutoPay adds $10/mo; printed billing up to $4.50/mo, with eligible exceptions. Equipment charges may apply.",
       "bundles": [],
       "promotions": [],
       "additionalFiber": [],
@@ -503,12 +503,12 @@
           "speed": 100,
           "uploadSpeed": null,
           "price": null,
-          "promoPrice": 24.99,
+          "promoPrice": 19.99,
           "priceScope": "published-guide",
-          "priceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+          "priceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
+          "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -519,12 +519,12 @@
           "speed": 300,
           "uploadSpeed": null,
           "price": null,
-          "promoPrice": 39.99,
+          "promoPrice": 29.99,
           "priceScope": "published-guide",
-          "priceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+          "priceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
+          "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -535,12 +535,12 @@
           "speed": 1000,
           "uploadSpeed": null,
           "price": null,
-          "promoPrice": 59.99,
+          "promoPrice": 39.99,
           "priceScope": "published-guide",
-          "priceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+          "priceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
+          "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -551,12 +551,12 @@
           "speed": 2000,
           "uploadSpeed": null,
           "price": null,
-          "promoPrice": 79.99,
+          "promoPrice": 59.99,
           "priceScope": "published-guide",
-          "priceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+          "priceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
+          "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -567,12 +567,12 @@
           "speed": 2000,
           "uploadSpeed": null,
           "price": null,
-          "promoPrice": 89.99,
+          "promoPrice": 79.99,
           "priceScope": "published-guide",
-          "priceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+          "priceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
+          "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -612,17 +612,12 @@
         "WV"
       ],
       "marketEvidence": true,
-      "startingPrice": 24.99,
+      "startingPrice": 19.99,
       "startingPriceScope": "published-guide",
-      "startingPriceNote": "Includes a $5 monthly AutoPay credit; regional rates vary.",
+      "startingPriceNote": "Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.",
       "contract": "No annual contract",
-      "contractTerms": "Fiber availability and regional price tiers vary. Check equipment and final billing terms.",
-      "bundles": [
-        {
-          "headline": "Save with AT&T Wireless",
-          "conditions": "Kinetic advertises savings for qualifying fiber customers with a new or existing AT&T wireless plan. Check regional eligibility and full terms."
-        }
-      ],
+      "contractTerms": "New customers must not have received Kinetic internet within 30 days. AutoPay enrollment is separate; the credit may take two billing cycles. Gateway and extender charges may apply.",
+      "bundles": [],
       "promotions": [],
       "additionalFiber": [
         {
@@ -953,33 +948,16 @@
       "isPartner": true,
       "plans": [
         {
-          "name": "Fiber 200",
-          "speed": 200,
-          "uploadSpeed": null,
-          "price": null,
-          "promoPrice": 29.99,
-          "priceScope": "select-market",
-          "pricePrefix": "Select-market offer",
-          "priceNote": "Select qualifying markets only. Fiber rates for eligible addresses; promotional pricing varies by market.",
-          "type": "fiber",
-          "contract": "No annual contract",
-          "contractTerms": "Brightspeed advertises fiber without termination fees; check your service agreement.",
-          "dataCap": null,
-          "features": [
-            "No annual contract"
-          ]
-        },
-        {
           "name": "Fiber 500",
           "speed": 500,
           "uploadSpeed": null,
           "price": null,
           "promoPrice": 59.99,
           "priceScope": "published-guide",
-          "priceNote": "Fiber rates for eligible addresses; promotional pricing varies by market.",
+          "priceNote": "Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Brightspeed advertises fiber without termination fees; check your service agreement.",
+          "contractTerms": "Qualifying service only. Speed based on wired connection; Wi-Fi speeds vary. Promotions may use bill credits and require redemption.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -992,10 +970,10 @@
           "price": null,
           "promoPrice": 79.99,
           "priceScope": "published-guide",
-          "priceNote": "Fiber rates for eligible addresses; promotional pricing varies by market.",
+          "priceNote": "Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Brightspeed advertises fiber without termination fees; check your service agreement.",
+          "contractTerms": "Qualifying service only. Speed based on wired connection; Wi-Fi speeds vary. Promotions may use bill credits and require redemption.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -1008,10 +986,10 @@
           "price": null,
           "promoPrice": 89.99,
           "priceScope": "published-guide",
-          "priceNote": "Fiber rates for eligible addresses; promotional pricing varies by market.",
+          "priceNote": "Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Brightspeed advertises fiber without termination fees; check your service agreement.",
+          "contractTerms": "Qualifying service only. Speed based on wired connection; Wi-Fi speeds vary. Promotions may use bill credits and require redemption.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -1056,16 +1034,11 @@
       "marketEvidence": true,
       "startingPrice": 59.99,
       "startingPriceScope": "published-guide",
-      "startingPriceNote": "Fiber rates for eligible addresses; promotional pricing varies by market.",
+      "startingPriceNote": "Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.",
       "contract": "No annual contract",
-      "contractTerms": "Brightspeed advertises fiber without termination fees; check your service agreement.",
+      "contractTerms": "Qualifying service only. Speed based on wired connection; Wi-Fi speeds vary. Promotions may use bill credits and require redemption.",
       "bundles": [],
-      "promotions": [
-        {
-          "headline": "200 Mbps for $19.99/mo",
-          "conditions": "Holiday promotion for new customers at select addresses. Includes $10 monthly credits for the first 12 billing cycles and eligible AutoPay/paperless discounts; taxes and fees extra."
-        }
-      ],
+      "promotions": [],
       "additionalFiber": [
         {
           "headline": "Fiber tiers up to 8 Gig",
@@ -1450,10 +1423,10 @@
           "price": null,
           "promoPrice": 35,
           "priceScope": "published-guide",
-          "priceNote": "Eligible AutoPay and paperless billing; offers vary by market.",
+          "priceNote": "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Promotional rates can change; review cancellation and equipment terms.",
+          "contractTerms": "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -1466,10 +1439,10 @@
           "price": null,
           "promoPrice": 45,
           "priceScope": "published-guide",
-          "priceNote": "Eligible AutoPay and paperless billing; offers vary by market.",
+          "priceNote": "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Promotional rates can change; review cancellation and equipment terms.",
+          "contractTerms": "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
@@ -1482,22 +1455,38 @@
           "price": null,
           "promoPrice": 55,
           "priceScope": "published-guide",
-          "priceNote": "Eligible AutoPay and paperless billing; offers vary by market.",
+          "priceNote": "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.",
           "type": "fiber",
           "contract": "No annual contract",
-          "contractTerms": "Promotional rates can change; review cancellation and equipment terms.",
+          "contractTerms": "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply.",
+          "dataCap": null,
+          "features": [
+            "No annual contract"
+          ]
+        },
+        {
+          "name": "Fiber 2 Gig",
+          "speed": 2000,
+          "uploadSpeed": null,
+          "price": null,
+          "promoPrice": 65,
+          "priceScope": "published-guide",
+          "priceNote": "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.",
+          "type": "fiber",
+          "contract": "No annual contract",
+          "contractTerms": "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply.",
           "dataCap": null,
           "features": [
             "No annual contract"
           ]
         }
       ],
-      "description": "Fiber and Cable internet with advertised download tiers up to 1 Gbps. No annual contract",
+      "description": "Fiber and Cable internet with advertised download tiers up to 2 Gbps. No annual contract",
       "rating": null,
       "reviewCount": null,
       "pros": [
         "No annual contract",
-        "Plans up to 1 Gbps"
+        "Plans up to 2 Gbps"
       ],
       "cons": [
         "Offer eligibility and speed tiers vary by address."
@@ -1528,21 +1517,11 @@
       "marketEvidence": true,
       "startingPrice": 35,
       "startingPriceScope": "published-guide",
-      "startingPriceNote": "Eligible AutoPay and paperless billing; offers vary by market.",
+      "startingPriceNote": "1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.",
       "contract": "No annual contract",
-      "contractTerms": "Promotional rates can change; review cancellation and equipment terms.",
-      "bundles": [
-        {
-          "headline": "$20 monthly internet credit",
-          "conditions": "Current residential customers with 300 Mbps or higher internet and eligible Unlimited or Unlimited Max mobile; complete signup within 30 days. Cannot combine with some offers."
-        }
-      ],
-      "promotions": [
-        {
-          "headline": "500 Mbps for $25/mo",
-          "conditions": "New residential customers at qualifying addresses; published 12-month cable and 36-month fiber offer versions differ. Includes eligible AutoPay and paperless billing; then increases toward standard rates. Taxes and fees extra."
-        }
-      ],
+      "contractTerms": "After 12 months, rates may increase by no more than $15/mo per year until standard rates. Service renews monthly; equipment and installation fees may apply.",
+      "bundles": [],
+      "promotions": [],
       "additionalFiber": [],
       "callForPricing": false,
       "zipCount": 1866,

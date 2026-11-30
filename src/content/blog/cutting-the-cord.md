@@ -26,8 +26,8 @@ Ask your current provider what internet-only service costs after dropping TV. Co
 
 - **Spectrum:** Eligible new customers; typically a first-year promotional rate.
 - **Xfinity:** Advertised five-year promotional pricing; eligible AutoPay and paperless billing.
-- **Optimum:** Eligible AutoPay and paperless billing; offers vary by market.
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+- **Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
 ## Step 2: List the channels you actually watch
 

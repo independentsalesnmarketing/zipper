@@ -24,15 +24,15 @@ Request the download and upload tiers, introductory and regular prices, equipmen
 | [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50 |
 | [AT&T Fiber](/provider/att-fiber) | Internet 1 Gig | $60 |
-| [Kinetic](/provider/kinetic) | Fiber 300 | $39.99 |
-| [Kinetic](/provider/kinetic) | Fiber 1 Gig | $59.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
+| [Kinetic](/provider/kinetic) | Fiber 1 Gig | $39.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
 | [Brightspeed](/provider/brightspeed) | Fiber 1 Gig | $79.99 |
 
-- **Frontier:** AutoPay and paperless billing in eligible markets; speed tiers vary by location.
+- **Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 - **AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
-- **Kinetic:** Includes a $5 monthly AutoPay credit; regional rates vary.
-- **Brightspeed:** Fiber rates for eligible addresses; promotional pricing varies by market.
+- **Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
+- **Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 
 These rates describe the named providers' own advertised fiber offers, not EarthLink prices. Internet 4 ALL does not currently offer EarthLink orders; check EarthLink directly for its own rates and terms.
 

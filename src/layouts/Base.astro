@@ -6,6 +6,7 @@ import Footer from '@components/Footer.astro';
 import ConversionBoost from '@components/ConversionBoost.astro';
 import SignUpForm from '@components/SignUpForm.astro';
 import { generateWebsiteSchema, generateOrganizationSchema } from '@lib/utils';
+import { internet4AllMetadata } from '@lib/i4a-metadata.mjs';
 import { canonicalFor, isIndexable, SITE } from '@lib/seo-publication.mjs';
 
 interface Props {
@@ -22,8 +23,8 @@ interface Props {
 }
 
 const {
-  title,
-  description = 'Compare home internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
+  title: originalTitle,
+  description: originalDescription = 'Compare home internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
   canonical,
   ogImage = '/OG-Image.png',
   noindex = false,
@@ -34,6 +35,7 @@ const {
   serviceZip,
 } = Astro.props;
 
+const {title,description}=internet4AllMetadata(Astro.url.pathname,{title:originalTitle,description:originalDescription});
 const siteName = 'Internet 4 ALL';
 const fullTitle = noSuffix || title === siteName ? title : `${title} | ${siteName}`;
 const canonicalUrl = canonicalFor(Astro.url.pathname);

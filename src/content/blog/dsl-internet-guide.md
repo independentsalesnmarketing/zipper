@@ -45,4 +45,4 @@ The listed prices are fiber offers, not DSL rates. They illustrate the alternati
 
 Compare upload capacity, monthly cost and installation timing. Keep your existing service until the new one works. In areas with no wired alternative, investigate available wireless or satellite services directly, taking account of signal, equipment, data and latency.
 
-[Search your ZIP](/check-availability) to compare wired partner service. Plan research: November 2026.
+[Search your ZIP](/check-availability) to compare local home internet options. Plan research: November 2026.

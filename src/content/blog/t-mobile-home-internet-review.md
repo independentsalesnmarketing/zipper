@@ -38,4 +38,4 @@ If fiber reaches your home, compare installation and speed tiers with cable or w
 
 Internet 4 ALL can help with [T-Mobile Fiber](/provider/tmobile-fiber) orders where eligible. Source: [T-Mobile Fiber plan offers](https://www.t-mobile.com/home-internet/fiber/plans).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

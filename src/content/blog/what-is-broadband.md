@@ -48,4 +48,4 @@ Count simultaneous household activities. Test your current connection by Etherne
 
 See our [fiber versus cable guide](/blog/fiber-vs-cable-internet) and [speed test](/speed-test).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

@@ -42,7 +42,7 @@ These advertised fiber tiers apply where eligible, not to older copper service i
 | Fixed wireless | Signal, terrain, data and antenna requirements |
 | Satellite | Clear sky, equipment, latency and data terms |
 
-Internet 4 ALL focuses on wired partner plans; investigate other technologies directly if wired service is unavailable.
+Compare [T-Mobile Home Internet](/provider/tmobile-5g/), [AT&T Internet Air](/provider/att-air/) and [Starlink](/provider/starlink/) alongside wired plans. Choose by address, monthly cost and equipment setup.
 
 ## Ask about construction carefully
 

@@ -39,7 +39,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
 
   <Breadcrumb items={crumbs} toc={[{label:"Providers",href:"#static-providers"},{label:"Compare",href:"#compare"},{label:"Plans",href:"#plans"},{label:"About",href:"#about"},{label:"FAQ",href:"#faq"}]} />
 
-  <LocalShoppingHero location={"ZIP "+context.r.market+" — "+name+", "+stateName} count={market.providers.length} scope={"Compare providers reporting service in this ZIP. Check your address for available plans."}/>
+  <LocalShoppingHero location={"ZIP "+context.r.market+" — "+name+", "+stateName} count={market.providers.length+supplemental.length} scope={"Compare providers reporting service in this ZIP. Check your address for available plans."}/>
 
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Internet providers in {label}</h2><p class="text-secondary">{context.scope} Compare the plans and prices where eligible, and check the actual service address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental}/>

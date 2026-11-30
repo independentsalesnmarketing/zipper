@@ -3,7 +3,8 @@ import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import {getCommercialProviders,listZipCodes} from '@lib/commercial-market.mjs';
-import {stateDirectory} from '@lib/market-context.mjs';
+import {expansionStateDirectory} from '@lib/supplemental-local.mjs';
+import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const faqs=[{"question":"How can I find internet for my home?","answer":"Enter your service ZIP, compare advertised internet plans from our partners, and select the plan that works for your household."},{"question":"How does Internet 4 ALL make money?","answer":"Our shopping assistance is free to consumers. We may earn compensation from partner providers when you order service."},{"question":"How do I get connected?","answer":"Choose a provider and plan, complete the service request and arrange installation with our team."},{"question":"What do the displayed rates mean?","answer":"The published offer rates include the associated eligibility conditions. Review those terms when selecting a plan."}];
@@ -20,14 +21,14 @@ const faqs=[{"question":"How can I find internet for my home?","answer":"Enter y
 
       <div class="card reveal" style="padding:var(--space-xl);margin:var(--space-xl) 0;">
         <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-md);">Our Mission</h2>
-        <p style="font-size:var(--text-lg);line-height:1.8;">Everyone deserves fast, affordable internet. We exist to help Americans navigate the confusing world of internet providers — for free. No hidden agendas, no mystery fees, just honest information and real human help.</p>
+        <p style="font-size:var(--text-lg);line-height:1.8;">Everyone deserves fast, affordable internet. We exist to help Americans navigate the confusing world of internet providers — for free. Compare published plans and get help with your next connection. Our service is free; the provider sets your internet bill.</p>
       </div>
 
       <div class="reveal" style="margin-bottom:var(--space-xl);">
         <h2 style="margin-bottom:var(--space-lg);">What We Do</h2>
         <div class="grid grid-1" style="gap:var(--space-md);">
           {[
-            { icon: '🔍', title: 'Compare Providers', desc: 'We track pricing, speeds, and availability data from our wired partner providers so you can compare them in one place.' },
+            { icon: '🔍', title: 'Compare Providers', desc: 'We track pricing, speeds, and availability data from participating fiber, cable, wireless and satellite providers so you can compare them in one place.' },
             { icon: '📞', title: 'Free Expert Help', desc: 'Reach out and speak to a real person. We\'ll help you understand your options, choose the right plan, and get connected.' },
             { icon: '⚖️', title: 'Clear Plan Comparisons', desc: 'We compare our partner plans, their published prices, speed tiers and offer conditions.' },
             { icon: '🛠️', title: 'Free Tools', desc: 'Speed tests, bill analyzers, internet quizzes — all free, no signup required. Built to help you make smarter decisions.' },
@@ -51,8 +52,8 @@ const faqs=[{"question":"How can I find internet for my home?","answer":"Enter y
       <div class="reveal" style="margin-top:var(--space-xl);">
         <h2 style="margin-bottom:var(--space-lg);">By the Numbers</h2>
         <div class="stats-bar">
-          <div><div class="stat-value">{getCommercialProviders().length}</div><div class="stat-label">Partner providers</div></div>
-          <div><div class="stat-value">{stateDirectory().length}</div><div class="stat-label">State guides</div></div>
+          <div><div class="stat-value">{getCommercialProviders().length+supplementalOffers().length}</div><div class="stat-label">Provider options</div></div>
+          <div><div class="stat-value">{expansionStateDirectory().length}</div><div class="stat-label">State guides</div></div>
           <div><div class="stat-value">{listZipCodes().length.toLocaleString()}</div><div class="stat-label">ZIP records</div></div>
           <div><div class="stat-value">100%</div><div class="stat-label">Free</div></div>
         </div>
@@ -78,7 +79,7 @@ const faqs=[{"question":"How can I find internet for my home?","answer":"Enter y
           </a>
           <a href="/deals" class="card" style="padding: var(--space-md); text-decoration: none;">
             <h4 style="font-size: var(--text-sm);">Best Deals</h4>
-            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">Today's lowest prices</p>
+            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">Compare advertised offers</p>
           </a>
           <a href="/speed-test" class="card" style="padding: var(--space-md); text-decoration: none;">
             <h4 style="font-size: var(--text-sm);">Speed Test</h4>

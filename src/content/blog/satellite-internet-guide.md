@@ -35,7 +35,7 @@ Ask about equipment purchase or rental, installation, shipping, data policies, p
 
 **Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 
-These are wired fiber offers where eligible, not satellite rates. Internet 4 ALL's order flow focuses on wired partners; research Starlink, Hughesnet or Viasat directly for satellite-specific offers.
+These are wired fiber offers where eligible, not satellite rates. Explore [Starlink residential plans](/provider/starlink/) and shop directly with Starlink when you choose a package. Other satellite providers may offer service; check their plans separately.
 
 ## Choosing service for a rural home
 
@@ -43,4 +43,4 @@ If fiber or cable is available, compare installation and full cost with satellit
 
 Read our [rural internet guide](/blog/internet-for-rural-areas).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

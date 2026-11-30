@@ -265,7 +265,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       {noIncreasePlans.length > 0 && (
         <div class="reveal" style="margin-bottom:var(--space-3xl);">
           <h2 style="margin-bottom:var(--space-xs);">Price Lock Hall of Fame</h2>
-          <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">These plans have no price increase AND a formal price lock guarantee.</p>
+          <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">These listed offers include a price protection period. Review the full offer terms.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-md);">
             {noIncreasePlans.slice(0, 12).map(p => (
               <a href={`/provider/${p.providerSlug}`} class="card" style="padding:var(--space-lg);text-decoration:none;border-color:rgba(0,213,132,0.3);">
@@ -290,7 +290,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
             { title: 'Choose providers with price locks', body: 'Verizon 5G Home Internet (4–5 years), T-Mobile 5G All-In, and Spectrum (1 year) offer the strongest price protection. Prioritize these when available at your address.' },
             { title: 'Set a calendar reminder 60 days out', body: 'Mark your promo expiration date and set a reminder 60 days before. That gives you time to negotiate, switch, or at minimum threaten to switch before the rate hike hits.' },
             { title: 'Contact retention before the promo expires', body: 'ISPs have unpublished "save" offers for customers threatening to cancel. Message support and say: "My promo ends in 60 days and I\'ve seen better rates elsewhere." Works in ~60% of cases.' },
-            { title: 'Switch providers to keep promo pricing', body: 'If a competing provider is available, switching every 1–2 years keeps you on promo rates permanently. Our experts can find the best current deal at your address in 60 seconds.' },
+            { title: 'Compare current offers before switching', body: 'Check your address, the regular rate and installation costs. A new promotional plan may not be cheaper overall.' },
             { title: 'Read the broadband label before you sign', body: 'FCC-mandated broadband labels (required since 2024) show the promo price, standard price, contract terms, and data caps. If you weren\'t shown one, ask for it in writing.' },
           ].map(tip => (
             <div class="card" style="padding:var(--space-lg);">

@@ -8,7 +8,7 @@ import ProviderSearch from '@components/ProviderSearch.astro';
 import { getAllProviders, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getTypeLabel } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 import { stateNames } from '@lib/providers';
-import {stateDirectory} from '@lib/market-context.mjs';
+import {expansionStateDirectory as stateDirectory} from '@lib/supplemental-local.mjs';
 
 const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });

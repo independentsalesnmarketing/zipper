@@ -47,4 +47,4 @@ If both technologies reach your home, compare the actual service characteristics
 
 Read the [rural internet guide](/blog/internet-for-rural-areas) for additional options.
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

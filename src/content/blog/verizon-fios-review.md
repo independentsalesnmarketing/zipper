@@ -39,4 +39,4 @@ The fiber connection reaches a network terminal; the router distributes that con
 
 Review AutoPay requirements, mobile bundle eligibility and equipment charges. Ask about installation and the ongoing rate for the selected plan. Source: [Verizon Fios published offers](https://www.verizon.com/home/internet/fios-fastest-internet/).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

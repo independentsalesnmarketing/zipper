@@ -52,4 +52,4 @@ Campus Wi-Fi may be sufficient for ordinary coursework. An off-campus apartment 
 
 Check the service commitment, equipment returns and final billing cycle before summer or graduation. Arrange any new connection early and keep order confirmations.
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

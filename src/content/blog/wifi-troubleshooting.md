@@ -36,4 +36,4 @@ Restart the equipment according to the provider's instructions. Update firmware,
 
 Share repeatable wired test results and outage times with your provider. If the plan is consistently inadequate for your household, compare alternatives rather than paying for an upgrade without diagnosing the issue. Use the [internet speed guide](/blog/how-much-internet-speed-do-you-need) to choose an appropriate tier.
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

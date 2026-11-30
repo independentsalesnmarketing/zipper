@@ -48,4 +48,4 @@ Ask whether an existing cable outlet or fiber terminal can be reused. Compare eq
 
 Our Spectrum order program focuses on southern Ohio; Fios has its own geographic footprint. See [Verizon Fios](/provider/verizon-fios) and [Spectrum](/provider/spectrum) plans, then search your ZIP.
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

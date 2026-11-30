@@ -32,7 +32,7 @@ const plans=partners.flatMap(p=>p.plans.filter(o=>o.promoPrice!=null&&o.promoPri
       <h1 class="reveal">Affordable Internet Plans <span class="gradient-text">— Compare by Address</span></h1>
       <p class="hero-subtitle reveal" style="max-width:640px;margin-inline:auto;">
         With internet prices rising every year, finding a genuinely <strong>affordable internet plan</strong> takes more than just picking the cheapest option. 
-        We compare every available <strong>affordable internet provider</strong> at your address — including assistance programs, 5G home internet, and hidden promotional rates.
+        Compare affordable plans from our provider network, then check assistance programs separately.
       </p>
       <div class="flex justify-center reveal" style="margin-top:var(--space-xl);">
         <SearchBar placeholder="Enter ZIP — find affordable plans near you" size="large" />
@@ -102,9 +102,9 @@ const plans=partners.flatMap(p=>p.plans.filter(o=>o.promoPrice!=null&&o.promoPri
       <h2 class="text-center reveal">5 Ways to Get <span class="gradient-text">More Affordable Internet</span></h2>
       <div class="grid grid-1" style="gap:var(--space-md);max-width:700px;margin:var(--space-xl) auto 0;">
         {[
-          { n: '1', title: 'Apply for Lifeline ($9.25/mo off)', body: 'If your household income is at or below 135% of the Federal Poverty Level — or you receive SNAP, Medicaid, or SSI — you qualify for the FCC Lifeline discount. It permanently reduces your bill by $9.25/month. Apply at lifelinesupport.org or use chat for help.', link: '/provider-programs', cta: 'Learn About Lifeline' },
+          { n: '1', title: 'Check Lifeline eligibility', body: 'Eligible households may receive a discount through participating providers. Review the official program and confirm plan eligibility.' },
           { n: '2', title: 'Compare wired internet options', body: 'Compare the advertised fiber and cable rates for the speed tier you need. Include equipment and the ongoing rate.', link: '/check-availability', cta: 'Compare wired plans' },
-          { n: '3', title: 'Negotiate With Your Current Provider', body: 'Use provider support/chat and ask for the retention department. Say you\'ve seen lower rates elsewhere and are considering switching. Most providers have unpublished loyalty discounts — but you have to ask. The worst they can say is no.' },
+          { n: '3', title: 'Review your current bill', body: 'Ask your provider about current options and compare the full monthly cost with competing plans.' },
           { n: '4', title: 'Look for New Customer Promotions', body: 'New customers always get the best deal. If you haven\'t switched providers in 2+ years, you\'re almost certainly paying above-promotional-period rates. A fresh signup with a new provider resets your promotional pricing.', link: '/deals', cta: 'See Current Deals' },
           { n: '5', title: 'Check Provider-Specific Income Programs', body: 'Review current eligibility and enrollment requirements for assistance programs.', link: '/provider-programs', cta: 'See All Programs' },
         ].map((tip, i) => (

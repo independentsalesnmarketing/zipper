@@ -45,4 +45,4 @@ Run an Ethernet speed test with compatible equipment, test Wi-Fi in important ro
 
 See our [moving guide](/movers) and [fiber availability guide](/blog/fiber-internet-availability).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

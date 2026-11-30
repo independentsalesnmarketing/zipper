@@ -40,4 +40,4 @@ Compare the cable offer for your street address; the listed fiber rates do not e
 
 Ask whether a technician is needed, which gateway is included, and what the ongoing rate will be. Compare the introductory and regular rates before switching. Source: [Optimum internet offers](https://www.optimum.com/internet).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

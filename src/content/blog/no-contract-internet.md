@@ -57,4 +57,4 @@ Confirm the installation at your next address before canceling the current conne
 
 Explore [no-contract plans](/no-contract-internet) and the [moving checklist](/blog/internet-setup-moving-guide).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

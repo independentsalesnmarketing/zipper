@@ -49,7 +49,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           {[
             {factor:'Speed',weight:'Mbps',desc:'Published download tiers and documented upload rates where available.'},
             {factor:'Monthly cost',weight:'Price',desc:'Advertised plan rates, payment discounts and introductory offer conditions.'},
-            {factor:'Connection',weight:'Type',desc:'Fiber and cable technologies supported by local service reports.'},
+            {factor:'Connection',weight:'Type',desc:'Fiber, cable, fixed wireless and satellite options supported by local network reports.'},
             {factor:'Service terms',weight:'Terms',desc:'Documented contracts, promotions and bundle eligibility.'},
             {factor:'Availability',weight:'ZIP',desc:'Positive partner service reports in the ZIP area. These reports do not establish service at every building.'},
           ].map(f => (
@@ -71,7 +71,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         <div class="grid grid-1" style="gap:var(--space-md);">
           {[
             {icon:'⚡',title:'Speed tiers',detail:'Compare published download speeds and choose the capacity needed for simultaneous household activities.'},
-            {icon:'📶',title:'Network technology',detail:'ZIP service reports distinguish fiber from cable. Actual performance depends on your connection, equipment and network conditions.'},
+            {icon:'📶',title:'Network technology',detail:'ZIP service reports distinguish wired networks from cellular and satellite options. Actual performance depends on your connection, equipment and network conditions.'},
             {icon:'🔒',title:'Pricing research',detail:'Use provider-published rates, promotion conditions, regional examples and documented contract terms.'},
             {icon:'🗂️',title:'Local service',detail:'Compare reported partner service in the ZIP and request service for the exact address.'},
           ].map(t => (

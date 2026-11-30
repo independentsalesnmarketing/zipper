@@ -52,4 +52,4 @@ Both advertised price schedules have promotional conditions. Compare eligible pa
 
 Search the service ZIP and confirm the precise address before ordering. Our Spectrum partner service focuses on southern Ohio. See [Spectrum plans](/provider/spectrum) and [AT&T Fiber plans](/provider/att-fiber).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

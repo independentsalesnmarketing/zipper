@@ -471,7 +471,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-factor-card">
             <h4>Network Congestion</h4>
-            <p class="text-sm text-secondary">Cable internet is shared with your neighborhood. During peak hours (7-11 PM), your internet connection speed can drop 30-60%. Fiber connections are dedicated, so speed stays consistent 24/7. Run your speed test at different times to check.</p>
+            <p class="text-sm text-secondary">Network demand and equipment can affect performance on any connection type. Run your speed test at different times to check consistency.</p>
           </div>
           <div class="card st-factor-card">
             <h4>Number of Devices</h4>
@@ -558,7 +558,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     <div class="container container--narrow">
       <div class="st-not-happy-card">
         <h3>Not Getting the Speed You Pay For?</h3>
-        <p>You may be overpaying for underperforming internet. Our experts compare every provider at your exact address and can switch you to a faster plan — often at a lower price.</p>
+        <p>You may be overpaying for underperforming internet. Compare partner plans and prices, then check service at your address.</p>
         <div class="st-not-happy-actions">
           <a href="/switch" class="btn btn-primary">Switch Provider</a>
           <a href="/providers" class="btn btn-secondary">Compare All Options</a>
@@ -1388,28 +1388,28 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       headlineColor = 'var(--brand-amber)';
     } else if (dl < 300) {
       headline = `⚠️ Decent for One Person — Tight for a Household`;
-      subline = `${dl.toFixed(0)} Mbps works for you right now, but a single 4K stream uses 25 Mbps. Add a gaming session, video calls, and a smart TV and you're already fighting for bandwidth. Gigabit fiber is available in most areas for around the same monthly price.`;
+      subline = `${dl.toFixed(0)} Mbps works for you right now, but a single 4K stream uses 25 Mbps. Add a gaming session, video calls, and a smart TV and you're already fighting for bandwidth. Compare available speed tiers and prices in your area.`;
       headlineColor = 'var(--brand-amber)';
     } else if (dl < 600) {
       if (isAsymmetric) {
         headline = `⚠️ Fast Download, But Upload Is Holding You Back`;
         subline = `Your download is solid at ${dl.toFixed(0)} Mbps, but your upload is only ${ul.toFixed(0)} Mbps — that's a ${Math.round(dl/Math.max(ul,1))}:1 ratio. Video calls, cloud backups, and working from home all require upload speed. This asymmetry is typical of cable — fiber delivers equal speeds both ways.`;
       } else {
-        headline = `⚠️ Good Speed — But You're Still Sharing the Line`;
-        subline = `${dl.toFixed(0)} Mbps is above average, but cable connections are shared with neighbors. During peak hours (evenings, weekends) your real-world speeds can drop 40–60%. Dedicated fiber gives you consistent speeds 24/7, often for the same price.`;
+        headline = `⚠️ Good Speed — Check Consistency`;
+        subline = `${dl.toFixed(0)} Mbps was measured in this test. Repeat at different times and compare with the plan you pay for.`;
       }
       headlineColor = 'var(--brand-amber)';
     } else {
       // Even fast connections get a pain point
       if (isAsymmetric) {
         headline = `⚠️ Fast Download — But Your Upload Is a Bottleneck`;
-        subline = `${dl.toFixed(0)} Mbps download is great, but your upload is only ${ul.toFixed(0)} Mbps. Anyone on video calls, live streaming, or cloud-heavy workflows will hit that ceiling constantly. Symmetric fiber eliminates that entirely.`;
+        subline = `${dl.toFixed(0)} Mbps download is great, but your upload is only ${ul.toFixed(0)} Mbps. Anyone on video calls, live streaming, or cloud-heavy workflows will hit that ceiling constantly. Compare the upload capacity of other available plans.`;
       } else if (isHighJitter) {
         headline = `⚠️ Fast Speed — But Unstable Connection Quality`;
-        subline = `${dl.toFixed(0)} Mbps looks good on paper, but your jitter of ${jitter.toFixed(0)} ms means your connection is inconsistent. Gaming, video calls, and real-time apps need steady latency — not just raw speed. Fiber infrastructure delivers far lower jitter.`;
+        subline = `${dl.toFixed(0)} Mbps looks good on paper, but your jitter of ${jitter.toFixed(0)} ms means your connection is inconsistent. Gaming, video calls, and real-time apps need steady latency — not just raw speed. Repeat the test on Ethernet and compare available plans.`;
       } else {
         headline = `You're Fast — But Are You Getting the Best Deal?`;
-        subline = `${dl.toFixed(0)} Mbps is solid. The question is: what are you paying for it? Many providers now offer gigabit fiber — that's ${fiberMultiple > 1 ? fiberMultiple + '×' : 'much'} faster — for $50–$70/month. You might already be overpaying.`;
+        subline = `${dl.toFixed(0)} Mbps is solid. The question is: what are you paying for it? Compare your current monthly bill with available plans.`;
         headlineColor = 'var(--brand-blue-light)';
       }
     }
@@ -1481,8 +1481,8 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
 
       <!-- Always-on upgrade CTA -->
       <div style="padding:var(--space-xl);background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(183,0,255,0.10));border:1px solid rgba(102,126,234,0.3);border-radius:var(--radius-lg);margin-bottom:var(--space-xl);">
-        <p style="font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-xs);">Fiber gigabit is likely available at your address</p>
-        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Providers like AT&T Fiber, Frontier Fiber, and Ziply offer 1 Gbps plans — symmetrical, dedicated, and not shared with your neighbors — typically for $50–$80/month. That's <strong>${fiberMultiple > 1 ? fiberMultiple + '×' : 'significantly'} faster</strong> than your current connection, often at the same price or less.</p>
+        <p style="font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-xs);">Compare available plans for your address</p>
+        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Check whether fiber, cable or wireless plans offer the speed and monthly price you need.</p>
         <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;">
           <a href="/check-availability" class="btn btn-primary">Check Availability at My Address</a>
           <a href="/providers" class="btn btn-secondary">Compare All Providers</a>
@@ -1568,7 +1568,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
               <a href="/switch" class="btn btn-cta btn-lg">Find a Better Provider</a>
               <a href="/switch" class="btn btn-secondary">Compare All Alternatives</a>
             </div>
-            <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Our advisors compare every provider at your address and can switch you as early as this week.</p>
+            <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Check local plans and installation options for your address.</p>
           </div>`;
       }
     }

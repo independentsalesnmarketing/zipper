@@ -14,6 +14,7 @@ import {getRouteRecord} from '@lib/geographic-routes.mjs';
 import {getZipMarket,listZipCodes,getCityEditorialEvidence} from '@lib/commercial-market.mjs';
 import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import {selectCityResearch} from '@lib/local-editorial.mjs';
+import {localShoppingAdvice} from '@lib/local-shopping-advice.mjs';
 
 export function getStaticPaths(){
  return listTemplatePaths('city').map(path=>({params:{city:path.split('/').at(-1)},props:{path}}));
@@ -41,6 +42,7 @@ const fastest=rankedBySpeed[0]||null,cheapest=rankedByPrice[0]||null;
 const maxSpd=fastest?getMaxSpeed(fastest):null,minPrc=cheapest?getMinPrice(cheapest):null;
 const year=new Date().getFullYear();
 
+const advice=localShoppingAdvice(market.zipCodes);
 const localResearch=selectCityResearch(getCityEditorialEvidence(path),cityData.zipCodes);
 const awards=[{label:'Highest advertised download tier',provider:fastest,reason:fastest?formatSpeed(maxSpd):''},{label:'Lowest listed promotional rate',provider:cheapest,reason:priceLabel(minPrc)}].filter(a=>a.provider);
 const connectionTypes=[{type:'fiber',label:'Fiber',icon:'',providers:fiberProviders,link:'/internet-types/fiber'},{type:'cable',label:'Cable',icon:'',providers:cableProviders,link:'/internet-types/cable'}].filter(x=>x.providers.length);
@@ -73,7 +75,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
   marketProviders={market.providers}
   supplementalProviders={supplemental}
 >
-<StickyCallBar text={`Best internet deals in ${cityData.name} — get connected`} />
+<StickyCallBar text={`Shop internet plans in ${cityData.name}`} />
 
 <section class="section" style="padding-top:var(--space-xl);">
 <div class="container">
@@ -91,7 +93,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     { label: 'FAQ', href: '#faq' },
   ]} />
 
-  <LocalShoppingHero location={cityData.name+", "+stateName} count={market.providers.length} scope={"Compare fiber, cable and additional home internet options. Service, speed and price vary by address."}/>
+  <LocalShoppingHero location={cityData.name+", "+stateName} count={market.providers.length+supplemental.length} scope={"Compare fiber, cable and additional home internet options. Service, speed and price vary by address."}/>
 
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl);">
     <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
@@ -117,7 +119,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
     <div class="stats-bar">
       <div class="stat-item">
         <div class="stat-value">{partners.length}</div>
-        <div class="stat-label">Wired partner options</div>
+        <div class="stat-label">Wired options</div>
       </div>
       <div class="stat-item">
         <div class="stat-value">{formatSpeed(maxSpd)}</div>
@@ -391,6 +393,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
       <h2 style="margin-bottom:var(--space-md);">Internet in {cityData.name}, {stateName}: What You Need to Know</h2>
       <p>{techHighlight} The provider table above reflects reports of service across {cityData.zipCodes.length} ZIP areas associated with {cityData.name}; it does not establish the share of homes served in the city or at your address.</p>
       <p>{zipCoverageSummary.filter(z=>z.providers.length>0).length} of the associated ZIP areas have positive partner service evidence. {zipCoverageSummary.filter(z=>z.providers.some(p=>p.fiber)).length} have reported fiber service and {zipCoverageSummary.filter(z=>z.providers.length>1).length} have reports from more than one partner. Overlapping reports do not establish that those providers serve the same homes.</p>
+      {advice.tips.length>0&&<div class="card" style="margin-top:var(--space-lg)"><h3>Choose internet for your home in {cityData.name}</h3>{advice.tips.map(tip=><p>{tip}</p>)}</div>}
       {localResearch.length>0&&<div class="card" style="margin-top:var(--space-lg);padding:var(--space-lg);">
         <h3>Local network differences worth checking</h3>
         {localResearch.map(f=><p><strong>ZIP {f.zip}:</strong> {f.detail}</p>)}
@@ -413,7 +416,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://internet-4-al
       <h3 style="margin-top:var(--space-lg);">Comparing Fiber, Cable and Other Internet Types in {cityData.name}</h3>
       <p><strong>Fiber:</strong> Uses optical connections and can support high download and upload rates. Compare actual equipment, availability and upload tiers. {fiberProviders.length?'Reported fiber partners: '+fiberProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Cable:</strong> Uses coaxial infrastructure and can provide fast downloads for streaming and home offices. Ask about upload speeds and network congestion. {cableProviders.length?'Reported cable partners: '+cableProviders.map(p=>p.name).join(', ')+'.':''}</p>
-      <p><strong>Other technologies:</strong> Fixed wireless, DSL or satellite may be options outside wired footprints. Our shopping list focuses on wired partners; research other technologies separately if wired service is unavailable.</p>
+      <p><strong>Other technologies:</strong> Explore the wireless and satellite plans listed above, or <a href="/wireless-internet/">compare equipment and service types</a> if you want an alternative to fiber or cable.</p>
       <h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
       <CoverageMap height="420px"/>
     </div>

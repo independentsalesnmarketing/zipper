@@ -39,4 +39,4 @@ Review the promotional period, ongoing rate, Wi-Fi equipment and installation. A
 
 Our Spectrum shopping program covers southern Ohio, including Cincinnati and Dayton service areas. Search your ZIP to compare local partner options. Source: [Spectrum plan offers](https://www.spectrum.com/internet/plans).
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

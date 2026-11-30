@@ -51,4 +51,4 @@ Check new-customer rules, AutoPay and paperless billing requirements, mobile bun
 
 Use the [bill analyzer](/bill-analyzer) and [deals page](/deals), select your preferred plan and request service for your actual address.
 
-[Search your ZIP](/check-availability) to compare local wired partner plans and request service. Advertised wired plan and offer research: November 23–27, 2026.
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

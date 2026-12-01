@@ -1,77 +1,52 @@
 ---
-title: "How to Set Up Internet When Moving to a New Home (2026)"
-description: "The complete 2026 checklist for getting internet at your new address — when to order, how to transfer, and how to avoid downtime on moving day."
+title: "Moving internet checklist for 2027: order, install and test"
+description: "Plan internet service before moving day and avoid unnecessary overlap or downtime."
 date: 2025-01-08
-updated: 2026-02-28
-author: "Jason Meyers, Senior Broadband Analyst"
+updated: 2026-11-30
+author: "Internet 4 ALL Team"
 category: "moving"
-tags: ["moving", "new home", "internet setup", "installation"]
+tags: ["moving","home internet","internet","setup","moving"]
 featured: false
 ---
 
-## Moving Internet Checklist
+Moving creates an opportunity to compare providers rather than automatically transferring an old plan. Start as soon as the new address and move date are known.
 
-Moving is stressful enough without losing internet access. Follow this timeline to ensure you're connected from day one at your new home.
+## Four weeks before moving, if possible
 
-## 4 Weeks Before Moving
+Search the new service ZIP and compare the wired providers. Confirm the unit number, building access and whether existing equipment can be reused. Ask your current provider about transfer terms and the new rate.
 
-### Check Availability at Your New Address
-Your current provider might not serve your new location. Enter your new ZIP code on our [availability checker](/check-availability) to see all options.
+## Compare available tiers
 
-### Compare Your Options
-Don't assume you should stick with your current provider. Moving is the perfect time to:
-- **Switch to fiber** if it's now available
-- **Get a better price** — new customer promotions are often cheaper
-- **Upgrade your speed** — you may need more bandwidth at your new home
+| Provider | Plan | Monthly advertised rate |
+|---|---|---:|
+| [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35.00 |
+| [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
+| [Frontier](/provider/frontier) | Fiber 500 | $44.99 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
+| [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
+| [Spectrum](/provider/spectrum) | Internet Premier 500 | $40.00 |
 
-## 2 Weeks Before Moving
+**T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
 
-### Schedule Installation
-Most providers need 1-2 weeks to schedule a technician visit. **Self-install kits** are faster (equipment shipped in 3-5 days). Call early to get your preferred time slot.
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
-### Cancel or Transfer Your Current Service
-- **If keeping the same provider**: Ask about a "service transfer" — they may just activate your new address on your existing account
-- **If switching providers**: Schedule your current service cancellation for 1-2 days AFTER your move-in date (overlap is cheap insurance against downtime)
+**AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
-### Return Equipment
-Most providers require you to return modems and routers. Get prepaid shipping labels or find a local drop-off location. Don't forget — unreturned equipment means fees ($100-300).
+**Spectrum:** Eligible new customers; typically a first-year promotional rate.
 
-## Moving Day
+## Two weeks before moving
 
-### Have a Backup Plan
-- Set up your phone as a mobile hotspot
-- Download any important files offline beforehand
-- Know the WiFi passwords at nearby coffee shops
+Request installation and ask whether a technician or self-install kit is appropriate. Confirm delivery address, access instructions and the name on the account. Keep both services active temporarily if that is necessary for remote work and affordable for your household.
 
-### Self-Install If Possible
-Self-install kits are usually free and take 15-30 minutes. You just plug in the modem, connect to your router, and activate online. No waiting for a technician.
+## On moving day
 
-## After Moving
+Keep network equipment, power adapters and Ethernet cables together. If a technician is scheduled, ensure someone authorized can provide access. Test a wired device first, then Wi-Fi in the rooms you use.
 
-### Test Your New Connection
-1. Run a [speed test](/speed-test) to verify you're getting advertised speeds
-2. Test different rooms to find WiFi dead spots
-3. Consider a mesh WiFi system for larger homes
+## After moving
 
-### Optimize Your Setup
-- Place your router centrally, elevated, away from walls
-- Use ethernet cables for desktop computers and gaming consoles
-- Update your WiFi password and network name
+Test download and upload rates, confirm calls and streaming work, and return any equipment from the old provider. Keep return receipts. Check the first and final bills for agreed rates and any overlapping charges.
 
-## Pro Tips
+Visit our [moving service guide](/movers) to compare plans and request installation.
 
-1. **Don't pay full price.** New customer deals save $20-50/mo. Even if staying with the same provider, ask to be treated as a new customer after moving.
-2. **Bundle carefully.** TV + internet bundles aren't always cheaper than separate services. Do the math.
-3. **Negotiate.** If a competitor offers a better deal, tell your preferred provider. They'll often match it to keep your business.
-
-## Need Help?
-
-Moving to a new area and not sure what's available? Use chat or Talk to Agent. We'll:
-- Check every provider at your new address
-- Find the best deals and promotional prices
-- Schedule installation for your move-in date
-- Handle all the paperwork
-
-Visit our [Movers page](/movers) or [compare providers](/check-availability) at your new address.
-
-**Related guides:** [How to Choose an Internet Provider](/blog/how-to-choose-internet-provider) · [Internet for Apartments](/blog/internet-for-apartments) · [Best Internet Deals](/blog/best-internet-deals)
+[Compare plans by ZIP](/check-availability) and select the plan that suits your household. Published plan research: November 23–27, 2026.

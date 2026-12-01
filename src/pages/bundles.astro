@@ -10,32 +10,11 @@ const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
 
 
-// Providers that offer bundle-eligible services
-const bundleProviders = getAllProviders()
-  .filter(p => p.types.some(t => ['cable', 'fiber'].includes(t)))
-  .sort((a, b) => {
-    if (a.isPartner && !b.isPartner) return -1;
-    if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
-  });
-
-const bundleDeals = [
-  { provider: 'Spectrum', bundle: 'Internet + TV', price: '$109.98/mo', savings: '$20/mo', speed: '300 Mbps', channels: '125+', features: ['Free modem', 'No contracts', 'DVR included'] },
-  { provider: 'Verizon 5G Home', bundle: 'Internet + Disney+ Bundle', price: '$84.99/mo', savings: '$20/mo', speed: '300 Mbps', channels: 'Disney+ Included', features: ['4-year price lock', 'Self-install', 'No data caps'] },
-  { provider: 'AT&T', bundle: 'Fiber + DirecTV Stream', price: '$104.99/mo', savings: '$25/mo', speed: '300 Mbps', channels: '75+', features: ['Symmetrical fiber', 'Streaming TV', 'No data caps'] },
-  { provider: 'Optimum', bundle: 'Internet + TV', price: '$89.99/mo', savings: '$30/mo', speed: '300 Mbps', channels: '220+', features: ['Smart WiFi 6', 'Free installation', 'Cloud DVR'] },
-  { provider: 'Frontier', bundle: 'Fiber + YouTube TV', price: '$114.98/mo', savings: '$15/mo', speed: '500 Mbps', channels: '100+', features: ['Symmetrical fiber', 'Streaming-based', 'No DVR needed'] },
-  { provider: 'Xfinity', bundle: 'Internet + TV', price: '$99.99/mo', savings: '$20/mo', speed: '200 Mbps', channels: '125+', features: ['X1 platform', 'Voice remote', 'Peacock included'] },
-];
-
-const faqs = [
-  { question: 'Are internet and TV bundles worth it?', answer: 'It depends. Bundles can save $10-30/mo compared to buying services separately from the same provider. However, internet + streaming services (Netflix, YouTube TV, Hulu Live) often costs less overall than a traditional cable bundle. For live sports fans, bundles may still offer the best value.' },
-  { question: 'What is the cheapest internet and TV bundle?', answer: `Current cheapest bundles start around $89.99/mo for 300 Mbps internet + 125+ channels. Optimum, Spectrum, and Frontier offer competitive bundle pricing. Sign up above and we'll find the best bundle deal at your address.` },
-  { question: 'Can I bundle internet with streaming TV?', answer: 'Yes! Many providers offer discounts when you add streaming services. AT&T includes HBO Max with some plans. Frontier partners with YouTube TV. Verizon 5G Home offers Disney+ bundles. These "streaming bundles" are often cheaper than traditional cable TV bundles.' },
-  { question: 'Should I cut the cord or get a bundle?', answer: 'For most people, cutting the cord saves money. Internet-only ($40-80/mo) + streaming services ($15-65/mo) typically costs $60-145/mo — often less than a $100-180/mo cable bundle. The exception: heavy live sports viewers may still benefit from traditional TV bundles.' },
-  { question: 'Do bundles require contracts?', answer: 'Not always. Spectrum bundles are contract-free. Verizon 5G Home has a 4-year price lock with no contract. However, some providers offer deeper discounts with 1-2 year agreements. Always ask about contract terms before signing up.' },
-  { question: 'Can I add TV later to my internet plan?', answer: 'Usually yes. Most providers let you add TV service to an existing internet plan. In fact, this can sometimes trigger bundle pricing retroactively. Sign up above and we can help you explore adding TV to your current internet plan.' },
-];
+import {nationalProviders} from '@lib/national-market.mjs';
+const markets=nationalProviders();
+const bundleProviders=getAllProviders().filter(p=>markets.find(m=>m.slug===p.slug)?.bundles.length);
+const bundleDeals=markets.flatMap(p=>p.bundles.map(b=>({provider:p.name,slug:p.slug,bundle:b.headline,price:formatPrice(p.startingPrice)+'/mo internet',conditions:b.conditions,speed:formatSpeed(Math.max(...p.offers.map(o=>o.downloadMbps)))})));
+const faqs=[{"question":"What bundle offers can I compare?","answer":"Compare published internet and mobile or other service promotions from the providers below. The individual offer conditions explain eligibility and discounts."},{"question":"How do I compare internet plans?","answer":"Search your ZIP, compare the advertised prices, speed tiers and promotion conditions, and select your preferred plan to get connected."},{"question":"How do I choose a speed?","answer":"Consider simultaneous streaming, video calls and downloads. Compare a plan that fits your household rather than paying for capacity you will not use."},{"question":"What is included in the price?","answer":"Review the offer conditions, discounts, equipment, installation and ongoing rate for the selected plan."},{"question":"How do I get connected?","answer":"Choose your preferred provider and plan and complete our service request. Our team can help arrange service at your address."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -47,21 +26,21 @@ const schemas = [
 ---
 <Base
   title={`Cable & Internet Bundle Plans — TV + Internet Deals (${year})`}
-  description="Find cable and internet bundle plans near you. TV and internet packages, cable TV deals, and bundle pricing from local providers — save $20+/mo when you bundle."
-  schema={schemas}
+  description="Compare published internet bundle offers, mobile discounts and provider conditions. Choose an internet plan and request service."
+  schema={schemas} marketProviders={markets}
 >
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
       <Breadcrumb items={[{ name: 'Internet & TV Bundles' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-blue" style="margin-bottom: var(--space-md);">Updated {month} {year}</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Cable & Internet <span class="gradient-text">Bundle Deals</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Save up to $30/mo by bundling internet and TV with the same cable or fiber provider. Compare {bundleDeals.length} top <strong>cable and internet plans</strong> from major providers.
+          Explore {bundleDeals.length} published bundle offers from our wired partner providers, including internet and mobile discounts. Compare the conditions before choosing.
           We'll help you decide if bundling or cord-cutting saves you more.
         </p>
         <a href="#get-connected" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
@@ -82,9 +61,9 @@ const schemas = [
                 <th>Provider</th>
                 <th>Bundle</th>
                 <th>Price</th>
-                <th>Savings</th>
+                <th>Offer conditions</th>
                 <th>Speed</th>
-                <th>Channels</th>
+                <th>Provider guide</th>
                 <th></th>
               </tr>
             </thead>
@@ -94,11 +73,11 @@ const schemas = [
                   <td style="font-weight:600;">{deal.provider}</td>
                   <td>{deal.bundle}</td>
                   <td style="font-weight:700;color:var(--brand-green);">{deal.price}</td>
-                  <td style="color:var(--brand-green);">Save {deal.savings}</td>
+                  <td style="color:var(--brand-green);">{deal.conditions}</td>
                   <td>{deal.speed}</td>
-                  <td>{deal.channels}</td>
+                  <td><a href={`/provider/${deal.slug}`}>Offer details</a></td>
                   <td>
-                    <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xs);padding:var(--space-xs) var(--space-sm);">Order</a>
+                    <a href="#get-connected" class="btn btn-cta" data-signup-provider={deal.slug} style="font-size:var(--text-xs);padding:var(--space-xs) var(--space-sm);">Get connected</a>
                   </td>
                 </tr>
               ))}
@@ -109,7 +88,7 @@ const schemas = [
 
       <!-- Bundle vs Cord Cutting -->
       <div class="card reveal" style="margin-bottom: var(--space-3xl); padding: var(--space-2xl);">
-        <h2 style="margin-bottom: var(--space-xl);">Bundle vs. Cord Cutting: Which Saves More?</h2>
+        <h2 style="margin-bottom: var(--space-xl);">Bundle vs. Cord Cutting: Illustrative Cost Comparison</h2>
         <div class="grid grid-2" style="gap: var(--space-2xl);">
           <div>
             <h3 style="color: var(--brand-blue); margin-bottom: var(--space-md);">Traditional Bundle</h3>
@@ -150,7 +129,7 @@ const schemas = [
                 <span>Total (with live TV)</span><span>$138/mo</span>
               </li>
             </ul>
-            <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">Without YouTube TV (no live sports): $65/mo — save $45/mo</p>
+            <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">Illustrative arithmetic only, not current provider or streaming service quotes. Compare your actual bills and available offers.</p>
           </div>
         </div>
         <div class="text-center mt-xl">

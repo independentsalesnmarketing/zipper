@@ -1,7 +1,7 @@
 {
   "name": "Internet 4 ALL",
   "short_name": "Internet 4 ALL",
-  "description": "Find every internet provider at your address — fiber, cable, 5G, and wireless plans.",
+  "description": "Compare home internet options reported near your ZIP, then check service at your address.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

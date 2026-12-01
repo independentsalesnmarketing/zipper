@@ -1,5 +1,8 @@
 ---
 import Base from '@layouts/Base.astro';
+import SupplementalShopping from '@components/SupplementalShopping.astro';
+import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
+const supplemental=supplementalOffers();
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import { getAllProviders, getPartnerProviders, getProvidersByType, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getTypeLabel } from '@lib/providers';
@@ -16,7 +19,7 @@ const wirelessProviders = allProviders
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   });
 const fiveGProviders = allProviders.filter(p => p.types.includes('5g'));
 const fixedWirelessProviders = allProviders.filter(p => p.types.includes('fixed-wireless'));
@@ -24,29 +27,29 @@ const satelliteProviders = allProviders.filter(p => p.types.includes('satellite'
 const mobileHotspotProviders = allProviders.filter(p => p.types.includes('5g') || p.types.includes('fixed-wireless'));
 
 const wirelessTypes = [
-  { name: '5G Home Internet', icon: '📱', desc: 'Uses 5G cellular towers to deliver home internet without wires. Speeds of 100–300+ Mbps in most areas, up to 1 Gbps with mmWave 5G. No installation needed — plug in and go.', providers: fiveGProviders, pros: ['No installation required', 'No contracts with most providers', 'Expanding rapidly'], cons: ['Speed varies by location', 'Performance depends on tower distance', 'May have deprioritization'] },
-  { name: 'Fixed Wireless', icon: '📶', desc: 'A radio antenna on your roof communicates with a nearby tower to deliver broadband without cables. Speeds of 25–1,000 Mbps. Popular in suburban and rural areas where cable and fiber aren\'t available.', providers: fixedWirelessProviders, pros: ['Available in underserved areas', 'Fast installation', 'Competitive speeds'], cons: ['Requires line-of-sight to tower', 'Weather can affect signal', 'May need outdoor equipment'] },
-  { name: 'Satellite Internet', icon: '🛰️', desc: 'Beams internet from satellites in orbit directly to a dish at your home. Available virtually anywhere in the continental US. LEO satellites (Starlink) offer dramatically better speeds and latency.', providers: satelliteProviders, pros: ['Available anywhere', 'No ground infrastructure needed', 'Starlink offers 50–200 Mbps'], cons: ['Higher latency than wired', 'Can be affected by weather', 'May have data limits'] },
+  { name: '5G Home Internet', icon: '📱', desc: 'Uses 5G cellular towers to deliver home internet without wires. A home gateway receives the cellular signal. Setup and available speeds depend on the product and address.', providers: fiveGProviders, pros: ['No installation required', 'No contracts with most providers', 'Expanding rapidly'], cons: ['Speed varies by location', 'Performance depends on tower distance', 'May have deprioritization'] },
+  { name: 'Fixed Wireless', icon: '📶', desc: 'A radio antenna on your roof communicates with a nearby tower to deliver broadband without cables. Compare the plan and equipment available at your address. Popular in suburban and rural areas where cable and fiber aren\'t available.', providers: fixedWirelessProviders, pros: ['Available in underserved areas', 'Fast installation', 'Competitive speeds'], cons: ['Requires line-of-sight to tower', 'Weather can affect signal', 'May need outdoor equipment'] },
+  { name: 'Satellite Internet', icon: '🛰️', desc: 'Beams internet from satellites in orbit directly to a dish at your home. Availability varies by service location. Starlink uses low-Earth-orbit satellites.', providers: satelliteProviders, pros: ['May serve remote areas', 'No ground infrastructure needed', 'Multiple residential plans'], cons: ['Higher latency than wired', 'Can be affected by weather', 'May have data limits'] },
 ];
 
 const comparisonData = [
-  { type: 'Fiber', wireless: false, speed: 'Up to 8 Gbps', latency: '1–5 ms', reliability: 'Excellent (5/5)', install: 'Professional required', contract: 'Often 1–2 years', best: 'Gamers, streamers, large households' },
-  { type: 'Cable', wireless: false, speed: 'Up to 1.2 Gbps', latency: '10–30 ms', reliability: 'Very Good (4/5)', install: 'Professional required', contract: 'Varies', best: 'Most households' },
-  { type: '5G Home', wireless: true, speed: 'Up to 1 Gbps', latency: '20–40 ms', reliability: 'Very Good (4/5)', install: 'Self-install (plug in)', contract: 'Usually none', best: 'Renters, no-contract seekers' },
-  { type: 'Fixed Wireless', wireless: true, speed: 'Up to 1 Gbps', latency: '15–50 ms', reliability: 'Good (3/5)', install: 'Antenna installation', contract: 'Varies', best: 'Rural & suburban areas' },
-  { type: 'Satellite', wireless: true, speed: 'Up to 200 Mbps', latency: '20–600 ms', reliability: 'Good (3/5)', install: 'Dish installation', contract: 'Usually none', best: 'Remote & rural areas' },
-  { type: 'DSL', wireless: false, speed: 'Up to 100 Mbps', latency: '25–50 ms', reliability: 'Good (3/5)', install: 'Professional/self', contract: 'Varies', best: 'Budget-conscious users' },
+  { type: 'Fiber', wireless: false, speed: 'Compare fiber tiers', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional required', contract: 'Varies by plan', best: 'Gamers, streamers, large households' },
+  { type: 'Cable', wireless: false, speed: 'Compare cable tiers', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional required', contract: 'Varies', best: 'Most households' },
+  { type: '5G Home', wireless: true, speed: 'Varies by plan and signal', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Self-install (plug in)', contract: 'Usually none', best: 'Renters, no-contract seekers' },
+  { type: 'Fixed Wireless', wireless: true, speed: 'Varies by plan and signal', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Antenna installation', contract: 'Varies', best: 'Rural & suburban areas' },
+  { type: 'Satellite', wireless: true, speed: 'Varies by plan and location', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Dish installation', contract: 'Usually none', best: 'Remote & rural areas' },
+  { type: 'DSL', wireless: false, speed: 'Varies by line', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional/self', contract: 'Varies', best: 'Budget-conscious users' },
 ];
 
 const faqs = [
   { question: 'What is wireless home internet?', answer: 'Wireless home internet delivers broadband without physical cables to your home. This includes 5G home internet (uses cellular towers), fixed wireless (uses radio towers), and satellite internet (uses orbiting satellites). These technologies are increasingly popular alternatives to traditional cable and fiber connections.' },
-  { question: 'Is wireless internet as fast as cable or fiber?', answer: '5G home internet can match cable speeds (100–1,000 Mbps) in many areas. Fixed wireless offers 25–1,000 Mbps. However, fiber still leads in raw speed (up to 8 Gbps) and latency. For most households, 5G and fixed wireless provide more than enough speed for streaming, gaming, and working from home.' },
-  { question: 'What is the best wireless internet provider?', answer: `T-Mobile 5G Home Internet is the most widely available wireless option, covering 300+ million people. Verizon 5G Home offers the fastest wireless speeds in select cities. For rural areas, Starlink satellite provides the best wireless option. Sign up above to check wireless availability at your address.` },
-  { question: 'Can I use wireless internet for gaming?', answer: '5G home internet has acceptable latency (20–40 ms) for most online games. Fixed wireless works for casual gaming. However, competitive gamers may prefer fiber (1–5 ms latency). Satellite internet has higher latency and is not recommended for real-time competitive gaming.' },
-  { question: 'Do I need a contract for wireless internet?', answer: 'Most wireless internet providers offer no-contract plans. T-Mobile 5G Home Internet, Verizon 5G Home, and Starlink all require no annual commitment. This makes wireless internet ideal if you want flexibility to switch or cancel without early termination fees.' },
-  { question: 'Is wireless internet good for working from home?', answer: `Yes! 5G and fixed wireless provide enough speed and reliability for video conferencing, cloud applications, and VPN connections. Speeds of 100+ Mbps are common. For reliable work-from-home internet, make sure you have good signal strength. Sign up above for a coverage check at your address.` },
+  { question: 'Is wireless internet as fast as cable or fiber?', answer: 'Wireless performance depends on the network, signal and plan. Compare typical speeds, upload rates and latency for your address with the wired plans you can order.' },
+  { question: 'What is the best wireless internet provider?', answer: `The best choice depends on your address, network capacity, equipment requirements and budget. Compare T-Mobile Home Internet, AT&T Internet Air and Starlink where available.` },
+  { question: 'Can I use wireless internet for gaming?', answer: 'For gaming, compare latency, packet loss and stability during busy hours. Fiber may be a good choice for frequent online gaming; test wireless or satellite at your home before switching.' },
+  { question: 'Do I need a contract for wireless internet?', answer: 'T-Mobile Home Internet and AT&T Internet Air advertise no annual contract. Check current Starlink service and hardware terms directly. Promotional conditions and equipment obligations can vary.' },
+  { question: 'Is wireless internet good for working from home?', answer: `Wireless can work well for remote work. Check upload performance, signal strength and connection stability during your usual working hours, including any VPN requirements.` },
   { question: 'What is the difference between 5G home internet and mobile hotspot?', answer: '5G home internet uses a dedicated indoor gateway plugged into a wall outlet — it\'s designed for whole-home coverage with unlimited data. Mobile hotspots use a portable device with limited data. Home 5G offers much faster speeds and is meant to replace wired broadband.' },
-  { question: 'Can I get wireless internet in a rural area?', answer: `Yes! Fixed wireless providers serve many rural and suburban areas. Starlink satellite covers virtually every US address. T-Mobile 5G Home is rapidly expanding to rural communities. Sign up above to find the best wireless option for your rural address.` },
+  { question: 'Can I get wireless internet in a rural area?', answer: `Fixed wireless and satellite may be useful in rural areas. Check your exact address and equipment requirements before choosing a plan.` },
 ];
 
 const schemas = [
@@ -59,24 +62,25 @@ const schemas = [
 ---
 <Base
   title="Wireless Home Internet — 5G & Fixed Wireless (2026)"
-  description="Compare wireless home internet: 5G from Verizon ($50/mo) and AT&T Air, plus fixed wireless options. No cable required — plans from $25/mo up to 1 Gbps."
+  description="Compare T-Mobile Home Internet, AT&T Internet Air and Starlink home internet. Check published plans and availability at your address."
   schema={schemas}
+  supplementalProviders={supplemental}
 >
-  <StickyCallBar text="Get wireless internet today — no installation needed" />
+  <StickyCallBar text="Check wireless internet availability" />
 
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
       <Breadcrumb items={[{ name: 'Wireless Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-blue" style="margin-bottom: var(--space-md);">Updated {month} {year}</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
-          Best <span class="gradient-text">Wireless Internet</span> Providers
+          Compare <span class="gradient-text">Wireless Internet</span> Plans
         </h1>
         <p class="hero-subtitle" style="max-width: 720px; margin-inline: auto;">
-          No cables, no drilling, no waiting. Compare {wirelessProviders.length} wireless internet providers offering
-          5G home internet, fixed wireless, and satellite — with speeds up to 1 Gbps. Many plans start under $50/mo with no contract.
+          Learn how wireless internet works and compare it with wired internet for your home. Explore
+          5G home internet, fixed wireless and satellite. Availability, equipment and rates vary by address.
         </p>
         <div style="margin-top: var(--space-xl);">
               <a href="#get-connected" class="btn btn-cta btn-lg">Check Wireless Coverage</a>
@@ -84,6 +88,7 @@ const schemas = [
         </div>
       </div>
 
+      <SupplementalShopping options={supplemental}/>
       <!-- Wireless Types -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 class="text-center" style="margin-bottom: var(--space-xl);">Types of Wireless Internet</h2>
@@ -133,7 +138,7 @@ const schemas = [
                 <th>Wireless Types</th>
                 <th>Max Speed</th>
                 <th>Starting Price</th>
-                <th>Rating</th>
+                <th>Reported ZIP areas</th>
                 <th></th>
               </tr>
             </thead>
@@ -148,7 +153,7 @@ const schemas = [
                   <td>{p.types.filter(t => ['5g', 'fixed-wireless', 'satellite'].includes(t)).map(t => getTypeLabel(t)).join(', ')}</td>
                   <td>{formatSpeed(getMaxSpeed(p))}</td>
                   <td style="color: var(--brand-green); font-weight: 700;">{formatPrice(getMinPrice(p))}/mo</td>
-                  <td>{p.rating.toFixed(1)}/5</td>
+                  <td>{p.zipCount?.toLocaleString()}</td>
                   <td><a href="#get-connected" class="btn btn-cta btn-sm">Get Plan</a></td>
                 </tr>
               ))}
@@ -196,7 +201,7 @@ const schemas = [
         <div class="card" style="padding: var(--space-2xl); text-align: center; background: linear-gradient(135deg, rgba(0,82,255,0.08), rgba(0,213,132,0.08)); border: 1px solid var(--brand-blue);">
           <h2 style="margin-bottom: var(--space-sm);">Want to Go Wireless?</h2>
           <p style="color: var(--text-secondary); margin-bottom: var(--space-lg); max-width: 550px; margin-inline: auto;">
-            Our wireless internet experts will check 5G, fixed wireless, and satellite coverage at your exact address — and find the fastest, cheapest option.
+            Our team can help you check T-Mobile Home Internet and AT&T Internet Air, and compare Starlink alongside wired options in your ZIP.
           </p>
           <a href="#get-connected" class="btn btn-cta btn-lg">Get a Free Wireless Check</a>
         </div>
@@ -213,7 +218,7 @@ const schemas = [
               <li><strong>Rural residents</strong> — Where cable and fiber aren't available</li>
               <li><strong>Contract-averse</strong> — Most wireless plans have no annual commitment</li>
               <li><strong>Quick setup needed</strong> — 5G home internet: plug in and go in minutes</li>
-              <li><strong>Budget-conscious</strong> — Plans starting at $25/mo with T-Mobile</li>
+              <li><strong>Budget-conscious</strong> — Compare advertised rates, eligible discounts and total equipment costs</li>
               <li><strong>Temporary housing</strong> — Month-to-month with no cancellation fees</li>
             </ul>
           </div>

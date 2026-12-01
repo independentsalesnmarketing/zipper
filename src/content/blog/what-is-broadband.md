@@ -1,122 +1,51 @@
 ---
-title: "What Is Broadband Internet? Types, Speeds & How to Get It"
-description: "Learn what broadband internet is, the different types available, minimum speed requirements, and how to get the best broadband connection for your home."
+title: "What is broadband internet? 2027 guide to connections and speeds"
+description: "Learn how broadband differs from Wi-Fi and compare fiber, cable and other technologies."
 date: 2026-02-25
-updated: 2026-03-01
-author: "Jason Meyers, Senior Broadband Analyst"
+updated: 2026-11-30
+author: "Internet 4 ALL Team"
 category: "technology"
-tags: ["broadband", "internet types", "broadband speeds", "internet basics"]
+tags: ["technology","home internet","what","broadband"]
+featured: false
 ---
 
-## What Is Broadband Internet?
+Broadband is a high-capacity internet connection between your home and the wider network. Wi-Fi is the wireless connection between your devices and your router; it is not the same as the internet service itself.
 
-Broadband is **high-speed internet** that's always on — no dialing in, no waiting for a connection. The FCC defines broadband as a minimum of **100 Mbps download / 20 Mbps upload** (updated in 2024 from the previous 25/3 Mbps threshold).
+## Broadband technologies
 
-In practical terms, broadband is any internet connection fast enough to handle modern activities: streaming video, video calls, web browsing, and downloading files without painful waiting.
+| Type | How it reaches a home | What to compare |
+|---|---|---|
+| Fiber | Optical fiber | Download/upload tier, equipment |
+| Cable | Coaxial infrastructure | Download/upload tier, network load |
+| DSL | Telephone copper lines | Line quality, distance |
+| Fixed wireless | Radio or cellular signal | Signal, capacity and equipment |
+| Satellite | Satellite link | Sky view, latency and data terms |
 
-## Types of Broadband Internet
+## Understand speed measurements
 
-### Fiber Optic
-| Feature | Details |
-|---------|---------|
-| Speed | 300 – 5,000 Mbps |
-| Upload | Symmetrical (matches download) |
-| Latency | 3-12ms |
-| Best For | Everything — it's the gold standard |
+Mbps measures data transferred per second. A higher number can reduce large file transfer time, but actual performance depends on equipment, servers and network conditions. Upload speed affects video calls and backups; latency affects responsiveness. A single speed test is a snapshot, not a guarantee.
 
-Fiber transmits data as light pulses through glass strands. It's the fastest, most reliable, and lowest-latency technology available. The only downside: availability. Fiber reaches roughly 50% of U.S. households, concentrated in urban and suburban areas.
+## Compare example broadband plans
 
-**Fiber providers**: AT&T Fiber, Frontier Fiber, EarthLink, Optimum, Brightspeed, AltaFiber
+| Provider | Plan | Advertised monthly rate |
+|---|---|---:|
+| [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
+| [Frontier](/provider/frontier) | Fiber 500 | $44.99 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
+| [Spectrum](/provider/spectrum) | Internet Advantage 100 | $30.00 |
+| [Spectrum](/provider/spectrum) | Internet Premier 500 | $40.00 |
 
-### Cable
-| Feature | Details |
-|---------|---------|
-| Speed | 100 – 1,200 Mbps |
-| Upload | 5-35 Mbps (asymmetric) |
-| Latency | 10-30ms |
-| Best For | Households without fiber access |
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
-Cable internet uses the same coaxial cables as cable TV. It's widely available and offers good download speeds, but upload speeds are limited. Speeds can slow during peak hours because bandwidth is shared among neighborhood users.
+**AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
-**Cable providers**: Spectrum, Optimum (cable tier), Cox, Mediacom
+**Spectrum:** Eligible new customers; typically a first-year promotional rate.
 
-### Fixed Wireless / 5G
-| Feature | Details |
-|---------|---------|
-| Speed | 25 – 300 Mbps |
-| Upload | 5-25 Mbps |
-| Latency | 25-60ms |
-| Best For | No-cable/no-fiber areas, renters |
+## Choose a suitable connection
 
-Fixed wireless uses cell towers to deliver internet without wires. The biggest benefit: no physical installation required. Plug in a gateway and connect. Speeds vary based on tower proximity and congestion.
+Count simultaneous household activities. Test your current connection by Ethernet to distinguish a Wi-Fi issue from an internet service problem. Compare address availability, equipment, regular price and the installation schedule before choosing a provider.
 
-**Fixed wireless providers**: Verizon 5G Home Internet, AT&T Air, T-Mobile Home Internet, EarthLink
+See our [fiber versus cable guide](/blog/fiber-vs-cable-internet) and [speed test](/speed-test).
 
-### DSL
-| Feature | Details |
-|---------|---------|
-| Speed | 5 – 100 Mbps |
-| Upload | 1-10 Mbps |
-| Latency | 15-40ms |
-| Best For | Only when nothing else is available |
-
-DSL uses copper telephone lines to deliver internet. It's the oldest broadband technology still in use and is being phased out by most providers in favor of fiber. Speed depends heavily on your distance from the provider's equipment.
-
-**DSL providers**: AT&T, Kinetic, Frontier (legacy), Brightspeed (legacy)
-
-### Satellite
-| Feature | Details |
-|---------|---------|
-| Speed | 25 – 200 Mbps |
-| Upload | 3-20 Mbps |
-| Latency | 25-60ms (LEO) or 600ms+ (geostationary) |
-| Best For | Remote areas with no other option |
-
-Satellite internet reaches virtually everywhere with sky access. Starlink (low-earth-orbit) has dramatically improved satellite speeds and latency. Traditional satellite (HughesNet, Viasat) has high latency that limits usability.
-
-## How Much Speed Is "Broadband"?
-
-The FCC's definition has evolved:
-
-| Year | Download Minimum | Upload Minimum |
-|------|-----------------|---------------|
-| 2010 | 4 Mbps | 1 Mbps |
-| 2015 | 25 Mbps | 3 Mbps |
-| 2024 | 100 Mbps | 20 Mbps |
-
-The 2024 update to 100/20 Mbps reflects modern reality: streaming, video conferencing, cloud computing, and smart homes require more bandwidth than a decade ago.
-
-## What Speed Do You Need?
-
-| Household Activity | Recommended Speed |
-|-------------------|-------------------|
-| Email, browsing, social media | 50 Mbps |
-| HD streaming (1-2 devices) | 100 Mbps |
-| Work from home + streaming | 200-300 Mbps |
-| Family of 4+ with gaming, 4K | 300-500 Mbps |
-| Smart home + content creation | 500+ Mbps |
-
-**Rule of thumb**: 50 Mbps per person in your household covers typical usage. A family of 4 does well with 200-300 Mbps. Going above 500 Mbps rarely produces noticeable improvement for residential use.
-
-## Broadband Availability in America
-
-As of 2026:
-- **~95% of U.S. households** have access to broadband (100 Mbps+) from at least one provider
-- **~50% have access to fiber** — the fastest broadband technology
-- **~15% have access to 3+ competing providers** — where prices are most competitive
-- **~5% still lack any broadband option** — primarily rural and remote areas
-
-The federal **BEAD Program** is investing $42.45 billion to close the remaining gaps, with a focus on fiber deployment to underserved communities.
-
-## How to Get Broadband at Your Home
-
-1. **Check availability** — Use our [availability checker](/check-availability) to see what's available at your specific address
-2. **Compare options** — Look at speed, price, contract terms, and data caps
-3. **Choose the best technology** — Fiber > Cable > Fixed Wireless > DSL > Satellite (in general)
-4. **Schedule installation** — Or self-install if the provider supports it
-
-Not sure what's available near you? [Browse providers by location](/check-availability) or enter your ZIP code to get started.
-
-**Related guides:** [Fiber Internet Availability](/blog/fiber-internet-availability) · [How Much Internet Speed Do You Need?](/blog/how-much-internet-speed-do-you-need) · [How to Choose an Internet Provider](/blog/how-to-choose-internet-provider)
-
-**Related guides:** [Fiber Internet Availability](/blog/fiber-internet-availability) · [How Much Internet Speed Do You Need?](/blog/how-much-internet-speed-do-you-need) · [How to Choose an Internet Provider](/blog/how-to-choose-internet-provider)
+[Search your ZIP](/check-availability) to compare local home internet plans and choose your next connection. Advertised wired plan and offer research: November 23–27, 2026.

@@ -1,0 +1,10 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {publicationSummary,listSeoDispositions,listLegacySeoDispositions,listProposedRedirects,listUnresolvedPositivePaths} from '../src/lib/seo-publication.mjs';
+const dest=process.argv[2]||'seo-review';mkdirSync(dest,{recursive:true});
+const json=(name,body)=>writeFileSync(join(dest,name),JSON.stringify(body,null,2)+'\n');
+json('publication-summary.json',publicationSummary());
+for(const [name,rows] of [['route-publication-ledger',listSeoDispositions()],['legacy-url-ledger',listLegacySeoDispositions()]])writeFileSync(join(dest,name+'.json.gz'),gzipSync(JSON.stringify(rows),{level:9}));
+json('proposed-exact-redirects.json',listProposedRedirects());json('historical-positive-unresolved.json',listUnresolvedPositivePaths());
+console.log(JSON.stringify(publicationSummary()));

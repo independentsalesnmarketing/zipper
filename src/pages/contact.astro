@@ -5,14 +5,14 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const faqs = [
-  { question: 'How can I get help choosing an internet provider?', answer: 'Use our AI chat assistant available 24/7, take our internet quiz, or submit the contact form below. We provide free, personalized recommendations.' },
-  { question: 'How quickly will I get a response?', answer: 'Our AI chat assistant responds instantly, 24/7. Contact form submissions are reviewed and responded to within one business day.' },
-  { question: 'Does contacting you cost anything?', answer: 'No. All of our services — chat, recommendations, and support — are completely free. We never charge consumers.' },
+  { question: 'How can I get help choosing an internet provider?', answer: 'Compare plans by ZIP, take our internet quiz, or submit the contact form below for free help choosing a plan.' },
+  { question: 'How quickly will I get a response?', answer: 'Submit the contact form and our team will review your request. Response times may vary.' },
+  { question: 'Does contacting you cost anything?', answer: 'No. Our internet comparison assistance and support are free.' },
 ];
 ---
 <Base
   title="Contact Internet4All — Get Help Finding Internet"
-  description="Need help comparing internet providers or finding the right plan? Contact Internet4All. We compare 25+ ISPs and can match you with the best option for your address and budget."
+  description="Need help comparing internet providers or finding the right plan? Contact Internet4All. Compare our wired internet partners and get help choosing a plan for your address and budget."
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://internet-4-all.com' }, { name: 'Contact Us', url: 'https://internet-4-all.com/contact' }]), generateFAQSchema(faqs)]}
 >
   <section class="section" style="padding-top:var(--space-xl);">
@@ -28,7 +28,7 @@ const faqs = [
         <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xl);">
           Get Connected
         </a>
-        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Available 24/7</p>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Submit a request anytime</p>
       </div>
 
       <!-- Contact Options -->
@@ -83,7 +83,7 @@ const faqs = [
 
       <!-- Contact Form Disclaimer -->
       <p class="reveal" style="font-size:var(--text-xs);color:var(--text-muted);line-height:1.7;margin-top:var(--space-md);">
-        By submitting this form, I authorize Internet 4 ALL and its network of licensed service partners to contact me via email, SMS/text, phone call, and in-app messaging regarding internet service availability, pricing, and offers at the address provided. I understand that: (1) submitting this form does not guarantee service availability or activation; (2) Internet 4 ALL is an independent referral service, not a direct provider; (3) final service terms are subject to provider approval and address serviceability. I may opt out at any time by emailing <a href="mailto:privacy@internet-4-all.com">privacy@internet-4-all.com</a>. By submitting, I confirm I am 18 or older and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+        By submitting this form, I authorize Internet 4 ALL and its network of service partners to contact me via email, SMS/text, phone call, and in-app messaging regarding internet service availability, pricing, and offers at the address provided. I understand that: (1) submitting this form does not guarantee service availability or activation; (2) Internet 4 ALL is an independent referral service, not a direct provider; (3) final service terms are subject to provider approval and address serviceability. I may opt out at any time by emailing <a href="mailto:privacy@internet-4-all.com">privacy@internet-4-all.com</a>. By submitting, I confirm I am 18 or older and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
       </p>
 
       <!-- FAQ -->
@@ -114,7 +114,7 @@ const faqs = [
 
       try {
         const { submitLead } = await import('@lib/client/submit-lead');
-        const ok = await submitLead({
+        const receipt = await submitLead({
           form_type: 'contact',
           first_name: name,
           email,
@@ -122,11 +122,13 @@ const faqs = [
           message,
           page_url: window.location.href,
         });
-        if (!ok) {
+        if (receipt.status === 'not_sent') {
           if (btn) { btn.disabled = false; btn.textContent = origText; }
           alert('Something went wrong. Please try again.');
           return;
         }
+        const result = document.getElementById('form-success')!;
+        if(receipt.status!=='acknowledged')result.textContent='We attempted to send your message but cannot confirm receipt yet. Please contact our team before sending it again.';
         document.getElementById('contact-form')!.style.display = 'none';
         document.getElementById('form-success')!.style.display = 'block';
       } catch {

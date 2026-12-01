@@ -20,19 +20,21 @@ export function formatNumber(num: number): string {
   return num.toLocaleString('en-US');
 }
 
+// Normalize first-party page URLs without importing server-only market data into browser helpers.
+function canonicalSchemaPage(value: string) {
+  const u=new URL(value,'https://internet-4-all.com');
+  if(u.origin==='https://internet-4-all.com'&&!u.search&&!u.hash&&!/\.[a-z0-9]+$/i.test(u.pathname))u.pathname=u.pathname.replace(/\/+$/,'')+'/';
+  return u.href;
+}
+
 // Simple schema.org JSON-LD generators
 export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Internet 4 ALL',
-    url: 'https://internet-4-all.com',
-    description: 'Find the best internet providers in your area. Compare plans, prices, and speeds.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://internet-4-all.com/providers?zip={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
+    url: 'https://internet-4-all.com/',
+    description: 'Compare wired internet partner plans, advertised prices and service areas.',
   };
 }
 
@@ -44,7 +46,7 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      item: item.url,
+      item: canonicalSchemaPage(item.url),
     })),
   };
 }
@@ -56,8 +58,7 @@ export function generateFAQSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    datePublished: datePublished ?? new Date().toISOString().split('T')[0],
-    dateModified: new Date().toISOString().split('T')[0],
+    ...(datePublished ? { datePublished } : {}),
     mainEntity: faqs.map(faq => ({
       '@type': 'Question',
       name: faq.question,
@@ -76,7 +77,7 @@ export function generateOrganizationSchema() {
     name: 'Internet 4 ALL',
     url: 'https://internet-4-all.com',
     logo: 'https://internet-4-all.com/logo.svg',
-    description: 'Find the best internet providers in your area. Compare plans, prices, and speeds from every major provider.',
+    description: 'Compare wired internet plans and service areas from participating providers.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
@@ -221,11 +222,11 @@ export function generateArticleSchema(opts: {
     '@type': 'Article',
     headline: opts.title,
     description: opts.description,
-    url: opts.url,
+    url: canonicalSchemaPage(opts.url),
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: opts.authorName,
       ...(opts.authorUrl && { url: opts.authorUrl }),
     },

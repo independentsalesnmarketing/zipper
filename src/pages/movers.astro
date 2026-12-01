@@ -7,19 +7,11 @@ import { getPartnerProviders, formatSpeed, formatPrice, renderStars } from '@lib
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 const partners = getPartnerProviders().slice(0, 6);
-const faqs = [
-  { q: 'How far in advance should I set up internet before moving?', a: 'We recommend scheduling your new internet install 2-3 weeks before your move date. This ensures a technician can come on or near move-in day so you\'re never without service.' },
-  { q: 'Can I transfer my current internet to my new address?', a: 'Many providers allow you to transfer internet service to your new address. However, your current provider may not serve your new area. Sign up above and we\'ll check availability at your new address and help you transfer or find a better option.' },
-  { q: 'What if my current provider doesn\'t serve my new address?', a: 'No worries — that\'s exactly what we\'re here for! Enter your new ZIP code above and we\'ll show you every provider available at your new home, with exclusive deals for new customers. New customers almost always get the best pricing.' },
-  { q: 'Do I need to cancel my old service myself?', a: 'Yes. Contact your current provider to cancel once your new service is active. Return any equipment to avoid charges. We recommend keeping old service active until your new connection is confirmed working.' },
-  { q: 'Are there special deals for people who just moved?', a: 'Absolutely! New customers almost always get the best promotional pricing. Many of our partner providers offer exclusive move-in deals with discounted rates for 12-24 months. Sign up above to hear about current offers.' },
-  { q: 'Will a new provider pay my ETF if I\'m stuck in a contract?', a: 'Some providers run contract buyout programs that cover up to $500 of your early termination fee when you switch. Sign up above and we\'ll check which providers at your new address are currently running buyout promotions.' },
-  { q: 'How quickly can I get internet set up at my new address?', a: '5G home internet (T-Mobile, Verizon) ships directly to your new address and can be activated same-day or next-day. Cable self-install kits arrive in 2-3 days. Professional installation for fiber or cable is typically 3-5 business days. Sign up as soon as your move date is confirmed.' },
-];
+const faqs=[{"q":"How can I avoid downtime?","a":"Arrange new service, test it and then cancel the old connection."},{"q":"How do I compare prices?","a":"Compare the introductory rate, ongoing rate and equipment or installation charges."},{"q":"Can I transfer my current plan?","a":"Ask about service eligibility, promotion terms and equipment at your new address."},{"q":"When should I schedule installation?","a":"Request installation as soon as your move or switch date is known."}];
 ---
 <Base
-  title="Internet for New Home — Same-Day Setup Options (2026)"
-  description="Moving? Find internet providers at your new address — 5G connects same day, no technician. Compare plans available now and set up service before move-in day."
+  title="Internet for Your New Home — Moving and Installation Guide"
+  description="Moving? Compare wired internet plans near your new ZIP, confirm availability and arrange installation before moving day."
   schema={[
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://internet-4-all.com' },
@@ -34,7 +26,7 @@ const faqs = [
       <Breadcrumb items={[{ name: 'Moving' }]} />
       <div class="badge reveal" style="margin-bottom:var(--space-md);">Moving Made Easy</div>
       <h1 class="reveal">Moving? Get Internet <span class="gradient-text">Ready at Your New Address</span></h1>
-      <p class="hero-subtitle reveal">Don't spend your first night without WiFi. We'll find the best provider at your new address — with exclusive move-in deals, same-week installation, and help covering early termination fees.</p>
+      <p class="hero-subtitle reveal">Arrange internet before moving day. Compare plans near your new ZIP, choose your provider and request installation.</p>
       <div class="flex justify-center reveal" style="margin-top:var(--space-xl);">
         <SearchBar placeholder="Enter new ZIP code" size="large" />
       </div>
@@ -46,8 +38,8 @@ const faqs = [
     <div class="container">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-xl);flex-wrap:wrap;">
         <div style="flex:1;">
-          <h3 style="margin-bottom:var(--space-xs);color:var(--brand-green);">Stuck in a Contract? Some Providers Will Pay Your ETF</h3>
-          <p style="color:var(--text-secondary);margin:0;">Spectrum and other providers run contract buyout programs that cover up to <strong>$500 of your early termination fee</strong> when you switch to them. Don't let a contract trap you at your old address — use chat or Talk to Agent to check which providers at your new address are running buyout promos right now.</p>
+          <h3 style="margin-bottom:var(--space-xs);color:var(--brand-green);">Moving While Under Contract?</h3>
+          <p style="color:var(--text-secondary);margin:0;">Ask your current provider about early termination fees and your new provider about any eligible switching offers. Confirm the terms before canceling your existing connection.</p>
         </div>
         <a href="/switch" class="btn btn-primary" style="flex-shrink:0;white-space:nowrap;">Check ETF Buyout Options →</a>
       </div>
@@ -86,7 +78,7 @@ const faqs = [
       <p class="text-center reveal" style="max-width:560px;margin:var(--space-sm) auto var(--space-xl);">New customers get the best prices. Here are top deals from our partner providers.</p>
       <div class="grid grid-2">
         {partners.map((p, i) => {
-          const best = p.plans[0];
+          const best=p.plans.find(o=>o.promoPrice===p.startingPrice)||p.plans[0];
           return (
             <div class={`card reveal`} style={`transition-delay:${i * 80}ms;`}>
               <div class="flex items-center" style="gap:var(--space-md);margin-bottom:var(--space-md);">

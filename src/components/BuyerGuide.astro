@@ -1,0 +1,16 @@
+---
+import Breadcrumb from '@components/Breadcrumb.astro';
+import SearchBar from '@components/SearchBar.astro';
+import StickyCallBar from '@components/StickyCallBar.astro';
+interface Props { guide:{title:string;intro:string;tips:string[];links:{path:string;label:string}[]}; parent?:{name:string;url:string}; }
+const {guide,parent}=Astro.props;
+---
+<section class="hero" style="padding-bottom:var(--space-xl)"><div class="container text-center">
+<Breadcrumb items={[...(parent?[parent]:[]),{name:guide.title}]}/>
+<h1 class="reveal">{guide.title}</h1><p class="hero-subtitle reveal" style="max-width:700px;margin-inline:auto">{guide.intro}</p>
+<div style="max-width:600px;margin:var(--space-lg) auto"><SearchBar placeholder="Enter ZIP or city"/></div>
+</div></section>
+<section class="section"><div class="container"><h2>What to look for</h2><div class="grid grid-3" style="margin:var(--space-lg) 0">{guide.tips.map((tip,i)=><div class="card" style="padding:var(--space-lg)"><span class="badge">{i+1}</span><p style="margin-top:var(--space-md)">{tip}</p></div>)}</div>
+<h2>Explore your options</h2><div class="grid grid-3" style="margin:var(--space-lg) 0">{guide.links.map(l=><a class="card" style="padding:var(--space-lg)" href={l.path}>{l.label} →</a>)}</div>
+<a class="btn btn-primary" href="/check-availability/">Compare plans near you</a></div></section>
+<StickyCallBar text="Shop internet for your home"/>

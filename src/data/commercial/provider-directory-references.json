@@ -1,0 +1,971 @@
+[
+  {
+    "name": "Aeneas Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 59.95,
+    "scope": "Ripley Power fiber partner; Halls, Gates and Curve TN",
+    "date": "2026-11-25",
+    "url": "https://www.ripleypower.com/fiber/index.php"
+  },
+  {
+    "name": "ALLO Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 74,
+    "scope": "Standard tariff: listed Nebraska cities and Brush, Breckenridge, Fort Morgan CO",
+    "date": "2026-11-25",
+    "url": "https://www.allocommunications.com/broadband-labels/"
+  },
+  {
+    "name": "altafiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 76.31,
+    "scope": "Eligible Fioptics 1G/600 plan addresses",
+    "date": "2026-11-25",
+    "url": "https://www.altafiber.com/label?id=F00124864379DI01NOVIY5IAFR"
+  },
+  {
+    "name": "Antietam Broadband",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 70,
+    "scope": "Washington County MD",
+    "date": "2026-11-25",
+    "url": "https://www.antietambroadband.com/wc-internet"
+  },
+  {
+    "name": "Armstrong",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 34.95,
+    "scope": "Eligible cable/fiber markets",
+    "date": "2026-11-25",
+    "url": "https://www.allconnect.com/providers/armstrong"
+  },
+  {
+    "name": "Arvig MultiWav",
+    "types": [
+      "fiber"
+    ],
+    "price": 45,
+    "scope": "Eligible MultiWav apartment properties in Minnesota",
+    "date": "2026-11-25",
+    "url": "https://multiwav.arvig.com/pricing/"
+  },
+  {
+    "name": "Astound Broadband",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 30,
+    "scope": "Chicago IL",
+    "date": "2026-11-25",
+    "url": "https://www.astound.com/chicago/internet/"
+  },
+  {
+    "name": "Beehive Broadband",
+    "types": [
+      "fiber"
+    ],
+    "price": 68.95,
+    "scope": "UTOPIA open-access network, eligible Utah locations only",
+    "date": "2026-11-25",
+    "url": "https://www.utopiafiber.com/wp-content/uploads/2026/10/New-ISP-Comparison-Sheet_October2026.pdf"
+  },
+  {
+    "name": "Blue Ridge Cable",
+    "types": [
+      "cable"
+    ],
+    "price": 44.95,
+    "scope": "Eligible Blue Ridge cable territories",
+    "date": "2026-11-25",
+    "url": "https://www.brctv.com/internet"
+  },
+  {
+    "name": "Bluepeak",
+    "types": [
+      "fiber"
+    ],
+    "price": 25,
+    "scope": "Eligible fiber expansion locations",
+    "date": "2026-11-25",
+    "url": "https://mybluepeak.com/fiberexpansion/"
+  },
+  {
+    "name": "Breezeline",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 20,
+    "scope": "Cleveland, OH",
+    "date": "2026-11-25",
+    "url": "https://www.breezeline.com/locations/ohio/cleveland"
+  },
+  {
+    "name": "Buckeye Broadband",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.99,
+    "scope": "Qualifying switch-and-save markets",
+    "date": "2026-11-25",
+    "url": "https://www.buckeyebroadband.com/switchandsave"
+  },
+  {
+    "name": "Burlington Telecom",
+    "types": [
+      "fiber"
+    ],
+    "price": 90,
+    "scope": "Burlington VT",
+    "date": "2026-11-25",
+    "url": "https://www.burlingtontelecom.com/internet/"
+  },
+  {
+    "name": "C Spire",
+    "types": [
+      "fiber"
+    ],
+    "price": 39,
+    "scope": "Eligible fiberhoods, 5-year price guarantee",
+    "date": "2026-11-25",
+    "url": "https://www.cspire.com/home-services/"
+  },
+  {
+    "name": "Cablelynx",
+    "types": [
+      "cable"
+    ],
+    "price": 35,
+    "scope": "Pine Bluff AR example",
+    "date": "2026-11-25",
+    "url": "https://www.cablelynx.com/pine-bluff-residential-broadband"
+  },
+  {
+    "name": "CarolinaConnect",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Participating SC electric cooperatives",
+    "date": "2026-11-25",
+    "url": "https://carolinaconnect.com/residential/"
+  },
+  {
+    "name": "Clearwave Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 34.99,
+    "scope": "Select new residential service locations",
+    "date": "2026-11-25",
+    "url": "https://www.clearwavefiber.com/residential/"
+  },
+  {
+    "name": "Comporium",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 39.94,
+    "scope": "Eligible SC/NC markets; home page offer",
+    "date": "2026-11-25",
+    "url": "https://www.comporium.com/"
+  },
+  {
+    "name": "Conexon Connect",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.95,
+    "scope": "Mountain View Electric Association CO",
+    "date": "2026-11-25",
+    "url": "https://conexonconnect.com/mvea/"
+  },
+  {
+    "name": "Connect2First",
+    "types": [
+      "fiber"
+    ],
+    "price": 59.99,
+    "scope": "Eligible Arkansas residential addresses",
+    "date": "2026-11-25",
+    "url": "https://www.connect2first.net/rate-plans_category/residential/"
+  },
+  {
+    "name": "Conxxus",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 55,
+    "scope": "Published Conxxus comparison plans",
+    "date": "2026-11-25",
+    "url": "https://www.inmyarea.com/provider/conxxus"
+  },
+  {
+    "name": "Cumberland Connect",
+    "types": [
+      "fiber"
+    ],
+    "price": 50,
+    "scope": "Eligible Cumberland Connect residential locations",
+    "date": "2026-11-25",
+    "url": "https://cumberlandconnect.org/residential/internet/"
+  },
+  {
+    "name": "Dobson Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 35,
+    "scope": "Qualifying Dobson Fiber markets",
+    "date": "2026-11-25",
+    "url": "https://www.dobson.net/holiday"
+  },
+  {
+    "name": "Empire Access",
+    "types": [
+      "fiber"
+    ],
+    "price": 60,
+    "scope": "Madison County NY Connect project",
+    "date": "2026-11-25",
+    "url": "https://www.madisoncounty.ny.gov/2765/Madison-County-Connect"
+  },
+  {
+    "name": "EPB",
+    "types": [
+      "fiber"
+    ],
+    "price": 67.99,
+    "scope": "Chattanooga TN service area",
+    "date": "2026-11-25",
+    "url": "https://epb.com/fi-speed-internet/"
+  },
+  {
+    "name": "Everfast Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 25,
+    "scope": "Kansas City area eligible sign-up addresses",
+    "date": "2026-11-25",
+    "url": "https://www.everfastfiber.com/sign-up/residential/"
+  },
+  {
+    "name": "Ezee Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 69,
+    "scope": "Participating Ezee Fiber locations",
+    "date": "2026-11-25",
+    "url": "https://ezeefiber.com/internet/"
+  },
+  {
+    "name": "Ezee Fiber (formerly Tachus)",
+    "types": [
+      "fiber"
+    ],
+    "price": 69,
+    "scope": "Eligible Ezee Fiber markets",
+    "date": "2026-11-25",
+    "url": "https://ezeefiber.com/internet/"
+  },
+  {
+    "name": "Fastwyre Broadband",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.94,
+    "scope": "Sedalia MO example",
+    "date": "2026-11-25",
+    "url": "https://fastwyre.com/availability/mo/sedalia/"
+  },
+  {
+    "name": "Fastwyre by Swyft Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.94,
+    "scope": "Cameron Telephone LA example",
+    "date": "2026-11-25",
+    "url": "https://fastwyrebyswyft.com/broadbandlabels/cameron-telephone-company-llc-la/"
+  },
+  {
+    "name": "Fidium Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 30,
+    "scope": "Eligible Fidium residential locations",
+    "date": "2026-11-25",
+    "url": "https://www.fidiumfiber.com/"
+  },
+  {
+    "name": "FOCUS Broadband",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 67.95,
+    "scope": "Eligible FOCUS Broadband addresses",
+    "date": "2026-11-25",
+    "url": "https://broadbandnow.com/focus-broadband"
+  },
+  {
+    "name": "Gateway Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Eligible Gateway home internet locations",
+    "date": "2026-11-25",
+    "url": "https://www.gatewayfiber.com/home-internet"
+  },
+  {
+    "name": "GCI",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 89.99,
+    "scope": "Eligible Alaska GCI residential addresses",
+    "date": "2026-11-25",
+    "url": "https://www.gci.com/_site_DotCom/internet"
+  },
+  {
+    "name": "gFiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 70,
+    "scope": "Eligible gFiber lifestyle product markets",
+    "date": "2026-11-25",
+    "url": "https://gfiber.com/internet/"
+  },
+  {
+    "name": "GigabitNow",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.99,
+    "scope": "Columbus IN",
+    "date": "2026-11-25",
+    "url": "https://www.gigabitnow.com/columbus/residential/"
+  },
+  {
+    "name": "Glo Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 40,
+    "scope": "Select Glo Fiber markets; address confirmation required",
+    "date": "2026-11-25",
+    "url": "https://www.glofiber.com/en/internet/glo-fiber-vs-cox"
+  },
+  {
+    "name": "GoNetspeed",
+    "types": [
+      "fiber"
+    ],
+    "price": 34.99,
+    "scope": "Missouri, qualifying 3 Gig new customers",
+    "date": "2026-11-25",
+    "url": "https://www.gonetspeed.com/mo/"
+  },
+  {
+    "name": "Greenlight Networks",
+    "types": [
+      "fiber"
+    ],
+    "price": 60,
+    "scope": "Rochester, NY",
+    "date": "2026-11-25",
+    "url": "https://www.greenlightnetworks.com/markets-rochester/"
+  },
+  {
+    "name": "GVTC",
+    "types": [
+      "fiber"
+    ],
+    "price": 69.99,
+    "scope": "Qualifying GVTC cooperative members",
+    "date": "2026-11-25",
+    "url": "https://gvtc.com/residential/internet"
+  },
+  {
+    "name": "Hargray",
+    "types": [
+      "cable"
+    ],
+    "price": 105,
+    "scope": "February 2025 legacy rate guide; exact market not identified",
+    "date": "2026-11-25",
+    "url": "https://www.hargray.com/sites/default/files/documents/HAR-STD-STD%20PHN%2043-TV122-BS3616%203-25.pdf"
+  },
+  {
+    "name": "Hawaiian Telcom",
+    "types": [
+      "fiber"
+    ],
+    "price": 119,
+    "scope": "Eligible Hawaii Fioptics 1 Gig label addresses",
+    "date": "2026-11-25",
+    "url": "https://www.altafiber.com/label?id=F0001520980IQZSS48TF5HAHTB"
+  },
+  {
+    "name": "Highlands Fiber Network",
+    "types": [
+      "fiber"
+    ],
+    "price": 70,
+    "scope": "Eligible Highlands properties",
+    "date": "2026-11-25",
+    "url": "https://www.highlandsfibernetwork.com/internet/"
+  },
+  {
+    "name": "Hotwire Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 169.99,
+    "scope": "Published property rate sheet; property geography unspecified",
+    "date": "2026-11-25",
+    "url": "https://gethotwired.com/web-documents/support-items-pdfs/78/78f8bf51-532a-46f4-acee-519c0972e256.pdf"
+  },
+  {
+    "name": "HTC",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Grand Strand / Pee Dee, SC; eligible addresses",
+    "date": "2026-11-25",
+    "url": "https://www.htcinc.net/internet-ip/"
+  },
+  {
+    "name": "Hunter Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 60,
+    "scope": "Grants Pass OR",
+    "date": "2026-11-25",
+    "url": "https://hunterfiber.com/serving/grants-pass/"
+  },
+  {
+    "name": "i3 Broadband",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Greater St Louis",
+    "date": "2026-11-25",
+    "url": "https://www.i3broadband.com/GreaterStLouis/"
+  },
+  {
+    "name": "IdeaTek",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Augusta, KS",
+    "date": "2026-11-25",
+    "url": "https://ideatek.com/service-area/augusta-ks/"
+  },
+  {
+    "name": "ImOn",
+    "types": [
+      "fiber"
+    ],
+    "price": 90,
+    "scope": "Published fiber Broadband Facts standard rates",
+    "date": "2026-11-25",
+    "url": "https://www.imon.net/broadbandlabels/fiber"
+  },
+  {
+    "name": "Intellipop via Open Infra",
+    "types": [
+      "fiber"
+    ],
+    "price": 99.95,
+    "scope": "Aubrey, Oak Point, Palmer and Ponder TX",
+    "date": "2026-11-25",
+    "url": "https://intellipop.com/texas/"
+  },
+  {
+    "name": "IQ Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Eligible IQ Fiber service addresses; exclude unmapped ThinkBig locations",
+    "date": "2026-11-25",
+    "url": "https://iqfiber.com/pricing/"
+  },
+  {
+    "name": "KUB Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Knoxville TN utility service area",
+    "date": "2026-11-25",
+    "url": "https://www.kub.org/fiber-shopping/pricing"
+  },
+  {
+    "name": "LFT Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 55,
+    "scope": "Eligible Lafayette area residences",
+    "date": "2026-11-25",
+    "url": "https://www.lftfiber.com/internet"
+  },
+  {
+    "name": "Liberty Puerto Rico",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 57.99,
+    "scope": "Puerto Rico",
+    "date": "2026-11-25",
+    "url": "https://www.libertypr.com/es/hogar/internet"
+  },
+  {
+    "name": "Lightcurve",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.95,
+    "scope": "Qualifying Washington residential markets",
+    "date": "2026-11-25",
+    "url": "https://getlightcurve.com/"
+  },
+  {
+    "name": "LiveOak Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 59,
+    "scope": "Savannah GA",
+    "date": "2026-11-25",
+    "url": "https://liveoakfiber.com/plans/residential/georgia/savannah/"
+  },
+  {
+    "name": "Lumos",
+    "types": [
+      "fiber"
+    ],
+    "price": 50,
+    "scope": "NCBC label schedule; geographic mapping unverified",
+    "date": "2026-11-25",
+    "url": "https://www.lumosfiber.com/broadband-labels/"
+  },
+  {
+    "name": "Mediacom",
+    "types": [
+      "cable"
+    ],
+    "price": 30,
+    "scope": "Eligible Mediacom residential cable addresses",
+    "date": "2026-11-25",
+    "url": "https://mediacomcable.com/landing/gig-hsd"
+  },
+  {
+    "name": "Midco",
+    "types": [
+      "cable",
+      "fiber",
+      "fixed_wireless"
+    ],
+    "price": 79,
+    "scope": "Label-specific; geography unresolved",
+    "date": "2026-11-25",
+    "url": "https://midco.com/labels-json/"
+  },
+  {
+    "name": "Midwest Energy & Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 70,
+    "scope": "MEC electric customers",
+    "date": "2026-11-25",
+    "url": "https://www.teammidwest.com/broadband-nutrition-labels"
+  },
+  {
+    "name": "Nextlink",
+    "types": [
+      "fiber"
+    ],
+    "price": 30,
+    "scope": "Heritage Hills TX",
+    "date": "2026-11-25",
+    "url": "https://nextlinkinternet.com/areas-we-serve/heritage-hills/"
+  },
+  {
+    "name": "OEC Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 55,
+    "scope": "Eligible OEC Fiber addresses; effective November 2 2026",
+    "date": "2026-11-25",
+    "url": "https://okcoop.org/a-faster-way-forward-oec-news/"
+  },
+  {
+    "name": "Omni Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Eligible Ohio/Pennsylvania addresses",
+    "date": "2026-11-25",
+    "url": "https://www.omnifiber.com/request/"
+  },
+  {
+    "name": "Orbitel Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 125,
+    "scope": "Qualifying AZ fiber locations",
+    "date": "2026-11-25",
+    "url": "https://www.orbitelcom.com/choose-your-internet-fiber"
+  },
+  {
+    "name": "OzarksGo",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Eligible OzarksGo residential footprint; 2.5 Gig select areas",
+    "date": "2026-11-25",
+    "url": "https://www.ozarksgo.net/internet"
+  },
+  {
+    "name": "Pavlov Media",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.99,
+    "scope": "Displayed residential offer; location dependent",
+    "date": "2026-11-25",
+    "url": "https://pavlovmedia.com/home-solutions/"
+  },
+  {
+    "name": "Point Broadband",
+    "types": [
+      "fiber"
+    ],
+    "price": 39,
+    "scope": "Alabama participating markets",
+    "date": "2026-11-25",
+    "url": "https://www.point-broadband.com/alabama"
+  },
+  {
+    "name": "Quantum Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 50,
+    "scope": "Tucson AZ",
+    "date": "2026-11-25",
+    "url": "https://www.quantumfiber.com/local/az/tucson"
+  },
+  {
+    "name": "Race Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 39.9,
+    "scope": "Yuba City, CA; October 2026 published comparison",
+    "date": "2026-11-25",
+    "url": "https://blog.race.com/race-communications-vs-xfinity-yuba-city-ca/"
+  },
+  {
+    "name": "REV",
+    "types": [
+      "fiber"
+    ],
+    "price": 55,
+    "scope": "DSLD qualifying neighborhoods",
+    "date": "2026-11-25",
+    "url": "https://letsrev.com/dsld/"
+  },
+  {
+    "name": "Rightfiber (formerly Great Plains)",
+    "types": [
+      "fiber"
+    ],
+    "price": 55.95,
+    "scope": "Former Great Plains published rate schedule",
+    "date": "2026-11-25",
+    "url": "https://gpcom.com/sign-up-form-q229/"
+  },
+  {
+    "name": "Ripple Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 40,
+    "scope": "Eligible Colorado addresses",
+    "date": "2026-11-25",
+    "url": "https://ripplefiber.com/colorado"
+  },
+  {
+    "name": "Rise Internet",
+    "types": [
+      "fixed_wireless"
+    ],
+    "price": 29.99,
+    "scope": "Participating Rise markets",
+    "date": "2026-11-25",
+    "url": "https://broadbandtrail.com/guides/rise-broadband/"
+  },
+  {
+    "name": "Ritter Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 60,
+    "scope": "Participating fiber markets",
+    "date": "2026-11-25",
+    "url": "https://www.rittercommunications.com/fiber-internet"
+  },
+  {
+    "name": "SenaWave",
+    "types": [
+      "fiber"
+    ],
+    "price": 67,
+    "scope": "UTOPIA open-access network, eligible Utah locations only",
+    "date": "2026-11-25",
+    "url": "https://www.utopiafiber.com/wp-content/uploads/2026/10/New-ISP-Comparison-Sheet_October2026.pdf"
+  },
+  {
+    "name": "Service Electric Cablevision",
+    "types": [
+      "cable"
+    ],
+    "price": 27.96,
+    "scope": "Eligible SECV cable territories",
+    "date": "2026-11-25",
+    "url": "https://www.secv.com/internet/"
+  },
+  {
+    "name": "Sonic",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.99,
+    "scope": "Oakland CA",
+    "date": "2026-11-25",
+    "url": "https://www.sonic.com/internet-near-me/california/oakland"
+  },
+  {
+    "name": "Sparklight",
+    "types": [
+      "cable"
+    ],
+    "price": 25,
+    "scope": "Eligible Sparklight online cyber-sale addresses",
+    "date": "2026-11-25",
+    "url": "https://www.sparklight.com/"
+  },
+  {
+    "name": "Spectrum",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 30,
+    "scope": "Eligible former Cox service addresses",
+    "date": "2026-11-25",
+    "url": "https://www.cox.com/residential/internet.html"
+  },
+  {
+    "name": "Surf Internet",
+    "types": [
+      "fiber"
+    ],
+    "price": 35,
+    "scope": "Published SBS residential rate schedule; exact plan availability required",
+    "date": "2026-11-25",
+    "url": "https://surfinternet.com/terms/product-rate-sheet/"
+  },
+  {
+    "name": "T-Mobile Fiber via Intrepid",
+    "types": [
+      "fiber"
+    ],
+    "price": 45,
+    "scope": "Selected Intrepid markets with T-Mobile Fiber retail service",
+    "date": "2026-11-25",
+    "url": "https://www.t-mobile.com/home-internet/fiber/plans"
+  },
+  {
+    "name": "T-Mobile Fiber via Tillman",
+    "types": [
+      "fiber"
+    ],
+    "price": 45,
+    "scope": "Select Tillman markets with T-Mobile Fiber retail service",
+    "date": "2026-11-25",
+    "url": "https://www.t-mobile.com/home-internet/fiber/plans"
+  },
+  {
+    "name": "TDS Telecom",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.99,
+    "scope": "Knoxville TN",
+    "date": "2026-11-25",
+    "url": "https://tdstelecom.com/local/tennessee/knoxville.html"
+  },
+  {
+    "name": "Ting",
+    "types": [
+      "fiber"
+    ],
+    "price": 89,
+    "scope": "Eligible 2 Gig retail markets",
+    "date": "2026-11-25",
+    "url": "https://www.ting.com/"
+  },
+  {
+    "name": "United Communications",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Eligible Middle Tennessee addresses",
+    "date": "2026-11-25",
+    "url": "https://united.net/"
+  },
+  {
+    "name": "United Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Eligible United Fiber service addresses, Missouri; 2 Gig select areas",
+    "date": "2026-11-25",
+    "url": "https://unitedfiber.com/residential/residential-internet/"
+  },
+  {
+    "name": "UTOPIA Fiber / retail ISPs",
+    "types": [
+      "fiber"
+    ],
+    "price": 64,
+    "scope": "UTOPIA network, eligible Utah homes",
+    "date": "2026-11-25",
+    "url": "https://www.utopiafiber.com/wp-content/uploads/2026/10/New-ISP-Comparison-Sheet_October2026.pdf"
+  },
+  {
+    "name": "Vyve Broadband",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 35,
+    "scope": "Specific HFC label areas; local label match needed",
+    "date": "2026-11-25",
+    "url": "https://www.vyvebroadband.com/broadband-labels/"
+  },
+  {
+    "name": "WCTEL",
+    "types": [
+      "fiber"
+    ],
+    "price": 50,
+    "scope": "Eligible WCTEL residential locations",
+    "date": "2026-11-25",
+    "url": "https://wctel.com/internet/"
+  },
+  {
+    "name": "Wire 3",
+    "types": [
+      "fiber"
+    ],
+    "price": 40,
+    "scope": "Qualifying Wire 3 service areas",
+    "date": "2026-11-25",
+    "url": "https://landing.wire3.com/high-speed-connections"
+  },
+  {
+    "name": "WOW!",
+    "types": [
+      "cable",
+      "fiber"
+    ],
+    "price": 30,
+    "scope": "Knoxville TN",
+    "date": "2026-11-25",
+    "url": "https://www.wowway.com/internet/tennessee/knoxville"
+  },
+  {
+    "name": "Wyyerd Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 65,
+    "scope": "Qualifying residential markets",
+    "date": "2026-11-25",
+    "url": "https://www.inmyarea.com/provider/wyyerd-fiber"
+  },
+  {
+    "name": "Ziply Fiber",
+    "types": [
+      "fiber"
+    ],
+    "price": 35,
+    "scope": "Eligible Ziply residential addresses",
+    "date": "2026-11-25",
+    "url": "https://ziplyfiber.com/"
+  },
+  {
+    "name": "Ziply Fiber (formerly FiberFirst)",
+    "types": [
+      "fiber"
+    ],
+    "price": 35,
+    "scope": "Former FiberFirst markets; applicable Ziply pricing varies",
+    "date": "2026-11-25",
+    "url": "https://ziplyfiber.com/fiberfirst"
+  },
+  {
+    "name": "Zito Media",
+    "types": [
+      "fiber"
+    ],
+    "price": 49.95,
+    "scope": "Saint Marys PA fiber",
+    "date": "2026-11-25",
+    "url": "https://www.zitomedia.net/national/pennsylvania/saint-marys-fiber/compare/"
+  }
+]

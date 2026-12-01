@@ -8,7 +8,7 @@ import ProviderSearch from '@components/ProviderSearch.astro';
 import { getAllProviders, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getTypeLabel } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 import { stateNames } from '@lib/providers';
-import { getStateSlug } from '@data/locations';
+import {expansionStateDirectory as stateDirectory} from '@lib/supplemental-local.mjs';
 
 const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
@@ -18,9 +18,9 @@ const fiberProviders = allProviders.filter(p => p.types.includes('fiber'));
 const cableProviders = allProviders.filter(p => p.types.includes('cable'));
 
 const steps = [
-  { icon: '📍', title: 'Enter Your Address', desc: 'Type your ZIP code or full street address to begin your personalized search.' },
-  { icon: '📊', title: 'Compare Available Providers', desc: 'See every internet provider at your exact address — with speeds, prices, and ratings.' },
-  { icon: '✅', title: 'Get Connected', desc: 'Sign up for the best deal and get set up hassle-free.' },
+  { icon: '📍', title: 'Enter Your Address', desc: 'Enter your ZIP code or city to find internet options nearby.' },
+  { icon: '📊', title: 'Compare Available Providers', desc: 'Compare providers reporting service in your ZIP.' },
+  { icon: '✅', title: 'Get Connected', desc: 'Select a plan and request service at your address.' },
 ];
 
 const coverageTypes = [
@@ -32,16 +32,7 @@ const coverageTypes = [
   { type: 'Satellite Internet', icon: '🛰️', count: allProviders.filter(p => p.types.includes('satellite')).length, desc: 'Available nationwide, even in the most remote areas. Best for rural locations with no other options.', link: '/internet-types/satellite' },
 ];
 
-const faqs = [
-  { question: 'How do I check what internet providers are available at my address?', answer: `Enter your ZIP code in the search box above and we'll show you every provider available at your location. Our database uses real FCC broadband data covering every major provider across all 50 states. For the most precise results, sign up and our experts can look up your exact street address.` },
-  { question: 'Why does internet availability vary by address?', answer: 'Internet infrastructure is built street by street. Even neighbors across the road may have different options. Fiber lines, cable networks, and wireless towers each have specific coverage footprints. That\'s why checking your exact address — not just your ZIP code — matters for accurate results.' },
-  { question: 'What if no good internet providers serve my area?', answer: 'You still have options! Satellite internet (Starlink, Viasat, HughesNet) covers virtually every address in America. Fixed wireless and 5G home internet are expanding rapidly. T-Mobile 5G Home Internet is available to 300+ million people. Sign up for the best option at your address.' },
-  { question: 'How accurate is your internet availability checker?', answer: `Our data comes from the FCC Broadband Map — the most comprehensive broadband database in America. We cross-reference provider service areas, coverage maps, and real customer data. For 100% accuracy, sign up and we'll verify availability at your exact address in real-time.` },
-  { question: 'Can I check internet availability before I move?', answer: 'Absolutely! Enter the ZIP code of your new address to see what\'s available before you move. Our moving specialists can set up internet at your new home — often with same-day installation. Visit our movers page for a complete moving checklist.' },
-  { question: 'What internet speed is available at my address?', answer: `Available speeds depend on your address and provider. Fiber addresses get up to 8 Gbps. Cable addresses typically max at 1-1.2 Gbps. 5G home internet offers 100-300 Mbps in most areas. Enter your ZIP code above for exact speeds at your address.` },
-  { question: 'Is fiber internet available at my address?', answer: `Fiber is available to roughly 43% of US addresses and growing fast. ${fiberProviders.map(p => p.name).join(', ')} are the major fiber providers. Enter your ZIP code to check fiber availability — we can tell you if fiber is coming to your area soon.` },
-  { question: 'How do I find cheap internet at my address?', answer: `Start by checking all available providers with our tool above. Then compare their lowest-tier plans. Many providers offer plans starting at $30-50/mo. The FCC Lifeline program ($9.25/mo off) and provider-specific income programs like Xfinity Internet Essentials ($9.95/mo) can reduce costs for qualifying households. Sign up for exclusive deals not listed online.` },
-];
+const faqs=[{"question":"How do I check internet availability?","answer":"Enter your ZIP to compare partner providers reporting service near you, then select a plan and complete your service request."},{"question":"Why does service vary by address?","answer":"Network boundaries and installation requirements differ by building and street. ZIP results narrow your choices before ordering."},{"question":"How do I compare internet plans?","answer":"Search your ZIP, compare the advertised prices, speed tiers and promotion conditions, and select your preferred plan to get connected."},{"question":"How do I choose a speed?","answer":"Consider simultaneous streaming, video calls and downloads. Compare a plan that fits your household rather than paying for capacity you will not use."},{"question":"What is included in the price?","answer":"Review the offer conditions, discounts, equipment, installation and ongoing rate for the selected plan."},{"question":"How do I get connected?","answer":"Choose your preferred provider and plan and complete our service request. Our team can help arrange service at your address."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -53,30 +44,29 @@ const schemas = [
 ---
 <Base
   title={`Check Internet Availability by Address (${year})`}
-  description="Enter your address and see every internet provider available. Fiber, cable, 5G & satellite — one search shows all local providers, speeds, and real pricing."
+  description="Compare internet plans and advertised rates from fiber, cable, wireless and satellite providers near your ZIP. Choose a plan and get connected."
   schema={schemas}
 >
-  <StickyCallBar text="Check internet at your address — get instant results" />
+  <StickyCallBar text="Compare internet near your ZIP" />
 
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
       <Breadcrumb items={[{ name: 'Check Availability' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl); position: relative; z-index: 2;">
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl); position: relative; z-index: 2;">
         <div class="badge badge-blue" style="margin-bottom: var(--space-md);">🔍 Powered by FCC Broadband Data</div>
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Check Internet <span class="gradient-text">at Your Address</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 700px; margin-inline: auto;">
-          Find every internet provider, plan, and price available where you live. Our free tool searches every major provider
-          using real FCC broadband data — updated {month} {year}.
+          Compare internet providers and published offers near your ZIP. Choose the speed and price that fit your home.
         </p>
 
         <div style="max-width: 580px; margin: var(--space-xl) auto 0; position: relative; z-index: 2100;">
-          <SearchBar size="large" mode="address" placeholder="Enter your full address" />
+          <SearchBar size="large" mode="address" placeholder="Enter ZIP code or city" />
           <p style="font-size: var(--text-xs); color: var(--text-tertiary); margin-top: var(--space-sm);">
-            No signup required • Works for any US address • Results in 10 seconds
+            No signup required • Compare by ZIP • Confirm exact address before ordering
           </p>
         </div>
 
@@ -90,8 +80,8 @@ const schemas = [
       <!-- Live provider results when arriving with ?zip=XXXXX -->
       <div id="ca-ps-wrap" style="display:none; margin-bottom:var(--space-3xl);">
         <div id="ca-ps-heading" style="margin-bottom:var(--space-lg);">
-          <h2 id="ca-ps-title">Providers Available in Your Area</h2>
-          <p style="color:var(--text-secondary);">Live results from the FCC Broadband Map — updated in real time.</p>
+          <h2 id="ca-ps-title">Providers reporting service near you</h2>
+          <p style="color:var(--text-secondary);">Explore internet options in your ZIP area. Confirm availability at your address.</p>
         </div>
         <ProviderSearch
           cityName="your area"
@@ -119,11 +109,11 @@ const schemas = [
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 class="text-center" style="margin-bottom: var(--space-md);">See Internet Coverage at Your Address</h2>
         <p class="text-center" style="color: var(--text-secondary); max-width: 640px; margin-inline: auto; margin-bottom: var(--space-xl); font-size: var(--text-sm);">
-          Toggle providers to compare coverage areas nationwide. Enter your ZIP above for exact availability and pricing at your specific address.
+          Toggle providers to compare coverage areas nationwide. Enter your ZIP above to compare reported service areas and advertised offers. Confirm availability at your address.
         </p>
         <CoverageMap height="480px" />
         <div class="text-center" style="margin-top: var(--space-lg);">
-          <a href="/coverage-map" style="color: var(--brand-blue); font-size: var(--text-sm); font-weight: 600;">View full coverage map with all 14 providers →</a>
+          <a href="/coverage-map" style="color: var(--brand-blue); font-size: var(--text-sm); font-weight: 600;">View full coverage map →</a>
         </div>
       </div>
 
@@ -150,7 +140,7 @@ const schemas = [
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-sm);">Top Internet Providers to Check At Your Address</h2>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">
-          These are the most popular providers. Enter your ZIP code above to see which ones serve your address.
+          Explore partner providers. Enter your ZIP to narrow your options before confirming your address.
         </p>
         <div class="grid grid-3" style="gap: var(--space-md);">
           {partners.slice(0, 9).map(p => (
@@ -196,10 +186,8 @@ const schemas = [
           Browse internet providers in your state to see coverage areas, average speeds, and pricing.
         </p>
         <div style="column-count: 4; column-gap: var(--space-lg);">
-          {Object.entries(stateNames)
-            .sort((a, b) => a[1].localeCompare(b[1]))
-            .map(([abbr, name]) => (
-              <a href={`/internet-providers/${getStateSlug(abbr)}`} style="display: block; padding: var(--space-xs) 0; font-size: var(--text-sm); color: var(--text-secondary);">{name}</a>
+          {stateDirectory().map(st=>[st.state,st.name]).map(([abbr, name]) => (
+              <a href={stateDirectory().find(st=>st.state===abbr)?.path||"/internet-providers"} style="display: block; padding: var(--space-xs) 0; font-size: var(--text-sm); color: var(--text-secondary);">{name}</a>
             ))}
         </div>
       </div>
@@ -234,85 +222,6 @@ const schemas = [
 </Base>
 
 <script>
-(function () {
-  const params = new URLSearchParams(window.location.search);
-
-  // ── Address-level deep link: /check-availability?lat=X&lng=Y&addr=... ──
-  const lat = params.get('lat');
-  const lng = params.get('lng');
-  const addr = params.get('addr');
-  if (lat && lng && addr) {
-    const latNum = parseFloat(lat);
-    const lngNum = parseFloat(lng);
-    if (!isNaN(latNum) && !isNaN(lngNum)) {
-      // Update hero heading
-      const h1 = document.querySelector('h1');
-      if (h1) h1.innerHTML = 'Internet Providers at <span class="gradient-text">Your Address</span>';
-
-      // Hide the generic section heading — ProviderSearch renders the address banner itself
-      const heading = document.getElementById('ca-ps-heading');
-      if (heading) heading.style.display = 'none';
-
-      // Show the ProviderSearch section
-      const wrap = document.getElementById('ca-ps-wrap');
-      if (wrap) {
-        wrap.style.display = '';
-        setTimeout(function () { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
-      }
-
-      // Wait for psGeocode to be ready (ProviderSearch exposes it after init),
-      // then call runSearch directly to avoid the race condition with data attributes
-      function triggerAddrSearch() {
-        var ps = (window as any).psGeocode;
-        if (!ps || !ps.runSearch || !ps.container) {
-          setTimeout(triggerAddrSearch, 50);
-          return;
-        }
-        ps.runSearch(latNum, lngNum, addr, ps.locals, ps.container, true);
-      }
-      triggerAddrSearch();
-      return;
-    }
-  }
-
-  // ── ZIP deep link: /check-availability?zip=XXXXX ──
-  const zip = params.get('zip');
-  if (!zip || !/^[0-9]{5}$/.test(zip)) return;
-
-  // Update hero heading
-  const h1 = document.querySelector('h1');
-  if (h1) h1.innerHTML = 'Internet Providers Near <span class="gradient-text">' + zip + '</span>';
-
-  // Update section heading
-  const title = document.getElementById('ca-ps-title');
-  if (title) title.textContent = 'Providers Available in ' + zip;
-
-  // Pre-fill all search inputs
-  document.querySelectorAll('input[name="zip"]').forEach(function (el) {
-    (el as HTMLInputElement).value = zip;
-  });
-
-  // Show the ProviderSearch section
-  const wrap = document.getElementById('ca-ps-wrap');
-  if (wrap) {
-    wrap.style.display = '';
-    setTimeout(function () { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
-  }
-
-  // Wait for psGeocode to be ready, then geocode the ZIP and run the search
-  function triggerZipSearch() {
-    var ps = (window as any).psGeocode;
-    if (!ps || !ps.runSearch || !ps.geocodeZip || !ps.container) {
-      setTimeout(triggerZipSearch, 50);
-      return;
-    }
-    ps.geocodeZip(zip).then(function (geo: any) {
-      if (geo) {
-        var loc = 'ZIP ' + zip + (geo.city ? ' \u2014 ' + geo.city + ', ' + geo.state : '');
-        ps.runSearch(geo.lat, geo.lng, loc, ps.locals, ps.container, false);
-      }
-    });
-  }
-  triggerZipSearch();
-})();
+ const params=new URLSearchParams(location.search);
+ if(params.has('zip')||params.has('place')||params.has('addr')){const wrap=document.getElementById('ca-ps-wrap');if(wrap)wrap.style.display='';}
 </script>

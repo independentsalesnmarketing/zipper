@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -32,14 +33,7 @@ const fastestPlans = getAllProviders().flatMap(p =>
   return b.plan.speed - a.plan.speed;
 });
 
-const faqs = [
-  { question: `What is the fastest internet available in ${year}?`, answer: `The fastest widely available internet is ${formatSpeed(fastestSpeed)} from ${fastest.name}. AT&T Fiber offers up to 5 Gbps, Google Fiber up to 5 Gbps, and Frontier up to 5 Gbps in select areas. Actual availability depends on your address — sign up above to check.` },
-  { question: 'Do I actually need gigabit internet?', answer: 'Most households don\'t need full gigabit (1000 Mbps). A family of 4 streaming 4K, gaming, and working from home typically uses 200-400 Mbps. However, gigabit offers future-proofing, faster large downloads, and headroom for growth. If pricing is similar to 500 Mbps, gigabit is worth it.' },
-  { question: 'Is upload speed important?', answer: 'Yes, increasingly so. Video calls, cloud backups, uploading content, live streaming, and working from home all depend on upload speed. Fiber offers symmetrical upload (as fast as download). Cable upload is typically 10-35 Mbps. If you work from home or create content, prioritize upload speed.' },
-  { question: 'What is the fastest type of internet?', answer: 'Fiber optic is the fastest, with speeds up to 10 Gbps (consumer plans up to 5 Gbps). Cable maxes out at ~2 Gbps. 5G reaches up to 1 Gbps. DSL tops out at ~100 Mbps. Satellite (Starlink) reaches ~500 Mbps. For the absolute fastest connection, fiber is the answer.' },
-  { question: 'Why is my internet slower than advertised?', answer: 'Common reasons: 1) WiFi vs wired — WiFi is always slower. 2) Network congestion during peak hours (cable). 3) Outdated equipment. 4) Distance from router. 5) ISP throttling. 6) Too many devices. Run a speed test wired directly to your modem for the most accurate result.' },
-  { question: `What is the fastest internet for gaming?`, answer: `For gaming, latency matters more than raw speed. Fiber provides the best gaming experience: 3-10ms latency, symmetrical speeds, and no congestion. For the fastest gaming internet, choose AT&T Fiber, Frontier Fiber, or Brightspeed Fiber. Gigabit plans aren't necessary for gaming — 100-300 Mbps is plenty — but low latency is critical.` },
-];
+const faqs=[{"question":"How do I compare internet plans?","answer":"Search your ZIP, compare the advertised prices, speed tiers and promotion conditions, and select your preferred plan to get connected."},{"question":"How do I choose a speed?","answer":"Consider simultaneous streaming, video calls and downloads. Compare a plan that fits your household rather than paying for capacity you will not use."},{"question":"What is included in the price?","answer":"Review the offer conditions, discounts, equipment, installation and ongoing rate for the selected plan."},{"question":"How do I get connected?","answer":"Choose your preferred provider and plan and complete our service request. Our team can help arrange service at your address."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -59,14 +53,15 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Fastest Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-blue" style="margin-bottom: var(--space-md);">Updated {month} {year}</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Fastest <span class="gradient-text">Internet Providers</span> in {year}
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
           We ranked all {speedRanked.length} providers by maximum download speed. From gigabit to multi-gig — find the fastest internet at your address.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <a href="#get-connected" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
           Find Fastest Plans
         </a>
@@ -103,7 +98,7 @@ const schemas = [
                 <th>Upload</th>
                 <th>Price</th>
                 <th>Type</th>
-                <th>Data Cap</th>
+                <th>Offer conditions</th>
                 <th></th>
               </tr>
             </thead>
@@ -118,10 +113,10 @@ const schemas = [
                   </td>
                   <td>{plan.name}</td>
                   <td style="font-weight:700;color:var(--brand-blue);">{formatSpeed(plan.speed)}</td>
-                  <td>{formatSpeed(plan.uploadSpeed)}</td>
+                  <td>{plan.uploadSpeed?formatSpeed(plan.uploadSpeed):'—'}</td>
                   <td style="font-weight:600;">{formatPrice(plan.promoPrice)}/mo</td>
                   <td>{plan.type ? plan.type.charAt(0).toUpperCase() + plan.type.slice(1) : p.types[0].charAt(0).toUpperCase() + p.types[0].slice(1)}</td>
-                  <td>{plan.dataCap}</td>
+                  <td>{plan.priceNote}</td>
                   <td>
                     <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xs);padding:var(--space-xs) var(--space-sm);">Order</a>
                   </td>

@@ -1,4 +1,6 @@
 ---
+import {stateDirectory} from '@lib/market-context.mjs';
+const footerStates=stateDirectory().filter(st=>['CA','TX','FL','NY','IL','PA','OH','GA','NC','MI','NJ','VA','WA','AZ','CO'].includes(st.state));
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -33,32 +35,32 @@ const year = new Date().getFullYear();
         <p class="footer-hours">Available 7 days a week</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Find Internet</h4>
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Find Internet</h4></summary>
         <a href="/check-availability">Check Availability</a>
-        <a href="/providers">All Providers</a>
+        <a href="/providers">Compare Providers</a>
         <a href="/best-internet">Best Internet</a>
         <a href="/fastest-internet">Fastest Plans</a>
         <a href="/cheap-internet">Budget Options</a>
         <a href="/low-income-internet">Income Programs</a>
         <a href="/deals">Current Deals</a>
         <a href="/compare">Compare Plans</a>
-      </div>
+      </details>
 
-      <div class="footer-col">
-        <h4>Internet Types</h4>
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Internet Types</h4></summary>
         <a href="/internet-types/fiber">Fiber Internet</a>
         <a href="/internet-types/cable">Cable Internet</a>
         <a href="/internet-types/5g">5G Home Internet</a>
         <a href="/internet-types/dsl">DSL Internet</a>
         <a href="/internet-types/satellite">Satellite Internet</a>
         <a href="/wireless-internet">Wireless Internet</a>
+        <a href="/provider/starlink/">Starlink</a>
+        <a href="/provider/tmobile-5g/">T-Mobile Home Internet</a>
+        <a href="/provider/att-air/">AT&amp;T Internet Air</a>
         <a href="/business-internet">Business Internet</a>
-        <a href="/bundles">Internet + TV Bundles</a>
-      </div>
+        <a href="/bundles">Internet Bundles</a>
+      </details>
 
-      <div class="footer-col">
-        <h4>Tools &amp; Resources</h4>
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Tools &amp; Resources</h4></summary>
         <a href="/speed-test">Speed Test</a>
         <a href="/bill-analyzer">Bill Analyzer</a>
         <a href="/quiz">Provider Quiz</a>
@@ -67,40 +69,26 @@ const year = new Date().getFullYear();
         <a href="/resources">All Resources</a>
         <a href="/blog">Blog</a>
         <a href="/methodology">Our Methodology</a>
-      </div>
+      </details>
 
-      <div class="footer-col">
-        <h4>Company</h4>
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Company</h4></summary>
         <a href="/about">About Us</a>
         <a href="/why-us">Why Choose Us</a>
         <a href="/contact">Contact</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms of Service</a>
         <a href="/privacy#do-not-sell">Do Not Sell My Info</a>
-      </div>
+      </details>
     </div>
 
     <div class="footer-states-inline">
       <span>Browse by state:</span>
-      <a href="/internet-providers/california">CA</a>
-      <a href="/internet-providers/texas">TX</a>
-      <a href="/internet-providers/florida">FL</a>
-      <a href="/internet-providers/new-york">NY</a>
-      <a href="/internet-providers/illinois">IL</a>
-      <a href="/internet-providers/pennsylvania">PA</a>
-      <a href="/internet-providers/ohio">OH</a>
-      <a href="/internet-providers/georgia">GA</a>
-      <a href="/internet-providers/north-carolina">NC</a>
-      <a href="/internet-providers/michigan">MI</a>
-      <a href="/internet-providers/new-jersey">NJ</a>
-      <a href="/internet-providers/virginia">VA</a>
-      <a href="/internet-providers/washington">WA</a>
-      <a href="/internet-providers/arizona">AZ</a>
-      <a href="/internet-providers/colorado">CO</a>
-      <span class="footer-states-more">+ <a href="/internet-providers">all 50 states</a></span>
+      {footerStates.map(st=><a href={st.path}>{st.state}</a>)}
+      <span class="footer-states-more"><a href="/internet-providers">All state guides</a></span>
     </div>
 
     <div class="footer-bottom">
+      <p><a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logos provided by Logo.dev</a>.</p>
       <p>&copy; {year} Internet 4 ALL. All rights reserved. Internet 4 All is a Stance LLC company.</p>
       <p>Internet 4 ALL is an independent comparison service. We may earn commissions from partner providers when you sign up through our site. <a href="/methodology">Learn more</a>.</p>
     </div>

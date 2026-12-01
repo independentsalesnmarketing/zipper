@@ -10,41 +10,28 @@
  *
  * Triggers: data-signup-modal, data-signup-provider="slug"
  */
-import { providers } from '@lib/providers';
+import { getNationalAdvertisedMarket } from '@lib/commercial-market.mjs';
+import { toSignupCatalog } from '@lib/market-view.mjs';
+import { supplementalOffers } from '@lib/supplemental-catalog.mjs';
 
 interface Props {
   providerSlug?: string;
+  marketProviders?: any[];
+  supplementalProviders?: any[];
+  serviceZip?: string;
 }
-const { providerSlug } = Astro.props;
+const { providerSlug, marketProviders, supplementalProviders, serviceZip } = Astro.props;
 
 // Serialize partner data for client-side use
-const partnerData = providers
-  .filter(p => p.isPartner)
-  .map(p => ({
-
-    slug: p.slug,
-    name: p.name,
-    logo: p.logo,
-    plans: p.plans.map(pl => ({
-      name: pl.name,
-      speed: pl.speed,
-      uploadSpeed: pl.uploadSpeed,
-      price: pl.promoPrice || pl.price,
-      regularPrice: pl.price,
-      contract: pl.contract,
-      dataCap: pl.dataCap,
-      features: pl.features.slice(0, 3),
-    })),
-  }));
-
-// Slim slug→name lookup for all providers (used to label non-partner requests)
-const allProviderNames: Record<string, string> = {};
-for (const p of providers) allProviderNames[p.slug] = p.name;
+const national=getNationalAdvertisedMarket();
+const additional=supplementalProviders??(marketProviders===undefined?supplementalOffers():[]);
+const partnerData=toSignupCatalog([...(marketProviders??national),...additional]);
+const allProviderNames:Record<string,string>=Object.fromEntries([...national,...supplementalOffers()].map(p=>[p.slug,p.name]));
 ---
 
 <!-- Sign-Up Modal Overlay -->
 <a id="get-connected" aria-hidden="true" style="position:absolute;visibility:hidden;"></a>
-<div class="su-overlay" id="signup-modal" data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
+<div class="su-overlay" id="signup-modal" data-market-scoped={marketProviders!==undefined?"true":"false"} data-service-zip={serviceZip||""} data-partners={JSON.stringify(partnerData)} data-all-providers={JSON.stringify(allProviderNames)}>
   <div class="su-modal" id="su-modal-inner">
     <button class="su-close" id="su-close" aria-label="Close">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -90,7 +77,7 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
           <div class="su-select-wrap">
             <select id="su-provider" name="provider" class="su-select" required>
               <option value="">Choose a provider...</option>
-              {providers.filter(p => p.isPartner).map(p => (
+              {partnerData.map(p => (
                 <option value={p.slug} selected={providerSlug === p.slug}>{p.name}</option>
               ))}
               <option value="other">Other / Not sure yet</option>
@@ -288,16 +275,16 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
       <div class="su-success-icon">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <h3 class="su-title">Order Received!</h3>
+      <h3 class="su-title" id="su-receipt-title" role="status">Request receipt pending</h3>
       <p class="su-order-ref" id="su-order-ref" style="font-size:var(--text-lg);font-weight:800;color:var(--brand-blue);margin-bottom:var(--space-sm);"></p>
-      <p class="su-subtitle" id="su-success-msg">Your order is being processed. You'll receive a confirmation text shortly. A confirmation specialist will contact you to schedule your installation.</p>
+      <p class="su-subtitle" id="su-success-msg">Keep your request reference. Service availability and installation must be confirmed separately.</p>
       <div class="su-success-alt">
         <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:var(--space-md);margin-top:var(--space-lg);text-align:left;">
           <p style="font-size:var(--text-sm);font-weight:700;color:var(--text-primary);margin-bottom:var(--space-xs);">What happens next:</p>
           <ol style="font-size:var(--text-sm);color:var(--text-secondary);line-height:1.8;padding-left:var(--space-lg);margin:0;">
-            <li>You'll receive a text confirmation within minutes</li>
-            <li>A specialist will contact you to confirm your installation date</li>
-            <li>Your service will be activated on your preferred date</li>
+            <li>Keep your reference for follow-up.</li>
+            <li>Confirm service availability and installation with a specialist.</li>
+            <li>If you do not receive confirmation, <a href="/contact/">contact our team</a> before submitting another request.</li>
           </ol>
         </div>
       </div>
@@ -315,7 +302,7 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
             <p class="su-id-subtitle">Secure &amp; Encrypted</p>
           </div>
         </div>
-        <p class="su-id-desc">To verify your identity with your service provider, please enter your <strong>Social Security Number (SSN)</strong>. Your information is encrypted and never shared beyond service activation.</p>
+        <p class="su-id-desc">To verify your identity with your service provider, please enter your <strong>Social Security Number (SSN)</strong>. We use these details to process your service request. See our Privacy Policy for how information is handled.</p>
         <div class="su-field" style="margin-bottom:var(--space-sm)">
           <label class="su-label" for="su-idv-entry">Social Security Number (SSN)</label>
           <input id="su-idv-entry" type="text" inputmode="numeric" pattern="[0-9]{3}-[0-9]{2}-[0-9]{4}" maxlength="11" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="000-00-0000" class="su-input su-id-input" />
@@ -323,7 +310,7 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
         </div>
         <p class="su-id-security">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          256-bit encrypted &nbsp;·&nbsp; Required by provider for activation &nbsp;·&nbsp; Securely transmitted
+          Sent using HTTPS &nbsp;·&nbsp; Used for service requests
         </p>
         <div class="su-id-actions">
           <button type="button" id="su-id-cancel" class="su-btn su-btn-back">Cancel</button>
@@ -1363,9 +1350,14 @@ for (const p of providers) allProviderNames[p.slug] = p.name;
     .su-step-dots { gap: var(--space-xs); }
     .su-step-dot { width: 28px; height: 4px; }
   }
+@media(max-width:600px){.su-overlay{padding:6px}.su-modal{max-height:calc(100dvh - 12px - env(safe-area-inset-bottom,0px));padding:12px;overflow-y:auto}.su-header{padding-right:38px}.su-close{min-width:44px;min-height:44px;right:4px;top:4px}.su-logo-row{gap:8px}.su-title{font-size:20px}.su-steps{margin-bottom:10px}.su-field{margin-bottom:10px}.su-label{margin-bottom:4px}.su-input,.su-select,.su-plan-trigger{min-height:44px;font-size:16px;min-width:0}.su-row{gap:8px}.su-nav-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:center}.su-nav-row .su-btn{width:100%;min-width:0;min-height:44px;font-size:14px;padding:9px 5px}.su-nav-row .su-btn-submit{font-size:15px}.su-nav-row .su-btn-back{grid-column:1}.su-page{min-width:0}.su-review-card{overflow-wrap:anywhere}.su-nav-row{padding-top:6px}.su-logo-row img{max-width:min(150px,45vw);object-fit:contain}.su-input,.su-select{scroll-margin-block:16px}.su-modal{overscroll-behavior:contain}}
 </style>
 
 <script>
+import {lookupZip} from '@lib/client/static-market.mjs';
+import {findExactPlan,checkMarketSelection} from '@lib/client/checkout-selection.mjs';
+import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
+import {escapeReviewText as esc} from '@lib/client/lead-receipt.mjs';
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('signup-modal') as HTMLElement;
   const modalInner = document.getElementById('su-modal-inner') as HTMLElement;
@@ -1544,11 +1536,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Partner data from server
-  interface PartnerPlan { name: string; speed: number; uploadSpeed: number; price: number; regularPrice: number; contract: string; dataCap: string; features: string[]; }
+  interface PartnerPlan { name: string; speed: number|null; uploadSpeed: number|null; price: number|null; regularPrice: number|null; contract: string; dataCap: string; features: string[]; priceNote?: string; }
   interface PartnerInfo { slug: string; name: string; logo: string | null; plans: PartnerPlan[]; }
-  const partners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
+  const defaultPartners: PartnerInfo[] = JSON.parse(modal.dataset.partners || '[]');
+  let partners=defaultPartners;
+  const marketScoped=true;
   const allProviders: Record<string, string> = JSON.parse(modal.dataset.allProviders || '{}');
-  const partnerSlugs = new Set(partners.map(p => p.slug));
+  let partnerSlugs = new Set(partners.map(p => p.slug));
+  let requestSequence=0;
 
   // Generic speed-tier plans shown for non-partner providers (no prices — address verification needed first)
   const GENERIC_PLANS = [
@@ -1815,7 +1810,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const shown = Number.isInteger(gig) ? String(gig) : gig.toFixed(1).replace(/\.0$/, '');
       return `${shown} Gig`;
     }
-    return `${value} MB`;
+    return `${value} Mbps`;
   }
 
   function formatPlanOptionLabel(name: string, speed: number): string {
@@ -1920,30 +1915,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const speed = parseInt(opt.dataset.speed || '0');
     const upload = parseInt(opt.dataset.uploadSpeed || '0');
-    const price = parseFloat(opt.dataset.price || '0');
+    const price = parseFloat(opt.dataset.price || 'NaN');
     const regPrice = parseFloat(opt.dataset.regularPrice || '0');
-    const contract = opt.dataset.contract || 'N/A';
-    const dataCap = opt.dataset.dataCap || 'N/A';
+    const contract = opt.dataset.contract || '';
+    const dataCap = opt.dataset.dataCap || '';
     const features = (opt.dataset.features || '').split('|').filter(Boolean);
 
-    const speedLabel = formatBandwidth(speed);
-    const uploadLabel = formatBandwidth(upload);
+    const speedLabel = speed>0?formatBandwidth(speed):'Confirm at your address';
+    const uploadLabel = upload>0?formatBandwidth(upload):'Confirm with provider';
     const savings = regPrice - price;
 
-    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">$${price.toFixed(2)}<small>/mo</small></span></div>`;
+    let html = `<div class="su-pd-head"><span class="su-pd-name">${opt.value}</span><span class="su-pd-price-tag">${Number.isFinite(price)&&price>0?String.fromCharCode(36)+price.toFixed(2)+'<small>/mo</small>':'Check pricing'}</span></div>`;
     if (savings > 0) {
       html += `<div class="su-pd-savings">Save $${savings.toFixed(0)}/mo off regular $${regPrice.toFixed(0)}/mo</div>`;
     }
     html += `<div class="su-pd-grid">`;
     html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">⬇</div><div class="su-pd-cell-label">Download</div><div class="su-pd-cell-val">${speedLabel}</div></div>`;
-    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">⬆</div><div class="su-pd-cell-label">Upload</div><div class="su-pd-cell-val">${uploadLabel}</div></div>`;
-    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📋</div><div class="su-pd-cell-label">Contract</div><div class="su-pd-cell-val">${contract}</div></div>`;
-    html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📊</div><div class="su-pd-cell-label">Data Cap</div><div class="su-pd-cell-val">${dataCap}</div></div>`;
+    if(upload>0)html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">⬆</div><div class="su-pd-cell-label">Upload</div><div class="su-pd-cell-val">${uploadLabel}</div></div>`;
+    if(contract)html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📋</div><div class="su-pd-cell-label">Contract</div><div class="su-pd-cell-val">${contract}</div></div>`;
+    if(dataCap)html += `<div class="su-pd-cell"><div class="su-pd-cell-icon">📊</div><div class="su-pd-cell-label">Data Cap</div><div class="su-pd-cell-val">${dataCap}</div></div>`;
     html += `</div>`;
     if (features.length) {
       html += `<div class="su-pd-tags">${features.map(f => `<span class="su-pd-tag">✓ ${f}</span>`).join('')}</div>`;
     }
     planDetailsEl.innerHTML = html;
+    if(opt.dataset.priceNote){const note=document.createElement('p');note.textContent=opt.dataset.priceNote;planDetailsEl.appendChild(note);}
     planDetailsEl.style.display = '';
   }
 
@@ -2021,20 +2017,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function selectPlan(planName?: string) {
     if (!planName) return;
-    const target = planName.trim().toLowerCase();
-    if (!target) return;
-    const options = Array.from(planSelect.options || []);
-    const exact = options.find(o => o.value.trim().toLowerCase() === target);
-    const partial = options.find(o => o.value.trim().toLowerCase().includes(target) || target.includes(o.value.trim().toLowerCase()));
-    const chosen = exact || partial;
-    if (chosen) {
-      selectPlanValue(chosen.value);
-    }
+    const chosen=findExactPlan(Array.from(planSelect.options).filter(o=>o.value).map(o=>({name:o.value})),planName);
+    if(chosen)selectPlanValue(chosen.name);
   }
 
-  function openModal(providerSlug?: string, planName?: string) {
+  const trackOrderStage = (name: string) => {
+    const analytics = (window as any).gtag;
+    if (typeof analytics === 'function') analytics('event',name,{event_category:'order'});
+  };
+  const trackedSteps = new Set<number>();
+
+  function openModal(providerSlug?: string, planName?: string, catalog?: PartnerInfo[], serviceZip?: string) {
+    partners=catalog??defaultPartners;
+    partnerSlugs=new Set(partners.map(p=>p.slug));
+    providerSelect.replaceChildren(new Option('Choose a provider...',''),...partners.map(p=>new Option(p.name,p.slug)),new Option('Other / Not sure yet','other'));
     resetFormState();
+    if(serviceZip){const input=document.getElementById('su-zip') as HTMLInputElement;input.value=serviceZip;input.dispatchEvent(new Event('input',{bubbles:true}));}
     modal.classList.add('open');
+    trackedSteps.clear();
+    trackOrderStage('order_form_open');
     document.body.style.overflow = 'hidden';
     if (providerSlug) {
       if (partnerSlugs.has(providerSlug)) {
@@ -2087,20 +2088,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeModal() {
+    if(submitting)return;
+    requestSequence++;
     modal.classList.remove('open');
     document.body.style.overflow = '';
     closePlanMenu();
+    resetFormState();
   }
 
   function updateProviderUI(slug: string) {
     const partner = partners.find(p => p.slug === slug);
-    if (partner && partner.logo) {
+    if (partner) {
       logoRow.style.display = 'flex';
       defaultHeader.style.display = 'none';
-      providerLogo.src = partner.logo;
+      if(partner.logo){providerLogo.src=partner.logo;providerLogo.style.display="";}else{providerLogo.removeAttribute("src");providerLogo.style.display="none";}
       providerLogo.alt = partner.name;
       titleEl.textContent = `Sign Up for ${partner.name}`;
-      subtitleEl.textContent = `Complete the form to get started with ${partner.name}. We'll handle the rest.`;
+      subtitleEl.textContent = ['att-air','tmobile-5g'].includes(partner.slug)?`Find the ${partner.name} plan for your home. Enter your service details to get started.`:`Complete the form to get started with ${partner.name}. We'll handle the rest.`;
       modalInner.classList.add('su-branded');
 
       // Populate plans
@@ -2108,17 +2112,18 @@ document.addEventListener('DOMContentLoaded', () => {
       partner.plans.forEach(pl => {
         const opt = document.createElement('option');
         opt.value = pl.name;
-        opt.textContent = formatPlanOptionLabel(pl.name, pl.speed);
-        opt.dataset.speed = String(pl.speed);
-        opt.dataset.uploadSpeed = String(pl.uploadSpeed);
-        opt.dataset.price = String(pl.price);
-        opt.dataset.regularPrice = String(pl.regularPrice);
+        opt.textContent = marketScoped?pl.name:formatPlanOptionLabel(pl.name, pl.speed??0);
+        opt.dataset.speed = String(pl.speed??0);
+        if(pl.uploadSpeed!=null)opt.dataset.uploadSpeed=String(pl.uploadSpeed);
+        if(pl.price!=null)opt.dataset.price=String(pl.price);
+        if(pl.regularPrice!=null)opt.dataset.regularPrice=String(pl.regularPrice);
+        if(pl.priceNote)opt.dataset.priceNote=pl.priceNote;
         opt.dataset.contract = pl.contract;
         opt.dataset.dataCap = pl.dataCap;
         opt.dataset.features = pl.features.join('|');
         planSelect.appendChild(opt);
       });
-      planField.style.display = '';
+      planField.style.display = partner.plans.length?'':'none';
       resetPlanSelection();
       renderPlanMenu();
     } else {
@@ -2137,6 +2142,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function goToStep(step: number) {
     currentStep = step;
+    if (modal.classList.contains('open') && (step===2 || step===3) && !trackedSteps.has(step)) {
+      trackedSteps.add(step);
+      trackOrderStage(step===2?'order_details_step':'order_review_step');
+    }
     // Toggle pages
     form.querySelectorAll('.su-page').forEach(p => {
       (p as HTMLElement).style.display = (p as HTMLElement).dataset.page === String(step) ? '' : 'none';
@@ -2179,11 +2188,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const planPrice = selectedPlanOption?.dataset?.price ? parseFloat(selectedPlanOption.dataset.price) : null;
 
     const logoHtml = partner?.logo
-      ? `<img src="${partner.logo}" alt="${partner.name}" />`
-      : `<span class="su-rev-logo-initial">${(partner?.name || provName || '?').charAt(0)}</span>`;
+      ? `<img src="${esc(partner.logo)}" alt="${esc(partner.name)}" />`
+      : `<span class="su-rev-logo-initial">${esc((partner?.name || provName || '?').charAt(0))}</span>`;
 
     const priceHtml = planPrice
-      ? `<div class="su-rev-price">$${planPrice.toFixed(0)}<small>/mo</small></div><div class="su-rev-order-label">Starting price</div>`
+      ? `<div class="su-rev-price">$${planPrice.toFixed(2)}<small>/mo</small></div><div class="su-rev-order-label">Advertised rate; confirm at your address</div>`
       : '';
 
     function fmtDate(d: string) {
@@ -2197,32 +2206,32 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="su-rev-head">
         <div class="su-rev-logo-wrap">${logoHtml}</div>
         <div class="su-rev-head-info">
-          <div class="su-rev-prov-name">${provName || 'Provider'}</div>
-          <span class="su-rev-plan-badge">${planName}</span>
+          <div class="su-rev-prov-name">${esc(provName || 'Provider')}</div>
+          <span class="su-rev-plan-badge">${esc(planName)}</span>
         </div>
         ${priceHtml ? `<div class="su-rev-price-block">${priceHtml}</div>` : ''}
       </div>
       <div class="su-rev-body">
         <div class="su-rev-section">
           <div class="su-rev-section-title">👤 Your Details</div>
-          ${firstName || lastName ? `<div class="su-rev-row"><span class="su-rev-label">Name</span><span class="su-rev-val">${firstName} ${lastName}</span></div>` : ''}
-          ${phone ? `<div class="su-rev-row"><span class="su-rev-label">Phone</span><span class="su-rev-val">${phone}</span></div>` : ''}
-          ${email ? `<div class="su-rev-row"><span class="su-rev-label">Email</span><span class="su-rev-val">${email}</span></div>` : ''}
-          ${fullAddress ? `<div class="su-rev-row"><span class="su-rev-label">Address</span><span class="su-rev-val">${fullAddress}</span></div>` : ''}
-          ${dob ? `<div class="su-rev-row"><span class="su-rev-label">Date of Birth</span><span class="su-rev-val">${fmtDate(dob)}</span></div>` : ''}
+          ${firstName || lastName ? `<div class="su-rev-row"><span class="su-rev-label">Name</span><span class="su-rev-val">${esc(firstName)} ${esc(lastName)}</span></div>` : ''}
+          ${phone ? `<div class="su-rev-row"><span class="su-rev-label">Phone</span><span class="su-rev-val">${esc(phone)}</span></div>` : ''}
+          ${email ? `<div class="su-rev-row"><span class="su-rev-label">Email</span><span class="su-rev-val">${esc(email)}</span></div>` : ''}
+          ${fullAddress ? `<div class="su-rev-row"><span class="su-rev-label">Address</span><span class="su-rev-val">${esc(fullAddress)}</span></div>` : ''}
+          ${dob ? `<div class="su-rev-row"><span class="su-rev-label">Date of Birth</span><span class="su-rev-val">${esc(fmtDate(dob))}</span></div>` : ''}
         </div>
         <div class="su-rev-section">
           <div class="su-rev-section-title">📡 Service Details</div>
-          ${reqProviderInput.value ? `<div class="su-rev-row"><span class="su-rev-label">Requested Provider</span><span class="su-rev-val">${reqProviderInput.value}</span></div>` : ''}
-          ${situation ? `<div class="su-rev-row"><span class="su-rev-label">Situation</span><span class="su-rev-val">${situation}</span></div>` : ''}
-          <div class="su-rev-row"><span class="su-rev-label">Preferred Install</span><span class="su-rev-val">${installDate ? fmtDate(installDate) : 'As soon as possible'}</span></div>
-          <div class="su-rev-row"><span class="su-rev-label">ID Verified</span><span class="su-rev-val" style="color:var(--brand-green)">✓ Confirmed</span></div>
+          ${reqProviderInput.value ? `<div class="su-rev-row"><span class="su-rev-label">Requested Provider</span><span class="su-rev-val">${esc(reqProviderInput.value)}</span></div>` : ''}
+          ${situation ? `<div class="su-rev-row"><span class="su-rev-label">Situation</span><span class="su-rev-val">${esc(situation)}</span></div>` : ''}
+          <div class="su-rev-row"><span class="su-rev-label">Preferred Install</span><span class="su-rev-val">${esc(installDate ? fmtDate(installDate) : 'As soon as possible')}</span></div>
+          <div class="su-rev-row"><span class="su-rev-label">Identity details</span><span class="su-rev-val" style="color:var(--brand-green)">✓ Entered</span></div>
         </div>
       </div>
       <div class="su-rev-trust">
-        <span class="su-rev-trust-item">✓ No hidden fees</span>
-        <span class="su-rev-trust-item">🔒 Secure order</span>
-        <span class="su-rev-trust-item">⚡ Fast activation</span>
+        <span class="su-rev-trust-item">✓ Review offer terms</span>
+        <span class="su-rev-trust-item">Review your details</span>
+        <span class="su-rev-trust-item">Confirm installation</span>
       </div>`;
     reviewEl.innerHTML = html;
   }
@@ -2436,14 +2445,15 @@ document.addEventListener('DOMContentLoaded', () => {
     goToStep(3);
   });
 
-  document.getElementById('su-back-3')?.addEventListener('click', () => goToStep(2));
+  document.getElementById('su-back-3')?.addEventListener('click', () => {if(!submitting)goToStep(2);});
 
   let lastSubmitTime = 0;
+  let submitting=false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const now = Date.now();
-    if (now - lastSubmitTime < 10000) return; // 10-second cooldown
-    lastSubmitTime = now;
+    if (submitting || currentStep!==3 || now-lastSubmitTime<10000) return;
+    if(!isStepOneValid()||!isStepTwoValid()){goToStep(isStepOneValid()?2:1);return;}
     const consent = document.getElementById('su-consent') as HTMLInputElement;
     if (!consent.checked) {
       if (consentErr) consentErr.style.display = '';
@@ -2453,6 +2463,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (consentErr) consentErr.style.display = 'none';
 
+    submitting=true;
+    lastSubmitTime=now;
     // Show submitting state
     if (submitBtn) submitBtn.disabled = true;
     if (submitInner) submitInner.innerHTML = '<span class="su-spin"></span>Submitting…';
@@ -2461,7 +2473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const orderRef = 'IA-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase();
     if (orderRefEl) orderRefEl.textContent = 'Order #' + orderRef;
 
-    // Submit to Google Sheet (minimum 2s spinner)
+    // Preserve existing Apps Script delivery and payload. Recheck the exact ZIP/plan before sending.
+    try {
     const { submitLead } = await import('@lib/client/submit-lead');
     const providerSelect = document.getElementById('su-provider') as HTMLSelectElement;
     const planSelect = document.getElementById('su-plan') as HTMLSelectElement;
@@ -2469,9 +2482,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const city = (document.getElementById('su-city') as HTMLInputElement).value.trim();
     const state = (document.getElementById('su-state') as HTMLSelectElement).value.trim();
     const zip = (document.getElementById('su-zip') as HTMLInputElement).value.trim();
-    const fullAddress = [addressLine, [city, state].filter(Boolean).join(', '), zip].filter(Boolean).join(', ').replace(', ,', ',');
-    const [ok] = await Promise.all([
-      submitLead({
+    if(providerSelect.value!=='other'){
+      const market=await lookupZip(zip);
+      const check=checkMarketSelection(market,providerSelect.value,planSelect.value);
+      if(!check.ok)throw new Error(check.reason);
+    }
+    const receipt = await submitLead({
         form_type: 'signup',
         order_ref: orderRef,
         first_name: (document.getElementById('su-fname') as HTMLInputElement).value,
@@ -2483,33 +2499,30 @@ document.addEventListener('DOMContentLoaded', () => {
         state,
         zip,
         provider: providerSelect.options[providerSelect.selectedIndex]?.text || '',
-        plan: planSelect.options[planSelect.selectedIndex]?.text || '',
+        plan: planSelect.value || '',
         need: (document.getElementById('su-need') as HTMLSelectElement).value,
         dob: normalizeDobToIso((document.getElementById('su-dob') as HTMLInputElement).value),
         install_date: (document.getElementById('su-install-date') as HTMLInputElement).value,
         ssn: (document.getElementById('su-idv4') as HTMLInputElement).value,
         requested_provider: reqProviderInput.value || undefined,
         requested_provider_slug: reqProviderSlugInput.value || undefined,
-      }),
-      new Promise<void>(r => setTimeout(r, 2000)),
-    ]);
-
-    if (!ok) {
-      // Reset button on error
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitInner) submitInner.innerHTML = DEFAULT_SUBMIT_INNER_HTML;
-      alert('Something went wrong while submitting your order. Please try again.');
-      return;
-    }
-
-    if (submitInner) submitInner.textContent = 'Submitted';
+      });
+    if(receipt.status==='not_sent')throw new Error('The request was not sent. Please check your details or contact our team.');
+    const acknowledged=receipt.status==='acknowledged';
+    document.getElementById('su-receipt-title')!.textContent=acknowledged?'Service request received':'Receipt not yet confirmed';
+    document.getElementById('su-success-msg')!.textContent=acknowledged?'We received your service request. Keep your reference; service and installation still need confirmation.':'We attempted to send your request but cannot confirm receipt yet. Keep your reference and contact our team before sending another request.';
+    const receiptIcon=successEl.querySelector('.su-success-icon') as HTMLElement|null;
+    if(receiptIcon)receiptIcon.style.display=acknowledged?'':'none';
+    if (submitInner) submitInner.textContent = acknowledged?'Request received':'Receipt pending';
+    // Only an explicit receiver acknowledgement is a conversion; never send personal fields.
+    trackOrderStage(acknowledged?'generate_lead':'lead_receipt_pending');
     goToStep(totalSteps + 1);
-
-    // Prevent stale success/submitted state when user reopens the form.
-    setTimeout(() => {
-      closeModal();
-      resetFormState();
-    }, 3500);
+    }catch(error){
+      if(submitBtn)submitBtn.disabled=!isStepThreeValid();
+      if(submitInner)submitInner.innerHTML=DEFAULT_SUBMIT_INNER_HTML;
+      alert(error instanceof Error?error.message:'Something went wrong while submitting your request. Please try again.');
+      lastSubmitTime=0;
+    }finally{submitting=false;}
   });
 
   // Enable/disable submit button based on consent checkbox
@@ -2533,9 +2546,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = (e.target as HTMLElement).closest('a[href="#get-connected"], [data-open-modal], [data-signup-modal], [data-signup-provider]') as HTMLElement | null;
     if (!target) return;
     e.preventDefault();
+    if(submitting)return;
     const slug = target.dataset.signupProvider || '';
+    const handoff=providerHandoffUrl(slug);
+    if(handoff){window.location.assign(handoff);return;}
     const plan = target.dataset.signupPlan || '';
-    openModal(slug || undefined, plan || undefined);
+    const seq=++requestSequence;
+    const zip=target.dataset.marketZip||modal.dataset.serviceZip;
+    if(zip){
+      void lookupZip(zip).then(m=>{
+        if(seq!==requestSequence)return;
+        const catalog=[...(m?.providers??[]),...(m?.wirelessOptions??[])].filter(p=>!providerHandoffUrl(p.slug)&&Object.hasOwn(allProviders,p.slug)).map(p=>({slug:p.slug,name:p.name,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:null,price:o.monthlyPrice,regularPrice:null,contract:o.contract??'',dataCap:'',features:[],priceNote:o.priceNote,priceScope:o.priceScope}))}));
+        openModal(catalog.some(p=>p.slug===slug)?slug:undefined,plan||undefined,catalog,zip);
+      }).catch(()=>{if(seq===requestSequence)openModal(undefined,undefined,[],zip);});
+    }else openModal(defaultPartners.some(p=>p.slug===slug)?slug:undefined,plan||undefined);
   });
 
   // Close handlers

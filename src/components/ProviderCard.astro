@@ -1,19 +1,29 @@
 ---
 import type { Provider } from '@lib/providers';
+import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
+import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import { formatPrice, formatSpeed, getMinPrice, getMaxSpeed, getSpeedValue, getSpeedUnit, getTypeLabel, isCallForPricing } from '@lib/providers';
 
 interface Props {
-  provider: Provider;
+  provider?: Provider;
+  marketProvider?: any;
   rank?: number;
   badge?: string;
   showPlans?: boolean;
   coverageStatus?: 'confirmed' | 'statewide' | 'nationwide';
 }
 
-const { provider, rank, badge, showPlans = false, coverageStatus } = Astro.props;
-const minPrice = getMinPrice(provider);
+const { provider:legacyProvider, marketProvider, rank, badge, showPlans = false, coverageStatus } = Astro.props;
+const provider:any=marketProvider?toOriginalProvider(marketProvider):legacyProvider;
+if(!provider)throw Error('Provider card requires a provider');
+const minPrice = marketProvider?advertisedPrice(provider):getMinPrice(provider);
 const maxSpeed = getMaxSpeed(provider);
-const callForPricing = isCallForPricing(provider);
+const requiresAddressCheck=marketProvider?.addressQualification===true;
+const handoff=providerHandoffUrl(provider.slug);
+const callForPricing = minPrice===null||isCallForPricing(provider);
+const planPrice=(plan:any)=>plan.promoPrice==null?'Check pricing':formatPrice(plan.promoPrice);
+const cardTerms=provider.startingPriceNote||provider.plans.find((o:any)=>o.promoPrice===minPrice)?.priceNote;
+const priceTitle=provider.startingPriceScope==='select-market'?'Select-market offer':provider.startingPriceScope==='regional-example'?'Published regional rate':'Advertised from';
 
 const badgeLabels: Record<string, string> = {
   'best-overall': 'Best Overall',
@@ -24,7 +34,7 @@ const badgeLabels: Record<string, string> = {
 
 <div class={`provider-card${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
 
-  {badge && (
+  {badge && !marketProvider && (
     <div class={`pc-badge pc-badge-${badge}`}>
       {badgeLabels[badge] ?? badge}
     </div>
@@ -34,13 +44,13 @@ const badgeLabels: Record<string, string> = {
   <div class="pc-col-logo">
     <a href={`/provider/${provider.slug}`} class="pc-logo-link" aria-label={`${provider.name} details`}>
       {provider.logo ? (
-        <img src={provider.logo} alt={`${provider.name} logo — ${provider.types.map(t => getTypeLabel(t)).join('/')} internet provider. Plans from ${formatPrice(minPrice)}/mo, speeds up to ${formatSpeed(maxSpeed)}. Compare plans and check availability at your address.`} width="160" height="80" loading="lazy" decoding="async" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" />
+        <img src={provider.logo} alt={`${provider.name} logo`} width="160" height="80" loading="lazy" decoding="async" />
       ) : (
         <div class="pc-logo-fallback">{provider.name.charAt(0)}</div>
       )}
     </a>
-    {provider.isPartner && (
-      <span class="pc-recommended-chip">Recommended</span>
+    {provider.isPartner && !requiresAddressCheck && !marketProvider && (
+      <span class="pc-recommended-chip">Service partner</span>
     )}
   </div>
 
@@ -48,19 +58,21 @@ const badgeLabels: Record<string, string> = {
   <div class="pc-col-info">
     <a href={`/provider/${provider.slug}`} class="pc-name">{provider.name}</a>
     {coverageStatus === 'confirmed' && (
-      <span class="pc-coverage-confirmed">&#10003; Confirmed in ZIP</span>
+      <span class="pc-coverage-confirmed">Reported in ZIP</span>
     )}
     {coverageStatus === 'statewide' && (
-      <span class="pc-coverage-statewide">Statewide</span>
+      <span class="pc-coverage-statewide">Reported in state</span>
     )}
     {coverageStatus === 'nationwide' && (
-      <span class="pc-coverage-nationwide">Nationwide</span>
+      <span class="pc-coverage-nationwide">Service areas</span>
     )}
+    {requiresAddressCheck && <span class="pc-address-note">Check service at your address</span>}
     <div class="pc-tags">
       {provider.types.map(t => (
         <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>
       ))}
     </div>
+    {provider.contract&&<p class="pc-contract">{provider.contract}</p>}
     {provider.promo && (
       <div class="pc-promo">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -75,24 +87,25 @@ const badgeLabels: Record<string, string> = {
   <!-- Column 3: Metrics -->
   <div class="pc-col-metrics">
     <div class="pc-metric">
-      <div class="pc-metric-label">Plans Starting At</div>
+      <div class="pc-metric-label">{priceTitle}</div>
       <div class="pc-metric-value">
         {callForPricing
-          ? <strong style="font-size:var(--text-base);">Call for current offer!</strong>
+          ? <strong style="font-size:var(--text-base);">Explore plans</strong>
           : <><strong>{formatPrice(minPrice)}</strong><span class="pc-metric-unit">/mo</span></>}
       </div>
+
     </div>
     <div class="pc-metric">
-      <div class="pc-metric-label">Speeds Up To</div>
+      <div class="pc-metric-label">{requiresAddressCheck?'Download speed':'Download up to'}</div>
       <div class="pc-metric-value">
-        <strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span>
+        {maxSpeed>0?<><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">Explore plans</strong>}
       </div>
     </div>
   </div>
 
   <!-- Column 4: Actions -->
   <div class="pc-col-actions">
-    {provider.rating && (
+    {!marketProvider && !!provider.rating && (
       <div class="pc-rating">
         <div class="pc-rating-stars-row">
           <span class="pc-stars">{'★'.repeat(Math.floor(provider.rating))}<span class="pc-stars-empty">{'★'.repeat(5 - Math.floor(provider.rating))}</span></span>
@@ -107,66 +120,74 @@ const badgeLabels: Record<string, string> = {
       </div>
     )}
     <a
-      href="#get-connected"
+      href={handoff||"#get-connected"}
       class="pc-btn-primary"
-      data-signup-provider={provider.slug}
-      data-event="provider-signup"
+      target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined}
+      data-signup-provider={handoff?undefined:provider.slug}
+      data-provider-handoff={handoff?provider.slug:undefined}
+      data-event={handoff?"provider_checkout_handoff":"provider-signup"}
       data-event-category="conversion"
-      data-event-label={`signup-${provider.slug}`}
+      data-event-label={handoff?"starlink":`signup-${provider.slug}`}
     >
-      Get Connected
+      {handoff?'Shop Starlink':requiresAddressCheck?'Check Availability':'Get Connected'}
     </a>
-    <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug}>
+    <button type="button" class="pc-btn-secondary pc-view-plans-btn" data-provider-slug={provider.slug} aria-haspopup="dialog">
       View Plans
     </button>
   </div>
+  {cardTerms && <details class="pc-offer-terms">
+    <summary>Price and eligibility details</summary>
+    <p>{cardTerms}</p>
+  </details>}
 
 </div>
 
 <!-- Plans Modal -->
 <div class="pc-modal-overlay" data-modal-for={provider.slug} style="display:none;">
-  <div class="pc-modal">
+  <div class="pc-modal" role="dialog" aria-modal="true" aria-label={`${provider.name} plans`}>
     <div class="pc-modal-header">
       <div style="display:flex;align-items:center;gap:12px;">
         {provider.logo ? (
-          <img src={provider.logo} alt={`${provider.name} internet provider logo`} width="40" height="40" style="object-fit:contain;" />
+          <img src={provider.logo} alt={`${provider.name} internet provider logo`} width="40" height="40" loading="lazy" decoding="async" style="object-fit:contain;" />
         ) : (
           <span style="font-weight:800;font-size:var(--text-xl);color:var(--brand-blue);">{provider.name.charAt(0)}</span>
         )}
         <div>
           <div style="font-weight:700;font-size:var(--text-lg);">{provider.name} Plans</div>
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{provider.plans.length} plans available</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{provider.plans.length} advertised plans</div>
         </div>
       </div>
       <button type="button" class="pc-modal-close" aria-label="Close">&times;</button>
     </div>
     <div class="pc-modal-body">
       {provider.plans.map((plan, i) => (
-        <div class={`pc-modal-plan ${i === Math.floor(provider.plans.length / 2) ? 'pc-modal-plan--featured' : ''}`}>
-          {i === Math.floor(provider.plans.length / 2) && (
+        <div class={`pc-modal-plan ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'pc-modal-plan--featured' : ''}`}>
+          {!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) && (
             <span class="badge badge-blue" style="font-size:0.6rem;margin-bottom:8px;">Most Popular</span>
           )}
           <div class="pc-modal-plan-name">{plan.name}</div>
-          <div class="pc-modal-plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
+          <div class="pc-modal-plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
+          <div class="pc-modal-price-block">
           {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{plan.pricePrefix}</div>}
           <div class="pc-modal-plan-price">
-            {formatPrice(plan.promoPrice)}<span>/mo</span>
+            {planPrice(plan)}{plan.promoPrice!=null&&<span>/mo</span>}
           </div>
-          {plan.promoPrice < plan.price && (
+          {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
             <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-decoration:line-through;">Reg. {formatPrice(plan.price)}/mo</div>
           )}
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;">{plan.contract} contract · {plan.dataCap}</div>
+          </div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:4px;">{plan.priceNote||[plan.contract,plan.dataCap].filter(Boolean).join(" · ")}</div>
           <ul class="pc-modal-plan-features">
             {plan.features.slice(0, 3).map(f => <li>{f}</li>)}
           </ul>
-          <a href="#get-connected" class="btn btn-cta w-full" style="margin-top:auto;font-size:var(--text-sm);" data-signup-provider={provider.slug} data-signup-plan={plan.name}>
-            Get This Plan
+          <a href={handoff||"#get-connected"} class="btn btn-cta w-full" style="margin-top:auto;font-size:var(--text-sm);" target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined} data-signup-provider={handoff?undefined:provider.slug} data-signup-plan={handoff?undefined:plan.name} data-provider-handoff={handoff?provider.slug:undefined} data-event={handoff?"provider_checkout_handoff":undefined} data-event-label={handoff?"starlink":undefined}>
+            {handoff?'Shop Starlink':requiresAddressCheck?'Check This Plan':'Get This Plan'}
           </a>
         </div>
       ))}
     </div>
     <div class="pc-modal-footer">
-      <a href={`/provider/${provider.slug}`} style="font-size:var(--text-sm);color:var(--brand-blue);">See full {provider.name} review &rarr;</a>
+      <a href={`/provider/${provider.slug}`} style="font-size:var(--text-sm);color:var(--brand-blue);">Explore {provider.name} internet &rarr;</a>
     </div>
   </div>
 </div>
@@ -174,25 +195,25 @@ const badgeLabels: Record<string, string> = {
 {showPlans && (
   <div class="grid grid-3" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
     {provider.plans.map((plan, i) => (
-      <div class={`plan-card ${i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
+      <div class={`plan-card ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
-        <div class="plan-speed">{plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'}</div>
-        <div class="plan-speed-unit">download speed</div>
-        {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
+        <div class="plan-speed-block"><div class="plan-speed">{plan.speed>0?(plan.speed >= 1000 ? (plan.speed / 1000).toFixed(plan.speed % 1000 === 0 ? 0 : 1) + ' Gbps' : plan.speed + ' Mbps'):'Check speed at your address'}</div>
+        <div class="plan-speed-unit">download speed</div></div>
+        <div class="plan-rate-block">{plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
         <div class="plan-price">
-          {formatPrice(plan.promoPrice)} <span>/mo</span>
+          {planPrice(plan)} {plan.promoPrice!=null&&<span>/mo</span>}
         </div>
-        {plan.promoPrice < plan.price && (
+        {plan.promoPrice!=null && plan.price!=null && plan.promoPrice < plan.price && (
           <div class="plan-original-price">Reg. {formatPrice(plan.price)}/mo</div>
-        )}
+        )}</div>
         <div style="margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--text-tertiary);">
-          {plan.contract} contract · {plan.dataCap} data
+          {plan.priceNote||[plan.contract,plan.dataCap].filter(Boolean).join(" · ")}
         </div>
         <ul class="plan-features">
           {plan.features.map(f => <li>{f}</li>)}
         </ul>
-        <a href="#get-connected" class="btn btn-cta w-full" style="margin-top: var(--space-lg);" data-signup-provider={provider.slug}>
-          Get Connected
+        <a href={handoff||"#get-connected"} class="btn btn-cta w-full" style="margin-top: var(--space-lg);" target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined} data-signup-provider={handoff?undefined:provider.slug} data-signup-plan={handoff?undefined:plan.name} data-provider-handoff={handoff?provider.slug:undefined} data-event={handoff?"provider_checkout_handoff":undefined} data-event-label={handoff?"starlink":undefined}>
+          {handoff?'Shop Starlink':'Get Connected'}
         </a>
       </div>
     ))}
@@ -1457,6 +1478,69 @@ const badgeLabels: Record<string, string> = {
       gap: 12px;
     }
   }
+  /* Phase 6: original four-column layout, responsive without fixed-width overflow. */
+  .provider-card{grid-template-columns:minmax(112px,18%) minmax(0,1fr) minmax(0,29%) minmax(125px,19%);gap:0;min-height:0;overflow:hidden;box-shadow:0 4px 18px rgba(10,23,55,.045);border-width:1px;border-left:3px solid var(--brand-blue)}
+  .pc-col-logo,.pc-col-info,.pc-col-metrics,.pc-col-actions{min-width:0;padding:clamp(12px,1.5vw,20px)}
+  .pc-logo-link{width:100%;max-width:164px;height:82px;padding:9px;border:0;box-shadow:none}
+  .pc-name{white-space:normal;overflow-wrap:anywhere}.pc-contract{font-size:var(--text-xs);color:var(--text-secondary);margin:0;overflow-wrap:anywhere}
+  .pc-metric-value{flex-wrap:wrap;white-space:normal}.pc-metric{min-width:0;max-width:100%}.pc-col-metrics p{font-size:var(--text-xs);overflow-wrap:anywhere;line-height:1.45}.pc-btn-primary,.pc-btn-secondary{white-space:normal;min-width:0;width:100%;min-height:44px;text-align:center}
+  @media(max-width:900px){.provider-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}.pc-col-logo{grid-column:1;grid-row:1;border:0;align-self:center}.pc-col-info{grid-column:2;grid-row:1;padding:14px}.pc-col-metrics{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--border);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;text-align:left}.pc-col-actions{grid-column:1/-1;grid-row:3;padding:0 14px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pc-logo-link{max-width:148px;height:70px}.pc-col-metrics .pc-metric{width:auto}.pc-recommended-chip{white-space:normal;text-align:center}}
+  @media(max-width:400px){.pc-col-logo,.pc-col-info{padding:10px}.pc-col-actions{grid-template-columns:minmax(0,1fr)}.pc-col-metrics{grid-template-columns:minmax(0,1fr);gap:8px}.pc-col-metrics .pc-metric-value{justify-content:flex-start}.pc-name{font-size:var(--text-base)}}
+  @media(prefers-reduced-motion:reduce){.provider-card,.provider-card:hover{transition:none;transform:none}}
+
+  /* Desktop density: terms span both metrics rather than forcing a tall narrow price column. */
+  @media(min-width:901px){
+    .provider-card{grid-template-columns:minmax(130px,17%) minmax(0,1fr) minmax(0,33%) minmax(140px,19%);padding:0;gap:0;align-items:center}
+    .provider-card .pc-col-logo,.provider-card .pc-col-info,.provider-card .pc-col-metrics,.provider-card .pc-col-actions{padding:14px 12px;min-width:0}
+    .provider-card .pc-logo-link{height:76px;max-width:175px;padding:0}
+    .provider-card .pc-col-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;align-content:center;border-right:0}
+    .provider-card .pc-col-metrics .pc-metric{display:contents}
+    .provider-card .pc-metric-label{grid-row:1;white-space:normal;margin:0;text-align:left;line-height:1.25}
+    .provider-card .pc-metric-value{grid-row:2;justify-content:flex-start;text-align:left;line-height:1.1;gap:4px}
+    .provider-card .pc-metric-value strong{font-size:clamp(24px,2.4vw,34px);font-variant-numeric:tabular-nums;font-weight:900}
+    .provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(21px,2.1vw,30px)}
+    .provider-card .pc-col-metrics p{grid-row:3;grid-column:1/-1;margin:0!important;text-align:left;line-height:1.35}
+    .provider-card .pc-col-actions{gap:8px}.provider-card .pc-col-actions>*{min-height:44px}
+  }
+  /* Mobile shopping: keep brand recognition and readable terms without stacked metric/action blocks. */
+  @media(max-width:768px){
+    .provider-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:12px;gap:7px 10px;min-height:0;border-radius:10px;align-items:start;background:#fff;border:1px solid #cbd5e1;box-shadow:0 2px 5px rgba(15,23,42,.06)}
+    .provider-card.provider-card--partner{background:#fff;border:1px solid #cbd5e1}
+    .provider-card::before{display:none}
+    .provider-card .pc-col-logo{grid-column:1;grid-row:1;align-self:center;min-width:0;padding:0;border:0;gap:4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .provider-card .pc-logo-link{width:100%;max-width:165px;height:62px;padding:0;margin:0;min-height:0}
+    .provider-card .pc-logo-link img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+    .provider-card .pc-recommended-chip{display:none}
+    .provider-card .pc-address-note{font-size:12px;line-height:1.3;font-weight:600;color:var(--text-secondary)}
+    .provider-card .pc-col-info{grid-column:2;grid-row:1;padding:0;gap:3px;min-width:0;min-height:0;border:0;align-items:flex-start;justify-content:center;align-self:center;text-align:left}
+    .provider-card .pc-name{font-size:17px;line-height:1.16;font-weight:800;margin:0;overflow-wrap:anywhere}
+    .provider-card .pc-tags{gap:4px;margin:0;flex-wrap:wrap;justify-content:flex-start}
+    .provider-card .pc-tags :global(.tag){font-size:11px;line-height:1.25;padding:2px 6px}
+    .provider-card .pc-contract,.provider-card .pc-promo{font-size:12px;line-height:1.3;margin:0;padding:0;max-width:100%;overflow-wrap:anywhere}
+    .provider-card .pc-col-metrics{grid-column:1/-1;grid-row:2;padding:8px 0 0;gap:4px 8px;min-height:0;border:0;border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;text-align:left}
+    .provider-card .pc-col-metrics .pc-metric{display:contents}
+    .provider-card .pc-metric-label{font-size:11px;line-height:1.25;margin:0;grid-row:1;text-align:left;white-space:normal;overflow-wrap:anywhere;letter-spacing:.02em}
+    .provider-card .pc-metric-value{grid-row:2;font-size:24px;line-height:1.1;margin:0;gap:3px;justify-content:flex-start;align-items:baseline;min-width:0;flex-wrap:wrap}
+    .provider-card .pc-metric-value strong{font-size:clamp(25px,7.2vw,31px);font-variant-numeric:tabular-nums;font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+    .provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(21px,6vw,27px)}
+    .provider-card .pc-metric-unit{font-size:12px;white-space:nowrap}
+    .provider-card .pc-col-metrics p{grid-column:1/-1;grid-row:3;font-size:12px;line-height:1.35;margin:2px 0 0!important;text-align:left}
+    .provider-card .pc-col-actions{grid-column:1/-1;grid-row:3;padding:3px 0 0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-height:0}
+    .provider-card .pc-rating{grid-column:1/-1}
+    .provider-card .pc-btn-primary,.provider-card .pc-btn-secondary{width:100%;min-width:0;min-height:44px;font-size:13px;font-weight:800;padding:7px 5px;margin:0;line-height:1.2;white-space:normal;overflow-wrap:anywhere;box-shadow:none;border-radius:8px}
+    .provider-card .pc-badge{position:static;grid-column:1/-1;grid-row:auto;justify-self:start;margin:0;transform:none}
+    .provider-card:has(.pc-badge) .pc-col-logo,.provider-card:has(.pc-badge) .pc-col-info{grid-row:2}
+    .provider-card:has(.pc-badge) .pc-col-metrics{grid-row:3}.provider-card:has(.pc-badge) .pc-col-actions{grid-row:4}
+    .pc-modal-header{padding:12px;gap:8px}.pc-modal-header img{width:90px;height:44px;max-width:30vw}.pc-modal-close{min-width:44px;min-height:44px;flex-shrink:0}
+    .pc-modal-body{padding:10px;gap:8px}.pc-modal-plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;padding:12px;align-items:start;min-width:0}
+    .pc-modal-plan>*{min-width:0;overflow-wrap:anywhere}.pc-modal-plan-name{grid-column:1/-1;font-size:15px;font-weight:800;margin:0}
+    .pc-modal-plan-speed{font-size:21px;align-self:center}.pc-modal-plan-price{font-size:24px;font-weight:900;margin:0;text-align:right}.pc-modal-price-block{grid-column:2!important;text-align:right;min-width:0;align-self:center}
+    .pc-modal-plan>div:not(.pc-modal-plan-name):not(.pc-modal-plan-speed):not(.pc-modal-price-block),.pc-modal-plan-features,.pc-modal-plan>.badge,.pc-modal-plan>a{grid-column:1/-1}
+    .pc-modal-plan-features{margin:0;display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px}.pc-modal-plan-features li{padding:2px 0}
+    .pc-modal-plan>a{min-height:44px;padding:9px 10px!important;font-size:14px!important;line-height:1.2;margin-top:4px!important;font-weight:800;box-shadow:none}
+    .pc-modal-footer{padding:10px 14px}
+  }
+
 </style>
 
 <script>
@@ -1464,21 +1548,26 @@ const badgeLabels: Record<string, string> = {
     document.querySelectorAll<HTMLElement>('.pc-modal-overlay').forEach((m) => {
       m.style.display = 'none';
     });
-    document.body.style.overflow = '';
+    if(!document.getElementById('signup-modal')?.classList.contains('open'))document.body.style.overflow = '';
   }
 
   // Move all plan modals to document.body so they escape any
   // parent stacking contexts (transforms, overflow:hidden, etc.)
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll<HTMLElement>('.pc-modal-overlay').forEach((m) => {
-      document.body.appendChild(m);
+    document.querySelectorAll<HTMLElement>('.provider-card').forEach((card,i) => {
+      const overlay=card.nextElementSibling as HTMLElement|null;
+      const button=card.querySelector<HTMLElement>('.pc-view-plans-btn');
+      if(!overlay?.classList.contains('pc-modal-overlay')||!button)return;
+      overlay.id='provider-plans-'+i;
+      button.setAttribute('aria-controls',overlay.id);
+      document.body.appendChild(overlay);
     });
   });
 
   document.addEventListener('click', (e) => {
     // If a sign-up CTA is clicked from inside the plan modal, close the modal first
     // so the SignUpForm behind it becomes visible immediately.
-    const signupTrigger = (e.target as HTMLElement).closest('[data-signup-provider]') as HTMLElement | null;
+    const signupTrigger = (e.target as HTMLElement).closest('[data-signup-provider], [data-provider-handoff]') as HTMLElement | null;
     if (signupTrigger && signupTrigger.closest('.pc-modal-overlay')) {
       closeAllPlanModals();
       // Let the event continue bubbling — SignUpForm's delegated listener will catch it.
@@ -1488,9 +1577,9 @@ const badgeLabels: Record<string, string> = {
     // Open modal
     const btn = (e.target as HTMLElement).closest('.pc-view-plans-btn') as HTMLElement | null;
     if (btn) {
-      const slug = btn.getAttribute('data-provider-slug');
+      const id = btn.getAttribute('aria-controls');
       closeAllPlanModals();
-      const modal = document.querySelector<HTMLElement>(`.pc-modal-overlay[data-modal-for="${slug}"]`);
+      const modal = id?document.getElementById(id):null;
       if (modal) {
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
@@ -1527,3 +1616,11 @@ const badgeLabels: Record<string, string> = {
     if (e.key === 'Escape') closeAllPlanModals();
   });
 </script>
+
+<style>
+  .pc-offer-terms {grid-column:1/-1; width:100%; border-top:1px solid var(--border); background:var(--bg-secondary); padding:0 1rem}
+  .pc-offer-terms summary {cursor:pointer; width:fit-content; padding:.7rem 0; color:var(--brand-blue); font-weight:700; font-size:.875rem}
+  .pc-offer-terms p {margin:0 0 .85rem; max-width:78ch; line-height:1.55; color:var(--text-secondary)}
+  .provider-card .pc-col-info {align-self:center}
+  @media(max-width:900px){.pc-offer-terms {grid-row:auto}}
+</style>

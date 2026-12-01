@@ -30,7 +30,7 @@ const alternatives = getAllProviders()
   .sort((a, b) => {
     if (a.isPartner && !b.isPartner) return -1;
     if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
+    return 0;
   })
   .slice(0, 8);
 
@@ -53,7 +53,7 @@ const schemas = [
 ---
 <Base
   title={`${provider.name} Speed Test \u2014 Check ${provider.name} Internet Speed`}
-  description={`Run a free ${provider.name} speed test. Check your download and upload speed instantly. Not fast enough? See every other provider available at your address.`}
+  description={`Run a free ${provider.name} speed test. Check your download and upload speed instantly. Not fast enough? Compare other partner plans for your address.`}
   schema={schemas}
 >
   <section class="section" style="padding-top: var(--space-xl);">

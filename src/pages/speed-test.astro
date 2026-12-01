@@ -13,7 +13,7 @@ const speedTestFaqs = [
   },
   {
     question: 'What is a good internet speed for home use?',
-    answer: 'The FCC defines broadband as 25 Mbps download, but most modern households need at least 100 Mbps. Homes with 4K streaming, gaming, remote work, and smart devices benefit from 300 Mbps to 1 Gbps fiber internet.',
+    answer: 'Choose speed based on simultaneous devices, upload needs, latency and Wi-Fi quality. Households with several 4K streams, large downloads and video calls may benefit from 300 Mbps or higher; compare actual local plans.',
   },
   {
     question: 'Why is my WiFi speed slower than my plan speed?',
@@ -256,7 +256,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
 
       </div>
 
-      <p class="st-freshness">Last updated {monthYear} &middot; Powered by Cloudflare CDN endpoints &middot; Trusted by 100K+ users</p>
+      <p class="st-freshness">Powered by Cloudflare CDN endpoints</p>
 
       <!-- ZIP Capture Module -->
       <div id="zip-capture" class="card st-zip-capture" style="display:none;">
@@ -345,7 +345,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
               <span class="badge badge-blue">50+ Mbps</span>
               <span class="text-sm text-secondary">HD streaming on 1-2 devices simultaneously</span>
             </div>
-            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">The FCC defines broadband as 25 Mbps, but this is a bare minimum.</p>
+            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">The FCC fixed broadband benchmark is 100 Mbps download and 20 Mbps upload; your household needs may differ.</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:var(--space-md);">Power Usage (3-5 people)</h4>
@@ -471,7 +471,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-factor-card">
             <h4>Network Congestion</h4>
-            <p class="text-sm text-secondary">Cable internet is shared with your neighborhood. During peak hours (7-11 PM), your internet connection speed can drop 30-60%. Fiber connections are dedicated, so speed stays consistent 24/7. Run your speed test at different times to check.</p>
+            <p class="text-sm text-secondary">Network demand and equipment can affect performance on any connection type. Run your speed test at different times to check consistency.</p>
           </div>
           <div class="card st-factor-card">
             <h4>Number of Devices</h4>
@@ -558,7 +558,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     <div class="container container--narrow">
       <div class="st-not-happy-card">
         <h3>Not Getting the Speed You Pay For?</h3>
-        <p>You may be overpaying for underperforming internet. Our experts compare every provider at your exact address and can switch you to a faster plan — often at a lower price.</p>
+        <p>You may be overpaying for underperforming internet. Compare partner plans and prices, then check service at your address.</p>
         <div class="st-not-happy-actions">
           <a href="/switch" class="btn btn-primary">Switch Provider</a>
           <a href="/providers" class="btn btn-secondary">Compare All Options</a>
@@ -582,7 +582,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-prov-card">
             <h4>AT&T / AT&T Fiber Speed Test</h4>
-            <p class="text-sm text-secondary">AT&T offers both DSL (legacy) and fiber. AT&T Fiber delivers symmetrical speeds up to 5 Gbps. If your AT&T speed test shows under 100 Mbps, you may still be on DSL — fiber upgrades are expanding rapidly.</p>
+            <p class="text-sm text-secondary">AT&T offers both DSL (legacy) and fiber. AT&T Fiber delivers symmetrical speeds up to 5 Gbps. Your speed test alone cannot identify which network serves your home.</p>
           </div>
           <div class="card st-prov-card">
             <h4>Verizon 5G Home Internet Speed Test</h4>
@@ -856,17 +856,15 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     for (let i = 0; i < rounds; i++) {
       const start = performance.now();
       try {
-        await fetch(PING_ENDPOINT, { cache: 'no-store', mode: 'cors' });
+        const response = await fetch(PING_ENDPOINT, { cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(20000) });
+        if (!response.ok) throw new Error('Latency endpoint unavailable');
+        await response.arrayBuffer();
         pings.push(performance.now() - start);
-      } catch {
-        // fallback: measure to own origin
-        const start2 = performance.now();
-        await fetch('/robots.txt?_=' + Date.now(), { cache: 'no-store' });
-        pings.push(performance.now() - start2);
-      }
+      } catch { /* Ignore failed samples. */ }
     }
     // Drop highest, average the rest
     pings.sort((a, b) => a - b);
+    if (pings.length < 2) return NaN;
     pings.pop();
     return pings.reduce((a, b) => a + b, 0) / pings.length;
   }
@@ -883,7 +881,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       const start = performance.now();
 
       try {
-        const response = await fetch(url, { cache: 'no-store', mode: 'cors' });
+        const response = await fetch(url, { cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(20000) });
         if (!response.ok) throw new Error('fetch failed');
 
         const reader = response.body?.getReader();
@@ -903,30 +901,20 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           }
         } else {
           // Fallback if ReadableStream not available
-          await response.arrayBuffer();
-          received = size;
+          received = (await response.arrayBuffer()).byteLength;
         }
 
         const elapsed = (performance.now() - start) / 1000;
-        if (elapsed > 0 && i > 0) {
+        if (elapsed > 0 && received > 0 && i > 0) {
           // Skip warmup (first chunk)
           speeds.push((received * 8) / (elapsed * 1_000_000));
         }
-      } catch {
-        // Fallback: download from own origin
-        const fallbackStart = performance.now();
-        try {
-          const res = await fetch('/robots.txt?_=' + Date.now(), { cache: 'no-store' });
-          await res.text();
-          // Very small file — estimate based on typical broadband
-          speeds.push(50 + Math.random() * 100);
-        } catch {}
-      }
+      } catch { /* No invented speed or origin fallback. */ }
 
       totalPct += pctPerChunk;
     }
 
-    if (speeds.length === 0) return 0;
+    if (speeds.length === 0) return NaN;
     // Use median for stability
     speeds.sort((a, b) => a - b);
     const mid = Math.floor(speeds.length / 2);
@@ -945,34 +933,28 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       const start = performance.now();
 
       try {
-        await fetch(UL_ENDPOINT, {
+        const response = await fetch(UL_ENDPOINT, {
           method: 'POST',
           mode: 'cors',
           body: data,
           cache: 'no-store',
+          signal: AbortSignal.timeout(20000),
         });
+        if (!response.ok) throw new Error('Upload endpoint unavailable');
+        await response.arrayBuffer();
 
         const elapsed = (performance.now() - start) / 1000;
         if (elapsed > 0 && i > 0) {
           speeds.push((size * 8) / (elapsed * 1_000_000));
         }
-      } catch {
-        // Fallback: measure upload to own origin
-        try {
-          const smallData = new ArrayBuffer(10_000);
-          const fStart = performance.now();
-          await fetch('/', { method: 'POST', body: smallData, cache: 'no-store' }).catch(() => {});
-          const fElapsed = (performance.now() - fStart) / 1000;
-          if (fElapsed > 0) speeds.push((10_000 * 8) / (fElapsed * 1_000_000));
-        } catch {}
-      }
+      } catch { /* Ignore failed uploads. */ }
 
       totalPct += pctPerChunk;
       const lastSpeed = speeds.length > 0 ? speeds[speeds.length - 1] : 0;
       onProgress(lastSpeed, Math.min(totalPct, 100));
     }
 
-    if (speeds.length === 0) return 0;
+    if (speeds.length === 0) return NaN;
     speeds.sort((a, b) => a - b);
     const mid = Math.floor(speeds.length / 2);
     return speeds.length % 2 !== 0 ? speeds[mid] : (speeds[mid - 1] + speeds[mid]) / 2;
@@ -985,14 +967,15 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     for (let i = 0; i < rounds; i++) {
       const start = performance.now();
       try {
-        await fetch(PING_ENDPOINT, { cache: 'no-store', mode: 'cors' });
-      } catch {
-        await fetch('/robots.txt?_=' + Date.now(), { cache: 'no-store' }).catch(() => {});
-      }
+        const response = await fetch(PING_ENDPOINT, { cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(20000) });
+        if (!response.ok) throw new Error('Latency endpoint unavailable');
+        await response.arrayBuffer();
+      } catch { continue; }
       const ms = performance.now() - start;
       pings.push(ms);
       if (onProgress) onProgress(ms, i, rounds);
     }
+    if (pings.length < 2) return NaN;
     let diffs = 0;
     for (let i = 1; i < pings.length; i++) {
       diffs += Math.abs(pings[i] - pings[i - 1]);
@@ -1085,40 +1068,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     return { num: `${Math.round(n)}`, unit: 'Mbps' };
   }
 
-  function getConnectionScore(down: number, up: number, ping: number, fiber: number): number {
-    let score = 100;
-    const fiberPenalty = Math.min((down / fiber) * 100, 100);
-    score -= Math.max(0, 55 - fiberPenalty);
-    if (up < 50) score -= 18;
-    else if (up < 100) score -= 10;
-    else if (up < 300) score -= 4;
-    if (ping > 40) score -= 16;
-    else if (ping > 25) score -= 10;
-    else if (ping > 15) score -= 5;
-    return Math.max(46, Math.min(94, Math.round(score)));
-  }
-
-  function getPerformanceLabel(fiberRatio: number): string {
-    if (fiberRatio < 0.12) return 'Your speed could be much better';
-    if (fiberRatio < 0.25) return 'You are leaving speed on the table';
-    if (fiberRatio < 0.45) return 'Good speed, but your home can feel much faster';
-    if (fiberRatio < 0.7) return 'Almost there - a faster plan can remove slowdowns';
-    return 'Strong speed - now make sure you are not overpaying';
-  }
-
-  function getGrade(dl: number, ul: number, ping: number, jitter: number): { letter: string; color: string } {
-    const score = getConnectionScore(dl, ul, ping, 5000);
-    if (score >= 88) return { letter: 'A', color: '#22d3ee' };
-    if (score >= 78) return { letter: 'B+', color: '#34d399' };
-    if (score >= 68) return { letter: 'B', color: '#a3e635' };
-    if (score >= 58) return { letter: 'C+', color: '#fbbf24' };
-    if (score >= 50) return { letter: 'C', color: '#f97316' };
-    return { letter: 'D', color: '#ef4444' };
-  }
-
   function showResultsModal(dl: number, ul: number, ping: number, jitter: number) {
-    const fiberMbps = 5000;
-    const relativeToFiber = Math.min(dl / fiberMbps, 1);
 
     // Populate metrics in the hero area (behind the modal)
     if (stMetrics) stMetrics.style.display = '';
@@ -1137,27 +1087,12 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     if (stModalPing) stModalPing.textContent = `${ping.toFixed(0)} ms`;
     if (stModalJitter) stModalJitter.textContent = `${jitter.toFixed(1)} ms`;
 
-    const perfLabel = getPerformanceLabel(relativeToFiber);
-    const grade = getGrade(dl, ul, ping, jitter);
+    const perfLabel = 'Your measured connection performance';
     if (stResultLabel) stResultLabel.textContent = perfLabel;
-    if (stGradeBadge) {
-      stGradeBadge.textContent = grade.letter;
-      stGradeBadge.style.borderColor = grade.color;
-      stGradeBadge.style.color = grade.color;
-      stGradeBadge.style.boxShadow = `0 0 20px ${grade.color}33, inset 0 0 15px ${grade.color}1a`;
-    }
+    if (stGradeBadge) { stGradeBadge.style.display = 'none'; }
 
-    // Conversion message
-    if (stResultSub) {
-      const fiberX = Math.round(5000 / Math.max(dl, 1));
-      if (dl < 100) {
-        stResultSub.textContent = `Right now your connection can struggle during calls, streaming, and peak-hour usage. You could get up to ${fiberX}\u00d7 faster speed at this same address.`;
-      } else if (fiberX > 2) {
-        stResultSub.textContent = `You are doing okay, but you could feel a huge upgrade every day. Plans up to ${fiberX}\u00d7 faster may be available where you live.`;
-      } else {
-        stResultSub.textContent = 'Your speed is solid. Now make sure you are not paying too much for it - compare deals in your area.';
-      }
-    }
+    // Compare actual plans, not an assumed available upgrade.
+    if (stResultSub) stResultSub.textContent = 'Compare your measured speeds with your current plan, then shop available options for your address.';
 
     // Show modal with slight delay for dramatic effect
     setTimeout(() => {
@@ -1222,6 +1157,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       const stopPingProg = animatePhaseProgress(0, 8, MIN_PHASE_MS.ping);
       const pingResult = await withMinDuration(() => measurePing(7), MIN_PHASE_MS.ping);
       stopPingProg();
+      if (!Number.isFinite(pingResult)) throw new Error('No measurable latency');
       progressFill.style.width = '8%';
 
       // Phase 2: Download — gauge active, 6 seconds
@@ -1240,6 +1176,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         if (stScaleMax) stScaleMax.textContent = formatSpeed(phaseGaugeMax);
       }), MIN_PHASE_MS.download);
       stopDlProg();
+      if (!Number.isFinite(dlResult) || dlResult <= 0) throw new Error('No measurable download');
       progressFill.style.width = '48%';
       phaseGaugeMax = Math.max(phaseGaugeMax, adaptiveGaugeMax(dlResult));
 
@@ -1264,9 +1201,8 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         if (ulDone) return;
         ulDisplay += (ulTarget - ulDisplay) * 0.12;
         if (ulTarget > 0) {
-          // Add slight realistic fluctuation when real test is done but padding
-          const jitter = ulTarget > 0 ? (Math.random() - 0.5) * ulTarget * 0.04 : 0;
-          const displayVal = Math.max(0, ulDisplay + jitter);
+          // Smooth the measured sample during the progress display
+          const displayVal = Math.max(0, ulDisplay);
           setLiveGauge(Math.min(displayVal / phaseGaugeMax, 0.95), displayVal);
           if (stScaleMax) stScaleMax.textContent = formatSpeed(phaseGaugeMax);
         }
@@ -1282,7 +1218,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       stopUlProg();
       progressFill.style.width = '88%';
 
-      if (dlResult <= 0 && ulResult <= 0) {
+      if (![dlResult, ulResult, pingResult].every(Number.isFinite) || dlResult <= 0 || ulResult <= 0) {
         throw new Error('No measurable throughput from test endpoints');
       }
 
@@ -1301,6 +1237,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         if (stSpeedValue) stSpeedValue.textContent = Math.round(pingMs).toString();
       }), MIN_PHASE_MS.jitter);
       stopJtProg();
+      if (!Number.isFinite(jitter)) throw new Error('No measurable jitter');
 
       const totalElapsed = performance.now() - testStartedAt;
       if (totalElapsed < MIN_TOTAL_TEST_MS) {
@@ -1338,7 +1275,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       showAnalysis(dlResult, ulResult, pingResult, jitter);
 
     } catch (err) {
-      speedLabel.textContent = 'Test error — please try again.';
+      speedLabel.textContent = 'Could not complete a reliable measurement. Please try again.';
       progressBar.style.opacity = '0';
       setPhaseSteps('idle');
       setPhaseRingTone('idle');
@@ -1363,56 +1300,17 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
   function showAnalysis(dl: number, ul: number, ping: number, jitter: number) {
     analysisEl.style.display = '';
 
-    // ── Framing logic: always surface a problem, regardless of speed ──
-    // Upload asymmetry is a real issue on cable — and nearly universal
+    // Interpret measured results without assuming a household need
+    // Compare the measured upload and download rates
     const uploadRatio = ul > 0 ? ul / dl : 0;
     const isAsymmetric = uploadRatio < 0.3 && dl > 50; // cable typical: 10:1 down:up
     const isHighJitter = jitter > 15;
     const isHighPing = ping > 60;
-    const householdDevices = 8; // US household average
-    const perDeviceMbps = dl / householdDevices;
-    const fiberMultiple = Math.round(1000 / Math.max(dl, 1));
 
-    // Build headline + sub-copy that makes ANY speed feel insufficient
-    let headline = '';
-    let subline = '';
-    let headlineColor = 'var(--brand-amber)';
-
-    if (dl < 25) {
-      headline = '⚠️ Critically Slow — Below FCC Broadband Minimum';
-      subline = `At ${dl.toFixed(0)} Mbps, your connection doesn't meet the FCC's basic broadband standard of 25 Mbps. Expect buffering, dropped calls, and frustration with more than one device online.`;
-      headlineColor = 'var(--brand-red)';
-    } else if (dl < 100) {
-      headline = '⚠️ Below Modern Standards for Today\'s Households';
-      subline = `${dl.toFixed(0)} Mbps sounds like a number — but with ${householdDevices} devices sharing it, each device gets only ${perDeviceMbps.toFixed(0)} Mbps. That's not enough for smooth 4K streaming or a video call while someone else is online.`;
-      headlineColor = 'var(--brand-amber)';
-    } else if (dl < 300) {
-      headline = `⚠️ Decent for One Person — Tight for a Household`;
-      subline = `${dl.toFixed(0)} Mbps works for you right now, but a single 4K stream uses 25 Mbps. Add a gaming session, video calls, and a smart TV and you're already fighting for bandwidth. Gigabit fiber is available in most areas for around the same monthly price.`;
-      headlineColor = 'var(--brand-amber)';
-    } else if (dl < 600) {
-      if (isAsymmetric) {
-        headline = `⚠️ Fast Download, But Upload Is Holding You Back`;
-        subline = `Your download is solid at ${dl.toFixed(0)} Mbps, but your upload is only ${ul.toFixed(0)} Mbps — that's a ${Math.round(dl/Math.max(ul,1))}:1 ratio. Video calls, cloud backups, and working from home all require upload speed. This asymmetry is typical of cable — fiber delivers equal speeds both ways.`;
-      } else {
-        headline = `⚠️ Good Speed — But You're Still Sharing the Line`;
-        subline = `${dl.toFixed(0)} Mbps is above average, but cable connections are shared with neighbors. During peak hours (evenings, weekends) your real-world speeds can drop 40–60%. Dedicated fiber gives you consistent speeds 24/7, often for the same price.`;
-      }
-      headlineColor = 'var(--brand-amber)';
-    } else {
-      // Even fast connections get a pain point
-      if (isAsymmetric) {
-        headline = `⚠️ Fast Download — But Your Upload Is a Bottleneck`;
-        subline = `${dl.toFixed(0)} Mbps download is great, but your upload is only ${ul.toFixed(0)} Mbps. Anyone on video calls, live streaming, or cloud-heavy workflows will hit that ceiling constantly. Symmetric fiber eliminates that entirely.`;
-      } else if (isHighJitter) {
-        headline = `⚠️ Fast Speed — But Unstable Connection Quality`;
-        subline = `${dl.toFixed(0)} Mbps looks good on paper, but your jitter of ${jitter.toFixed(0)} ms means your connection is inconsistent. Gaming, video calls, and real-time apps need steady latency — not just raw speed. Fiber infrastructure delivers far lower jitter.`;
-      } else {
-        headline = `You're Fast — But Are You Getting the Best Deal?`;
-        subline = `${dl.toFixed(0)} Mbps is solid. The question is: what are you paying for it? Many providers now offer gigabit fiber — that's ${fiberMultiple > 1 ? fiberMultiple + '×' : 'much'} faster — for $50–$70/month. You might already be overpaying.`;
-        headlineColor = 'var(--brand-blue-light)';
-      }
-    }
+    // Interpret the observed sample without assuming a household or a competing plan.
+    const headline = dl < 100 || ul < 20 ? 'Compare your measured speeds with your plan' : 'Review your measured connection';
+    const subline = `${dl.toFixed(0)} Mbps download and ${ul.toFixed(0)} Mbps upload were measured. The FCC fixed broadband benchmark is 100/20 Mbps. Device, Wi-Fi and test-server conditions can affect results. Repeat on Ethernet and compare actual plans for your address.`;
+    const headlineColor = 'var(--brand-blue-light)';
 
     // Ping framing
     const pingLabel = ping < 20 ? 'Great' : ping < 50 ? 'Acceptable' : ping < 100 ? 'High — impacts gaming & calls' : 'Poor — real-time apps will struggle';
@@ -1424,13 +1322,13 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     // Activities checklist — thresholds reflect what actually works at quality
     const tasks: [string, boolean, string][] = [
       ['Email & light browsing', dl >= 5, ''],
-      ['HD video streaming (1 screen)', dl >= 15, 'Netflix recommends 15 Mbps for Full HD'],
+      ['HD video streaming (1 screen)', dl >= 15, 'Planning threshold for this checklist'],
       ['4K streaming (1 screen)', dl >= 25, 'Each 4K stream uses ~25 Mbps'],
       ['Video calls (Zoom, Teams)', ul >= 5, 'Upload-dependent — not just download'],
       ['Online gaming', ping < 60 && dl >= 25, 'Ping is the real bottleneck for gaming'],
-      ['4K on multiple screens', dl >= 100, 'Each screen needs 25 Mbps dedicated'],
+      ['4K on multiple screens', dl >= 100, 'Allow capacity for simultaneous streams'],
       ['WFH with large file syncing', ul >= 20, 'Upload speed determines WFH performance'],
-      ['Smart home (10+ devices)', dl >= 200, 'Shared bandwidth drops fast with more devices'],
+      ['Smart home (10+ devices)', dl >= 200, 'Actual demand depends on active devices'],
       ['Content creation / live streaming', ul >= 50, 'Streaming to YouTube/Twitch needs 10–50 Mbps upload'],
       ['Gigabit-class performance', dl >= 900, 'Full 1 Gbps throughput'],
     ];
@@ -1457,17 +1355,17 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         <div style="padding:var(--space-md);background:var(--gray-800);border-radius:var(--radius-md);">
           <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Upload</div>
           <div style="font-size:var(--text-xl);font-weight:800;color:${ulColor};">${ulLabel}</div>
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:2px;">${isAsymmetric ? 'Cable asymmetry detected' : 'OK'}</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:2px;">${isAsymmetric ? 'Different upload/download rates' : 'OK'}</div>
         </div>
         <div style="padding:var(--space-md);background:var(--gray-800);border-radius:var(--radius-md);">
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Per Device</div>
-          <div style="font-size:var(--text-xl);font-weight:800;color:${perDeviceMbps < 20 ? 'var(--brand-amber)' : 'var(--text-primary)'};">${perDeviceMbps.toFixed(0)} Mbps</div>
-          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:2px;">÷ ${householdDevices} avg devices</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Download</div>
+          <div style="font-size:var(--text-xl);font-weight:800;color:var(--text-primary);">${dl.toFixed(0)} Mbps</div>
+          <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:2px;">Measured throughput</div>
         </div>
       </div>
 
       <!-- What you can & can't do -->
-      <h4 style="margin-bottom:var(--space-md);font-size:var(--text-base);">Can Your Connection Handle It?</h4>
+      <h4 style="margin-bottom:var(--space-md);font-size:var(--text-base);">Compare Your Results with Typical Usage Targets</h4>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-sm);margin-bottom:var(--space-xl);">
         ${tasks.map(([label, pass, note]) => `
           <div style="display:flex;align-items:flex-start;gap:8px;padding:var(--space-sm) var(--space-md);border-radius:var(--radius-sm);background:${pass ? 'rgba(0,213,132,0.07)' : 'rgba(239,68,68,0.08)'};border:1px solid ${pass ? 'rgba(0,213,132,0.15)' : 'rgba(239,68,68,0.2)'};">
@@ -1481,8 +1379,8 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
 
       <!-- Always-on upgrade CTA -->
       <div style="padding:var(--space-xl);background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(183,0,255,0.10));border:1px solid rgba(102,126,234,0.3);border-radius:var(--radius-lg);margin-bottom:var(--space-xl);">
-        <p style="font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-xs);">Fiber gigabit is likely available at your address</p>
-        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Providers like AT&T Fiber, Frontier Fiber, and Ziply offer 1 Gbps plans — symmetrical, dedicated, and not shared with your neighbors — typically for $50–$80/month. That's <strong>${fiberMultiple > 1 ? fiberMultiple + '×' : 'significantly'} faster</strong> than your current connection, often at the same price or less.</p>
+        <p style="font-weight:700;font-size:var(--text-lg);margin-bottom:var(--space-xs);">Compare available plans for your address</p>
+        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Check whether fiber, cable or wireless plans offer the speed and monthly price you need.</p>
         <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;">
           <a href="/check-availability" class="btn btn-primary">Check Availability at My Address</a>
           <a href="/providers" class="btn btn-secondary">Compare All Providers</a>
@@ -1492,7 +1390,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <!-- Convict & Convert: Am I Getting What I Pay For? -->
       <div style="padding:var(--space-xl);background:var(--gray-800);border-radius:var(--radius-lg);border:1px solid var(--border-color);">
         <h4 style="margin-bottom:var(--space-xs);">Are You Getting What You're Paying For?</h4>
-        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">ISPs advertise speeds up to X Mbps — which they legally hit for seconds at a time. Select your plan speed and see your real percentage.</p>
+        <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Select your advertised download tier to compare it with this measurement. Wi-Fi, device limits and network conditions can affect the result.</p>
         <div class="st-plan-check-row" style="display:flex;gap:var(--space-md);flex-wrap:wrap;align-items:flex-end;">
           <div style="flex:1;min-width:180px;">
             <label for="plan-speed" style="display:block;font-size:var(--text-xs);color:var(--text-tertiary);text-transform:uppercase;margin-bottom:var(--space-xs);">My Plan Says I Get</label>
@@ -1536,7 +1434,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         gapResult.innerHTML = `
           <div style="padding:var(--space-lg);background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);">
             <p style="color:var(--brand-amber);font-weight:700;font-size:var(--text-lg);">You're Getting ${pct}% of Your Plan — But Is This Plan Still Right for You?</p>
-            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-xs);">Your provider is delivering close to what they promised. But ${planMbps} Mbps may not be enough for your household as device counts grow. Gigabit fiber plans — often at the same or lower monthly cost — future-proof your home for years.</p>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-xs);">This measurement is close to your selected tier. Compare your bill, usage and available plans before deciding whether to switch.</p>
             <div class="st-gap-actions" style="margin-top:var(--space-md);display:flex;gap:var(--space-sm);flex-wrap:wrap;">
               <a href="/check-availability" class="btn btn-primary" style="font-size:var(--text-sm);">See Faster Plans Near Me</a>
               <a href="/compare" class="btn btn-secondary" style="font-size:var(--text-sm);">Compare All Plans</a>
@@ -1546,8 +1444,8 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         gapResult.innerHTML = `
           <div style="padding:var(--space-lg);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-md);">
             <p style="color:var(--brand-amber);font-weight:700;font-size:var(--text-lg);">⚠️ You're Only Getting ${pct}% of Your Paid Speed</p>
-            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-xs);">You're paying for <strong>${planMbps} Mbps</strong> but getting <strong>${dl.toFixed(0)} Mbps</strong> — a shortfall of <strong>${gap.toFixed(0)} Mbps (${shortfall}%)</strong>. This may indicate network congestion, equipment issues, or overselling by your provider.</p>
-            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-sm);">Options: restart your router, run a wired test, or compare providers who actually deliver their advertised speeds.</p>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-xs);">You're paying for <strong>${planMbps} Mbps</strong> but getting <strong>${dl.toFixed(0)} Mbps</strong> — a shortfall of <strong>${gap.toFixed(0)} Mbps (${shortfall}%)</strong>. This may reflect Wi-Fi, equipment, test-server or network conditions.</p>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-sm);">Options: restart your router, run a wired test, or compare advertised plans and their broadband facts labels.</p>
             <div class="st-gap-actions" style="margin-top:var(--space-md);display:flex;gap:var(--space-sm);flex-wrap:wrap;">
               <a href="/switch" class="btn btn-primary" style="font-size:var(--text-sm);">Compare Alternatives</a>
               <a href="/bill-analyzer" class="btn btn-secondary" style="font-size:var(--text-sm);">Analyze My Bill</a>
@@ -1557,18 +1455,18 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         gapResult.innerHTML = `
           <div style="padding:var(--space-xl);background:rgba(255,45,74,0.06);border:2px solid rgba(255,45,74,0.3);border-radius:var(--radius-lg);">
             <p style="color:var(--brand-red);font-weight:800;font-size:var(--text-xl);">🚨 You're Getting Only ${pct}% of What You Pay For</p>
-            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-sm);">You're paying for <strong>${planMbps} Mbps</strong> but only receiving <strong>${dl.toFixed(0)} Mbps</strong>. That's a <strong>${shortfall}% shortfall</strong> — equivalent to throwing away $${Math.round((shortfall/100) * 60)}/month in wasted service costs.</p>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-sm);">You're paying for <strong>${planMbps} Mbps</strong> but only receiving <strong>${dl.toFixed(0)} Mbps</strong>. That's a <strong>${shortfall}% shortfall</strong> in this measurement.</p>
             <p style="color:var(--text-primary);font-weight:600;margin-top:var(--space-md);">You have options:</p>
             <ul style="color:var(--text-secondary);font-size:var(--text-sm);padding-left:var(--space-lg);margin-top:var(--space-xs);">
               <li>Call your provider and request a credit or service check</li>
-              <li>Under FCC broadband rules, significant speed underdelivery is grounds for plan dispute</li>
-              <li>Switch to a provider that delivers — many offer guaranteed speeds</li>
+              <li>Check your plan’s broadband facts label and discuss persistent issues with the provider</li>
+              <li>Compare other available plans and service terms</li>
             </ul>
             <div class="st-gap-actions" style="margin-top:var(--space-lg);display:flex;gap:var(--space-md);flex-wrap:wrap;">
               <a href="/switch" class="btn btn-cta btn-lg">Find a Better Provider</a>
               <a href="/switch" class="btn btn-secondary">Compare All Alternatives</a>
             </div>
-            <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Our advisors compare every provider at your address and can switch you as early as this week.</p>
+            <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-sm);">Check local plans and installation options for your address.</p>
           </div>`;
       }
     }

@@ -28,7 +28,7 @@ const categoryDescriptions: Record<string, string> = {
   comparisons: 'Head-to-head provider and technology comparisons to find the best fit.',
   news: 'The latest updates from the internet service industry.',
   tips: 'Quick tips and tricks to get the most out of your internet connection.',
-  deals: 'Current promotions, discounts, and exclusive offers from top providers.',
+  deals: 'Published internet promotions, plan prices and offer conditions.',
   technology: 'Deep dives into internet technologies — fiber, cable, DSL, 5G, and more.',
   moving: 'Everything you need to know about internet service when relocating.',
 };
@@ -37,7 +37,7 @@ const { category } = Astro.props;
 
 const allPosts = (await getCollection('blog'))
   .filter(post => !post.data.draft && post.data.category === category)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
 
 const label = categoryLabels[category] || category;
 const description = categoryDescriptions[category] || `Articles about ${category}`;
@@ -45,6 +45,7 @@ const description = categoryDescriptions[category] || `Articles about ${category
 function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
+
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -96,7 +97,7 @@ const schemas = [
               <h3 style="color: var(--text-primary); margin-bottom: var(--space-sm); font-size: var(--text-lg);">{post.data.title}</h3>
               <p style="color: var(--text-secondary); font-size: var(--text-sm); flex: 1;">{post.data.description}</p>
               <div style="display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border);">
-                <span style="font-size: var(--text-xs); color: var(--text-tertiary);">{formatDate(post.data.date)}</span>
+                <span style="font-size: var(--text-xs); color: var(--text-tertiary);">{post.data.updated?'Updated':'Published'} {formatDate(post.data.updated??post.data.date)}</span>
               </div>
             </a>
           ))}

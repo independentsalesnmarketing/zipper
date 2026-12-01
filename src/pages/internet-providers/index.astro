@@ -4,11 +4,12 @@ import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import { stateNames } from '@lib/providers';
-import { getStatePages } from '@data/locations';
+import {stateDirectory,marketContext} from '@lib/market-context.mjs';
+import {expansionStateDirectory,expansionCityLinks,supplementalLocalContext} from '@lib/supplemental-local.mjs';
 import { generateBreadcrumbSchema } from '@lib/utils';
 
 const year = new Date().getFullYear();
-const statePages = getStatePages().sort((a, b) => a.name.localeCompare(b.name));
+const statePages=expansionStateDirectory().map(st=>{const ctx=marketContext(st.path),supp=ctx?null:supplementalLocalContext(st.path);const cities=[...new Set([...(ctx?.cityLinks??[]).map(v=>v.path),...expansionCityLinks(st.state).map(v=>v.path)])];return {...st,abbr:st.state,cities,providers:ctx?.m.providers??supp?.wired??[]};});
 
 const regions: Record<string, string[]> = {
   'Northeast': ['CT','DE','DC','ME','MD','MA','NH','NJ','NY','PA','RI','VT','VA','WV'],
@@ -23,24 +24,24 @@ const schema = generateBreadcrumbSchema([
 ]);
 ---
 <Base
-  title={`Internet Providers by State — All 50 States (${year})`}
-  description={`Find internet providers in every US state. Compare plans, prices, speeds, and availability for all 50 states plus Washington DC. Updated ${year}.`}
+  title={`Internet Providers by State (${year})`}
+  description={`Explore all 50 states and Washington, D.C. Compare wired, wireless and satellite internet plans by service ZIP. `}
   schema={[schema]}
 >
   <section class="section" style="padding-top: var(--space-xl);">
     <div class="container">
       <Breadcrumb items={[{ name: 'Internet Providers by State' }]} />
 
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-blue" style="margin-bottom: var(--space-md);">All 50 States + DC</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        <div class="badge badge-blue" style="margin-bottom: var(--space-md);">Browse local state guides</div>
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Internet Providers <span class="gradient-text">by State</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 640px; margin-inline: auto;">
-          Select your state to see every available internet provider, compare plans, and find the best deals in your area.
+          Select your state to compare local provider plans, or search your service ZIP.
         </p>
         <div style="display:flex; justify-content:center; margin-top: var(--space-xl);">
-          <SearchBar size="large" placeholder="Or enter ZIP code for exact results" />
+          <SearchBar size="large" placeholder="Enter ZIP code to compare local plans" />
         </div>
       </div>
 
@@ -53,10 +54,10 @@ const schema = generateBreadcrumbSchema([
               const cityCount = sp.cities.length;
               const providerCount = sp.providers.length;
               return (
-                <a href={`/internet-providers/${sp.slug}`} class="card state-link-card" style="padding: var(--space-lg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;">
+                <a href={sp.path} class="card state-link-card" style="padding: var(--space-lg); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;">
                   <div style="font-weight: 700; font-size: var(--text-lg); color: var(--text-primary); margin-bottom: var(--space-xs);">{sp.name}</div>
                   <div style="font-size: var(--text-xs); color: var(--text-tertiary);">
-                    {providerCount}+ providers · {cityCount.toLocaleString()} cities
+                    {providerCount?`${providerCount} wired partners · `:''}{cityCount.toLocaleString()} city guides
                   </div>
                 </a>
               );
@@ -70,7 +71,7 @@ const schema = generateBreadcrumbSchema([
         <h2 style="margin-bottom: var(--space-lg);">All States A–Z</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-sm);">
           {statePages.map(sp => (
-            <a href={`/internet-providers/${sp.slug}`} style="padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); text-decoration: none; border-radius: var(--radius-md); transition: color 0.15s, background 0.15s;"
+            <a href={sp.path} style="padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); text-decoration: none; border-radius: var(--radius-md); transition: color 0.15s, background 0.15s;"
                class="state-alpha-link">
               {sp.name} →
             </a>

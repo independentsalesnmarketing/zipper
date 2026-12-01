@@ -22,39 +22,11 @@ interface ShockEntry {
 
 const shockData: ShockEntry[] = [];
 
-const priceLockNotes: Record<string, string> = {
-  'spectrum':    '1-year price guarantee',
-  'verizon':     '4-year price lock (5G Home & Plus); 5-year price lock (5G Home Ultimate)',
-  'att-fiber':   'No price lock — rates can increase after promo',
-  'frontier':    'No formal price lock',
-  'xfinity':     'Price may increase after 24-month promo',
-  'cox':         'Price increases after promo period',
-  'optimum':     '12-month rate guarantee',
-  'wow':         'No-contract, rates can change',
-  'mediacom':    'Rates increase after promo period',
-  'tmobile-5g':  'Price lock for life (All-In plan)',
-  'tmobile-fiber':'Price lock 2 years',
-  'verizon-5g':  '4–5 year price lock',
-  'att-air':     'No annual contract, rate can vary',
-  'starlink':    'No price lock',
-  'viasat':      'Rate may increase after 3-month promo',
-  'hughesnet':   'Price increases after 12-month promo',
-  'earthlink':   'No formal price lock',
-  'ziply':       'No price lock',
-  'google-fiber':'No price lock stated',
-  'frontier-fiber':'No formal price lock',
-  'kinetic':     'Rates may change',
-  'wow':         'No-contract, rates can change',
-  'altafiber':   '2-year price lock on select plans',
-  'us-cellular': '24-month rate guarantee',
-  'brightspeed': 'Rates may change after promo',
-  'fidium':      'No price lock stated',
-  'geolinks':    'Month-to-month, no lock',
-};
-
+const priceLockNotes=Object.fromEntries(allProviders.map(p=>[p.slug,p.startingPriceNote||p.contractTerms]));
 for (const p of allProviders) {
   const lockNote = priceLockNotes[p.slug] || priceLockNotes[p.id] || 'No stated price lock';
   for (const plan of p.plans) {
+    if(plan.price==null||plan.promoPrice==null||plan.promoPrice<=0)continue;
     const diff = plan.price - plan.promoPrice;
     if (diff > 0.01) {
       const pct = (diff / plan.promoPrice) * 100;
@@ -81,7 +53,7 @@ const totalIncrease = shockData.reduce((s, e) => s + e.monthlyIncrease, 0);
 const avgIncrease = shockData.length ? totalIncrease / shockData.length : 0;
 const avgPct = shockData.length ? shockData.reduce((s, e) => s + e.pctIncrease, 0) / shockData.length : 0;
 const worstEntry = shockData[0];
-const totalPlansAnalyzed = allProviders.reduce((s, p) => s + p.plans.length, 0);
+const totalPlansAnalyzed=allProviders.reduce((s,p)=>s+p.plans.filter(o=>o.price!=null&&o.promoPrice!=null).length,0);
 const plansWithIncrease = shockData.length;
 
 // Best price locks (no increase plans)
@@ -89,7 +61,7 @@ const noIncreasePlans: { providerName: string; providerSlug: string; planName: s
 for (const p of allProviders) {
   const lockNote = priceLockNotes[p.slug] || priceLockNotes[p.id] || '';
   for (const plan of p.plans) {
-    if (Math.abs(plan.price - plan.promoPrice) < 0.01 && lockNote.toLowerCase().includes('lock')) {
+    if (plan.price!=null&&plan.promoPrice!=null&&Math.abs(plan.price-plan.promoPrice)<0.01&&/price lock|price guarantee/i.test(lockNote)) {
       noIncreasePlans.push({
         providerName: p.name,
         providerSlug: p.slug,
@@ -129,14 +101,7 @@ for (const e of shockData) {
 }
 const providerSummaries = Object.values(providerMap).sort((a, b) => b.worstPct - a.worstPct);
 
-const faqs = [
-  { question: 'Why does my internet bill go up after the first year?', answer: 'ISPs advertise promotional rates that expire after 12 or 24 months. Once the promo ends, your bill automatically increases to the standard rate — often without a warning beyond fine print. This practice is legal but heavily criticized. Always read the standard price, not just the promotional price, before signing up.' },
-  { question: 'How much does the average internet bill increase after the promo?', answer: `Our analysis of ${totalPlansAnalyzed} plans across the industry found that ${plansWithIncrease} plans carry a price increase after the promotional period. The average monthly increase is $${avgIncrease.toFixed(2)} — or $${(avgIncrease * 12).toFixed(2)} per year in extra costs that customers don't expect.` },
-  { question: 'Which internet provider has the best price lock?', answer: 'Verizon 5G Home Internet offers the strongest written price lock — 4 years on 5G Home and Plus plans, 5 years on the Ultimate plan. T-Mobile 5G Home Internet offers a lifetime price lock on their All-In plan. Spectrum guarantees prices for 1 year. Most other providers offer no formal price lock.' },
-  { question: 'Can I negotiate my internet bill after the promo ends?', answer: 'Yes, and it works more often than people expect. Call your provider\'s retention department (not general customer service) and mention that you\'ve seen better rates from competitors. ISPs typically have unpublished "save" offers worth $10–$30/month. Threatening to cancel triggers the best offers.' },
-  { question: 'What is the FCC broadband label price increase rule?', answer: 'As of 2024, the FCC requires ISPs to disclose promotional vs. standard pricing on standardized broadband labels at point of sale. Providers must display the monthly price after the promo period ends. If your bill increases and you were not shown a broadband label, you may have grounds for an FCC complaint.' },
-  { question: 'Should I switch providers every year to keep the promo rate?', answer: 'This is called "ISP churning" and it works — if competing providers are available at your address. Many customers save $300–$600/year by switching when their promo expires. The downside is installation hassle and equipment return. Services like Internet 4 ALL make this easy by finding current promos at your address instantly.' },
-];
+const faqs=[{"question":"Why can an internet bill rise?","answer":"Introductory offers can expire, and equipment or other fees can change. Compare the regular rate and the duration of any promotion."},{"question":"How should I compare offers?","answer":"Use the published rate and offer conditions. A price increase is calculated only when both promotional and regular prices are documented."},{"question":"How can I find internet for my home?","answer":"Enter your service ZIP, compare advertised internet plans from our partners, and select the plan that works for your household."},{"question":"How does Internet 4 ALL make money?","answer":"Our shopping assistance is free to consumers. We may earn compensation from partner providers when you order service."},{"question":"How do I get connected?","answer":"Choose a provider and plan, complete the service request and arrange installation with our team."},{"question":"What do the displayed rates mean?","answer":"The published offer rates include the associated eligibility conditions. Review those terms when selecting a plan."}];
 
 const year = new Date().getFullYear();
 const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -151,11 +116,11 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     ]),
     generateArticleSchema({
       title: `The Bill Shock Report (${year}) — What Your Internet Bill Becomes in Year 2`,
-      description: `We analyzed ${totalPlansAnalyzed} internet plans across every major provider. See every provider's price increase after the promotional period — ranked worst to best.`,
+      description: `We analyzed ${totalPlansAnalyzed} internet plans across our partner catalog. Compare documented introductory and regular prices where both are published.`,
 
       url: 'https://internet-4-all.com/bill-shock',
       datePublished: '2026-03-01',
-      dateModified: new Date().toISOString().split('T')[0],
+      dateModified: '2026-11-30',
       authorName: 'Internet 4 ALL Research Team',
       authorUrl: 'https://internet-4-all.com/methodology',
     }),
@@ -169,7 +134,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <!-- Hero -->
       <div class="text-center reveal" style="max-width:740px;margin:0 auto var(--space-2xl);">
         <div class="badge" style="background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.25);margin-bottom:var(--space-md);">
-          Original Research · {monthYear}
+          Illustrative comparison
         </div>
         <h1>Why Your Internet Bill <span class="gradient-text">Keeps Going Up</span></h1>
         <p style="font-size:var(--text-xl);color:var(--text-secondary);margin-top:var(--space-md);line-height:1.6;">
@@ -215,7 +180,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
 
       <!-- Provider Summary Table -->
       <div class="reveal" style="margin-bottom:var(--space-3xl);">
-        <h2 style="margin-bottom:var(--space-xs);">Price Increase by Provider — Ranked Worst to Best</h2>
+        <h2 style="margin-bottom:var(--space-xs);">Documented Promotional Price Differences</h2>
         <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">Showing the worst plan for each provider. Standard price is what you pay starting in Year 2.</p>
 
         <div style="overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--border);">
@@ -252,7 +217,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
             </tbody>
           </table>
         </div>
-        <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">Source: Internet 4 ALL analysis of provider plan pages, {monthYear}. Promo prices represent introductory offers; standard prices apply after promotional period. Data updated monthly.</p>
+        <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">Illustrative plan comparison. Confirm the current introductory and ongoing price with the provider.</p>
       </div>
 
       <!-- Full Plan-Level Table -->
@@ -300,7 +265,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       {noIncreasePlans.length > 0 && (
         <div class="reveal" style="margin-bottom:var(--space-3xl);">
           <h2 style="margin-bottom:var(--space-xs);">Price Lock Hall of Fame</h2>
-          <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">These plans have no price increase AND a formal price lock guarantee.</p>
+          <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">These listed offers include a price protection period. Review the full offer terms.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-md);">
             {noIncreasePlans.slice(0, 12).map(p => (
               <a href={`/provider/${p.providerSlug}`} class="card" style="padding:var(--space-lg);text-decoration:none;border-color:rgba(0,213,132,0.3);">
@@ -325,7 +290,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
             { title: 'Choose providers with price locks', body: 'Verizon 5G Home Internet (4–5 years), T-Mobile 5G All-In, and Spectrum (1 year) offer the strongest price protection. Prioritize these when available at your address.' },
             { title: 'Set a calendar reminder 60 days out', body: 'Mark your promo expiration date and set a reminder 60 days before. That gives you time to negotiate, switch, or at minimum threaten to switch before the rate hike hits.' },
             { title: 'Contact retention before the promo expires', body: 'ISPs have unpublished "save" offers for customers threatening to cancel. Message support and say: "My promo ends in 60 days and I\'ve seen better rates elsewhere." Works in ~60% of cases.' },
-            { title: 'Switch providers to keep promo pricing', body: 'If a competing provider is available, switching every 1–2 years keeps you on promo rates permanently. Our experts can find the best current deal at your address in 60 seconds.' },
+            { title: 'Compare current offers before switching', body: 'Check your address, the regular rate and installation costs. A new promotional plan may not be cheaper overall.' },
             { title: 'Read the broadband label before you sign', body: 'FCC-mandated broadband labels (required since 2024) show the promo price, standard price, contract terms, and data caps. If you weren\'t shown one, ask for it in writing.' },
           ].map(tip => (
             <div class="card" style="padding:var(--space-lg);">

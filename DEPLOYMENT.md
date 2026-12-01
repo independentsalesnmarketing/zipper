@@ -1,70 +1,29 @@
-# Deployment & Google Search Console Setup
+# Internet-4-All — relaunch deployment contract
 
-## Build & Sitemap (Automated)
+## Source and build
 
-```bash
-npm run build
-```
+Use only the isolated `internet4all-relaunch-2026-11-29` branch until the owner authorizes promotion. Astro is static; `npm ci` then `npm run build` compiles the local market/ZIP shards, generates HTML, validates the authoritative publication ledger, and writes the sitemap and redirect files in `dist/`. The existing Netlify project and domain remain unchanged. No new backend, coverage database, paid coverage API, SSR or prefetch is required.
 
-This now runs two steps automatically:
-1. `astro build` — generates all 19K+ city/ZIP pages in `dist/`
-2. `node scripts/generate-sitemap.mjs` — crawls `dist/`, generates `dist/sitemap.xml` (or `dist/sitemap-1.xml` ... `dist/sitemap-N.xml` + index if >10K URLs), and writes `dist/robots.txt`
+## Preview and release
 
-**The `robots.txt` and `sitemap.xml` in `public/` are development-only placeholders.** The real production files are written to `dist/` during the build.
+- Merge to the production branch after preview verification. Netlify now sets `I4A_RELEASE_AUTHORIZED=true` automatically for production, and `false` for deploy previews and branch deploys in `netlify.toml`; no dashboard environment toggle is required. Local default builds remain noindex/nofollow with an empty sitemap. Authorized output includes only approved ledger routes and exact redirects. Confirm the existing live lead receipt, sensitive-data handling and billing controls before accepting live customer information.
+- Use `node --test tests/*.test.mjs` after `node scripts/compile-static-lookup.mjs` for source regressions; this does not replace the Phase 10 full Astro build and browser tests. The generated ledger, not a fixed page count, controls sitemap eligibility. Sitemaps are split into groups of up to 10,000 URLs. Validate actual HTTP, canonical URLs, redirects, links and content before Search Console submission.
+- Verify native bot rate controls and legitimate Google/Bing traffic during release validation. Do not modify credit allowance or auto-recharge settings. The 3,000-credit monthly budget is a target, not a guarantee. Validate initial shopping transfer <=300 KB compressed and <=15 requests, additional lookup <=50 KB, maps on demand; review actual traffic and usage. Do not decommission the existing database before verified no-database release and recoverable backup.
+- Existing `PUBLIC_LEAD_WEBHOOK_URL` remains the only intake endpoint. Keep its value private. Default browser delivery retains the original single no-CORS POST, but reports receipt pending, not success. `PUBLIC_LEAD_ACKNOWLEDGEMENT=true` is an opt-in for a readable JSON acknowledgement from the same endpoint, only after a controlled test proves CORS/receiver behavior. No automatic retry when delivery is ambiguous. Confirm exact reference in the receiver and notification separately. Do not send synthetic customer identity information, rotate/revoke the exposed historical credential, and verify actual script properties and data-handling procedures before release. The repository Apps Script reference copy is not a deployment instruction.
 
----
+## Provider branding (Logo.dev)
 
-## Google Search Console: One-Time Setup
+All 9 wired programs and the 3 enabled supplemental programs use bundled WebP artwork first. The bundled public Logo.dev CDN key enables the reviewed domain-matched fallback only if a local image fails; otherwise branded initials appear if the CDN also fails. No runtime search API, secret key, additional backend, or remote fetch is required for healthy bundled assets. No Logo.dev environment variable is required; the footer attribution is always present. Do not use a REST API secret or change the provider eligibility/ranking for artwork. Validate the fallback and live CDN at final browser testing.
 
-### Step 1 — Verify ownership
-Go to https://search.google.com/search-console → add property `https://internet-4-all.com`
+## Native bot abuse guard
 
-Choose **HTML file verification**:
-1. Download the verification file (e.g. `googleXXXXXXXXXXXXXXXX.html`)
-2. Place it in `/workspaces/zipper/public/`
-3. Run `npm run build` to include it in `dist/`
-4. Deploy and click **Verify** in GSC
+The root `netlify.toml` defines a conservative whole-site native rate limit of 600 requests per 60 seconds, aggregated by IP and domain, returning HTTP 429 above the threshold. No edge function, geographic ban, user-agent ban or blanket robots exclusion is introduced. This is an initial high-volume guard, not a hard traffic or cost ceiling. Legitimate crawlers are not explicitly exempt under this plan; confirm crawl and shared-IP behavior before production promotion. Validate the rule in Netlify post-processing logs and check static 200/404 behavior, sitemap, historical redirects, assets and 429 responses in a non-production deploy. Use observed abuse evidence to tune thresholds and block confirmed abusive IPs in the project's firewall. The explicit assistance-page redirect is validated in both preview and production and uses a forced 301 only for that exact path to override its static fallback.
 
-### Step 2 — Submit the sitemap
-Once verified:
-1. In GSC → **Sitemaps** (left sidebar)
-2. Enter: `sitemap.xml`
-3. Click **Submit**
+## F9–F12 final handoff and release checklist
 
-GSC will crawl the sitemap index, discover all child sitemaps, and begin indexing.
-
-### Step 3 — Request indexing for priority pages
-For the highest-value pages, manually request indexing via the URL Inspection tool:
-- `https://internet-4-all.com/` (homepage)
-- `https://internet-4-all.com/providers`
-- `https://internet-4-all.com/affordable-internet`
-- `https://internet-4-all.com/low-income-internet`
-- `https://internet-4-all.com/bill-shock`
-- `https://internet-4-all.com/internet-affordability-index`
-- `https://internet-4-all.com/internet-monopoly-report`
-- Top 10 state pages (e.g. `/internet-providers/texas`)
-
----
-
-## Sitemap Structure (after build)
-
-| File | Contents | URLs |
-|------|----------|------|
-| `sitemap.xml` | Sitemap index | Points to child sitemaps |
-| `sitemap-1.xml` | Homepage + core pages | Priority 1.0–0.9 |
-| `sitemap-2.xml` | State pages, provider pages | Priority 0.8 |
-| `sitemap-3.xml` | City pages | Priority 0.7 |
-| `sitemap-4+.xml` | ZIP code pages | Priority 0.5 |
-
-Total expected: ~50,000+ URLs across 5–6 sitemap files.
-
----
-
-## Redeployment Checklist
-
-- [ ] Run `npm run build` (auto-runs sitemap generator)
-- [ ] Verify `dist/sitemap.xml` is a sitemap index (not a single-file)
-- [ ] Verify `dist/robots.txt` references `https://internet-4-all.com/sitemap.xml`
-- [ ] Deploy `dist/` to production host
-- [ ] In GSC → Sitemaps → re-submit `sitemap.xml` if you get "Couldn't fetch" errors
-- [ ] Check GSC Coverage report 48hrs later for indexing progress
+- Before building, run `node scripts/compile-provider-registry.mjs --check`, `node scripts/compile-static-lookup.mjs`, `node scripts/audit-source-syntax.cjs`, `node scripts/audit-final-content-seo.mjs` and `node --test tests/*.test.mjs`. Compare the output with the committed final source audit. The syntax scan checks script syntax only; it is not an Astro template compiler or full type check.
+- Source target: 47,920 indexable candidates, 48,287 renderable routes, 15 sitemap parts, 356 prepared exact redirects, 41,209 postal records. Do not enable indexing to bypass validation. Use the ledger, not the stated count, if it changes.
+- Pricing and ordering: confirm the October 26 approved Perfect Vision rates and all current advertising terms, ensure Starlink goes to the tracked provider handoff without personal fields, and use the existing intake endpoint for other participating services. Verizon wireless remains inactive.
+- **Sensitive-data release gate:** The existing signup form requests a full SSN and date of birth. The repository Apps Script reference includes those fields in the sheet and iterates all lead fields in the email notification. Confirm actual receiver behavior, provider necessity, permitted handling, access restrictions, retention, secure transmission and notification practices before enabling live intake. Do not send test SSNs or live customer information. No Apps Script receiver or payload change was made during F9–F12. The historical credential rotation and script-property verification noted above must be confirmed.
+- **Rendered checks:** Run the existing isolated build verification workflow only when ready to build. Verify all output and category sitemaps; sample each page family on desktop and mobile, confirm visual parity, exercise ZIP/city lookup, map, quiz, bill analyzer, speed test, provider and plan selection, consent, contact and request handling. Verify actual receiver acknowledgement and notification separately with an explicitly authorized non-sensitive test. Test native rate limiting and rollback.
+- **Hosting:** Pro credit target is 3,000 shared monthly credits; verify the team's actual limits and metered usage. Current public Netlify rates (2026-11-30 documentation): 20 credits/GB of delivered bandwidth, 2 credits per 10,000 web requests, 15 credits per successful production deploy. See https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/ . Rate limits and CDN caching reduce some avoidable load but do not guarantee a cost ceiling. No changes to project billing, firewall, domain or deployment.

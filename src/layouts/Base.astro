@@ -1,12 +1,13 @@
 ---
 import '@styles/global.css';
+import '@styles/conversion-refinement.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
-import Assistant from '@components/Assistant.astro';
 import ConversionBoost from '@components/ConversionBoost.astro';
 import SignUpForm from '@components/SignUpForm.astro';
-import GeoNudge from '@components/GeoNudge.astro';
 import { generateWebsiteSchema, generateOrganizationSchema } from '@lib/utils';
+import { internet4AllMetadata } from '@lib/i4a-metadata.mjs';
+import { canonicalFor, isIndexable, SITE } from '@lib/seo-publication.mjs';
 
 interface Props {
   title: string;
@@ -16,21 +17,32 @@ interface Props {
   noindex?: boolean;
   noSuffix?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
+  marketProviders?: any[];
+  supplementalProviders?: any[];
+  serviceZip?: string;
 }
 
 const {
-  title,
-  description = 'Find every internet provider at your address — fiber, cable, 5G, and wireless plans. See the cheapest home internet options available near you right now.',
+  title: originalTitle,
+  description: originalDescription = 'Compare home internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
   canonical,
   ogImage = '/OG-Image.png',
   noindex = false,
   noSuffix = true,
   schema,
+  marketProviders,
+  supplementalProviders,
+  serviceZip,
 } = Astro.props;
 
+const {title,description}=internet4AllMetadata(Astro.url.pathname,{title:originalTitle,description:originalDescription});
 const siteName = 'Internet 4 ALL';
 const fullTitle = noSuffix || title === siteName ? title : `${title} | ${siteName}`;
-const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site ?? 'https://internet-4-all.com').toString();
+const canonicalUrl = canonicalFor(Astro.url.pathname);
+if(canonical && new URL(canonical,SITE).href!==canonicalUrl) throw Error('Conflicting canonical for '+Astro.url.pathname);
+const releaseAuthorized=process.env.I4A_RELEASE_AUTHORIZED==='true';
+const indexable=!noindex&&isIndexable(Astro.url.pathname);
+const robots=releaseAuthorized?(indexable?'index, follow':'noindex, follow'):'noindex, nofollow';
 const schemas = schema
   ? (Array.isArray(schema) ? [generateWebsiteSchema(), generateOrganizationSchema(), ...schema] : [generateWebsiteSchema(), generateOrganizationSchema(), schema])
   : [generateWebsiteSchema(), generateOrganizationSchema()];
@@ -55,7 +67,7 @@ const schemas = schema
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="robots" content={robots} />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -96,10 +108,13 @@ const schemas = schema
       ['click','scroll','keydown','touchstart','mousemove'].forEach(function(e) {
         document.addEventListener(e, loadGA, { once: true, passive: true });
       });
-      window.addEventListener('load', function() {
-        setTimeout(loadGA, 3000);
-      });
     })();
+  </script>
+
+  <script>
+    import { installProviderLogoFallback } from '@lib/client/provider-logo-fallback.mjs';
+    import { LOGO_DEV_PUBLISHABLE_KEY } from '@lib/provider-branding.mjs';
+    installProviderLogoFallback(document, LOGO_DEV_PUBLISHABLE_KEY);
   </script>
 
   <!-- JSON-LD Schema -->
@@ -140,10 +155,8 @@ const schemas = schema
     <slot />
   </main>
   <Footer />
-  <Assistant />
   <ConversionBoost />
-  <SignUpForm />
-  <GeoNudge />
+  <SignUpForm marketProviders={marketProviders} supplementalProviders={supplementalProviders} serviceZip={serviceZip} />
 
   <!-- Scroll reveal observer -->
   <script>
@@ -217,23 +230,7 @@ const schemas = schema
       }
     });
 
-    // Track form submissions
-    document.addEventListener('submit', (e) => {
-      const form = e.target;
-      if (form && form.getAttribute('data-form') === 'order') {
-        const eventName = 'order_form_submit';
-        const eventCategory = 'conversion';
-        const eventLabel = 'order-form';
-
-        if (typeof gtag !== 'undefined') {
-          gtag('event', eventName, {
-            'event_category': eventCategory,
-            'event_label': eventLabel
-          });
-        }
-
-      }
-    });
+    // Completed order events are emitted only by the receiver-aware form handler.
   </script>
 
   <!-- Page transition loader logic -->
@@ -251,6 +248,11 @@ const schemas = schema
       const el = document.getElementById('page-loader');
       if (el) { el.classList.remove('active'); el.setAttribute('aria-hidden', 'true'); }
     });
+  </script>
+  <script>
+    const mobileDisclosures = window.matchMedia('(max-width: 600px)');
+    const syncDisclosures = () => document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-collapse]').forEach(el => { el.open = !mobileDisclosures.matches; });
+    syncDisclosures(); mobileDisclosures.addEventListener('change', syncDisclosures);
   </script>
 </body>
 </html>

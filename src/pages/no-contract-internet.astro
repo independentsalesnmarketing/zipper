@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -10,32 +11,10 @@ const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
 
 
-// Providers with NO contract on all plans
-const noContractProviders = getAllProviders()
-  .filter(p => p.plans.every(plan => plan.contract === 'None'))
-  .sort((a, b) => {
-    if (a.isPartner && !b.isPartner) return -1;
-    if (!a.isPartner && b.isPartner) return 1;
-    return b.rating - a.rating;
-  });
-
-// All no-contract plans
-const noContractPlans = getAllProviders()
-  .flatMap(p => p.plans.filter(plan => plan.contract === 'None').map(plan => ({ provider: p, plan })))
-  .sort((a, b) => {
-    if (a.provider.isPartner && !b.provider.isPartner) return -1;
-    if (!a.provider.isPartner && b.provider.isPartner) return 1;
-    return a.plan.promoPrice - b.plan.promoPrice;
-  });
-
-const faqs = [
-  { question: 'Which internet providers have no contracts?', answer: `Most modern providers now offer no-contract plans. ${noContractProviders.slice(0, 5).map(p => p.name).join(', ')}, and more all offer month-to-month service. Sign up above to find no-contract options at your address.` },
-  { question: 'Is no-contract internet more expensive?', answer: 'Not anymore. Most providers have moved away from contracts entirely. Spectrum, Verizon 5G Home, AT&T Fiber, and Frontier all offer their best prices without any contract requirement. Verizon 5G Home even offers a 4-year price lock — no contract required.' },
-  { question: 'What happens if I cancel no-contract internet?', answer: 'You can cancel anytime without early termination fees. You may need to return rented equipment (modem/router). Some providers bill for the final partial month; others offer prorated billing. There are no penalties for leaving a no-contract plan.' },
-  { question: 'Do no-contract plans have data caps?', answer: 'Data caps are independent of contract status. Fiber plans (AT&T Fiber, Frontier, Brightspeed) and 5G wireless plans (Verizon 5G Home, AT&T Air) are unlimited with no contracts. Cable plans (Xfinity) may have 1.2 TB caps. Always check data cap policy separately from contract terms.' },
-  { question: 'Can I get a good deal without a contract?', answer: `Absolutely. Many of the best internet deals in ${year} are no-contract. Spectrum starts at $49.99/mo, T-Mobile 5G at $50/mo, Frontier Fiber from $29.99/mo — qualifying Frontier promotions may carry an early termination fee. Sign up above for the best no-contract deal at your address.` },
-  { question: 'Why do some providers still require contracts?', answer: 'Satellite providers (Viasat, HughesNet) often require 2-year contracts due to expensive equipment installation. Some cable providers offer contract-based discounts. However, the trend is strongly toward no-contract plans — especially from fiber and 5G providers.' },
-];
+const flexible=plan=>/no (annual|contract)|month-to-month/i.test(plan.contract||'');
+const noContractProviders=getAllProviders().filter(p=>p.plans.some(flexible));
+const noContractPlans=noContractProviders.flatMap(p=>p.plans.filter(flexible).map(plan=>({provider:p,plan}))).sort((a,b)=>a.plan.promoPrice-b.plan.promoPrice);
+const faqs=[{"question":"Which providers advertise flexible service terms?","answer":noContractProviders.map(p=>p.name+': '+p.contract+'. '+p.contractTerms).join(' ')},{"question":"Can a no-contract plan still have charges?","answer":"Review equipment returns, promotional requirements and the final billing cycle. A month-to-month service agreement does not eliminate every possible charge."},{"question":"What determines the total monthly cost?","answer":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"question":"What speed should I choose?","answer":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"question":"Do I need a contract?","answer":"Read the service term and any promotional requirements for the provider and plan you select."},{"question":"How do I get connected?","answer":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -47,7 +26,7 @@ const schemas = [
 ---
 <Base
   title="No-Contract Internet Plans — Cancel Anytime (2026)"
-  description="Compare no-contract internet plans from $25/mo. Month-to-month home internet with no ETF from Verizon, Spectrum, Xfinity & 15+ ISPs. Cancel anytime."
+  description="Compare published internet plan terms, including eligible month-to-month options. Confirm fees, cancellation terms and service at your address."
   schema={schemas}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -55,15 +34,15 @@ const schemas = [
       <Breadcrumb items={[{ name: 'No-Contract Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-green" style="margin-bottom: var(--space-md);">Updated {month} {year}</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           No-Contract <span class="gradient-text">Internet Providers</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Never get locked in again. Top providers offer month-to-month internet with no commitments,
-          no early termination fees, and full flexibility to cancel or switch anytime.
+          Compare advertised plans with no annual service commitment or month-to-month terms. Review the provider’s actual offer conditions before choosing.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <a href="#get-connected" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
           Find No-Contract Plans
         </a>
@@ -72,16 +51,16 @@ const schemas = [
       <!-- Quick Stats -->
       <div class="grid grid-3 reveal" style="margin-bottom: var(--space-3xl);">
         <div class="card text-center" style="padding: var(--space-xl);">
-          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">100%</div>
-          <div class="text-secondary" style="font-size: var(--text-sm);">Month-to-Month Flexibility</div>
+          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{noContractProviders.length}</div>
+          <div class="text-secondary" style="font-size: var(--text-sm);">Providers with flexible terms</div>
         </div>
         <div class="card text-center" style="padding: var(--space-xl);">
-          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{noContractPlans.length}+</div>
+          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{noContractPlans.length}</div>
           <div class="text-secondary" style="font-size: var(--text-sm);">Contract-Free Plans</div>
         </div>
         <div class="card text-center" style="padding: var(--space-xl);">
-          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">$0</div>
-          <div class="text-secondary" style="font-size: var(--text-sm);">Cancellation Fees</div>
+          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">Terms</div>
+          <div class="text-secondary" style="font-size: var(--text-sm);">See provider conditions</div>
         </div>
       </div>
 
@@ -91,11 +70,11 @@ const schemas = [
         <div class="grid grid-3" style="gap: var(--space-lg);">
           <div>
             <h3 style="font-size: var(--text-base);">Freedom to Cancel</h3>
-            <p class="text-secondary" style="font-size:var(--text-sm);">Leave anytime without paying $150-300 in early termination fees. If service is bad, just switch.</p>
+            <p class="text-secondary" style="font-size:var(--text-sm);">Flexible service agreements may make changing providers easier. Review any promotional and equipment-return obligations.</p>
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">Perfect for Renters</h3>
-            <p class="text-secondary" style="font-size:var(--text-sm);">Moving? Cancel your plan at the end of the month. No hassle, no fees, no waiting out a contract.</p>
+            <p class="text-secondary" style="font-size:var(--text-sm);">When moving, confirm your final bill, equipment return requirements and installation timing at your new address.</p>
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">Competitive Pricing</h3>
@@ -111,7 +90,7 @@ const schemas = [
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">🛡️ No Hidden Obligations</h3>
-            <p class="text-secondary" style="font-size:var(--text-sm);">Month-to-month means exactly what it says. No auto-renewals, no fine print obligations.</p>
+            <p class="text-secondary" style="font-size:var(--text-sm);">Month-to-month billing can still include equipment returns and promotional conditions.</p>
           </div>
         </div>
       </div>
@@ -135,7 +114,7 @@ const schemas = [
                       {p.isPartner && <span class="badge badge-green" style="font-size:0.65rem;">RECOMMENDED</span>}
                     </div>
                     <div class="text-secondary" style="font-size:var(--text-sm);margin-top:var(--space-xs);">
-                      From {formatPrice(cheapest.promoPrice)}/mo • Up to {formatSpeed(getMaxSpeed(p))} • {p.types.map(t => getTypeLabel(t)).join('/')} • <strong style="color:var(--brand-green);">No Contract</strong>
+                      From {formatPrice(cheapest.promoPrice)}/mo • Up to {formatSpeed(getMaxSpeed(p))} • {p.types.map(t => getTypeLabel(t)).join('/')} • <strong style="color:var(--brand-green);">{p.contract}</strong>
                     </div>
                   </div>
                   <div class="flex gap-sm">
@@ -162,7 +141,7 @@ const schemas = [
                 <th>Plan</th>
                 <th>Price</th>
                 <th>Speed</th>
-                <th>Data Cap</th>
+                <th>Offer conditions</th>
                 <th>Type</th>
                 <th></th>
               </tr>
@@ -179,7 +158,7 @@ const schemas = [
                   <td>{plan.name}</td>
                   <td style="font-weight:700;color:var(--brand-green);">{formatPrice(plan.promoPrice)}/mo</td>
                   <td>{formatSpeed(plan.speed)}</td>
-                  <td>{plan.dataCap}</td>
+                  <td>{plan.priceNote}</td>
                   <td>{p.types[0].charAt(0).toUpperCase() + p.types[0].slice(1)}</td>
                   <td>
                     <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xs);padding:var(--space-xs) var(--space-sm);">Order</a>

@@ -1,142 +1,58 @@
 ---
-title: "Fiber Internet Availability 2026: Where It Is & How to Get It"
-description: "Check fiber internet availability in 2026. See which providers offer fiber, where it's expanding, and how to get fiber optic internet at your home."
+title: "Fiber internet availability for 2027: how to find service at home"
+description: "Find fiber plans by ZIP and learn how to check installation and service at your address."
 date: 2026-02-25
-updated: 2026-03-01
-author: "Jason Meyers, Senior Broadband Analyst"
+updated: 2026-11-30
+author: "Internet 4 ALL Team"
 category: "technology"
-tags: ["fiber internet", "fiber availability", "fiber optic", "internet providers"]
+tags: ["technology","home internet","fiber","internet","availability"]
+featured: false
 ---
 
-## Fiber Internet Availability in 2026
+Fiber availability is a local question. A provider may report fiber service in a ZIP while some streets or apartment buildings still use another connection. Start with the location of your home rather than a national provider ranking.
 
-Fiber optic internet is now available to roughly **50% of U.S. households** — up from just 30% in 2020. Massive investment from both ISPs and federal programs is driving rapid expansion, with industry projections suggesting 60-65% coverage by 2028.
+## Compare fiber providers
 
-But availability varies dramatically by location. Here's who offers fiber, where, and how to check if it reaches your address.
+| Provider | Plan | Monthly advertised rate |
+|---|---|---:|
+| [T-Mobile Fiber](/provider/tmobile-fiber) | Fiber 300 Mbps | $35.00 |
+| [Frontier](/provider/frontier) | Fiber 200 | $29.99 |
+| [Frontier](/provider/frontier) | Fiber 500 | $44.99 |
+| [Kinetic](/provider/kinetic) | Fiber 300 | $29.99 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 300 | $35.00 |
+| [AT&T Fiber](/provider/att-fiber) | Internet 500 | $50.00 |
+| [Brightspeed](/provider/brightspeed) | Fiber 500 | $59.99 |
+| [Verizon Fios](/provider/verizon-fios) | Fios 300 Mbps | $30.00 |
+| [Verizon Fios](/provider/verizon-fios) | Fios 500 Mbps | $65.00 |
+| [Optimum](/provider/optimum) | Fiber 300 | $35.00 |
+| [Optimum](/provider/optimum) | Fiber 500 | $45.00 |
 
-## Major Fiber Internet Providers
+**T-Mobile Fiber:** AutoPay pricing; $35 for 300 Mbps and higher-speed plans available at eligible addresses.
 
-### AT&T Fiber
-| Coverage | ~25% of U.S. homes |
-|----------|---------------------|
-| States | 21 states, primarily South and Midwest |
-| Speeds | 300 Mbps – 5 Gbps |
-| Price | Starting at $55/mo |
-| Expansion | Adding 3+ million homes per year |
+**Frontier:** 12-month promotional price guarantee for eligible new residential customers with bank-account AutoPay and paperless billing. Taxes and fees additional.
 
-AT&T is one of the most aggressive fiber builders, focusing expansion on underserved suburbs and mid-size cities in their existing footprint.
+**Kinetic:** Starting rates for qualifying new residential customers; includes $5/mo AutoPay credit where applicable. Taxes, surcharges and equipment charges additional; prices vary by location.
 
-### Verizon 5G Home Internet
-| Coverage | Nationwide (100M+ households) |
-|----------|---------------------|
-| States | All 50 states |
-| Technology | 5G / 4G LTE fixed wireless |
-| Price | Starting at $50/mo ($35 with Verizon wireless) |
-| Price Lock | 4–5 years |
+**AT&T Fiber:** Eligible new customers with applicable discounts; introductory rate for 12 months. Taxes and fees additional.
 
-Verizon's fixed wireless product is nationwide, no-install, and backed by one of the longest price locks in the industry. Where 5G signal is strong, speeds hit 300–1000 Mbps. A compelling alternative for customers where fiber hasn't yet arrived.
+**Brightspeed:** Limited availability; qualifying new customers and select plans only. Promotional credits, taxes and fees apply; standard rates after the promotional period.
 
-### Frontier Fiber
-| Coverage | ~7+ million homes |
-|----------|---------------------|
-| States | 25 states |
-| Speeds | 200 Mbps – 7 Gbps |
-| Price | Starting at $29.99/mo |
-| Expansion | Rapid (2+ million homes per year) |
+**Verizon Fios:** Qualifying AutoPay; mobile bundle and address eligibility may affect price.
 
-Frontier is the fiber expansion story of 2024-2026. After emerging from bankruptcy, they're building fiber at an aggressive pace — often in smaller markets that AT&T and Verizon overlook.
+**Optimum:** 1-year price lock for eligible new residential customers; includes $10/mo ACH AutoPay and paperless billing discount. Taxes and fees additional.
 
-### Optimum (Altice) Fiber
-| Coverage | Parts of NY, NJ, CT |
-|----------|---------------------|
-| Speeds | 300 Mbps – 2 Gbps |
-| Price | Starting at $35/mo |
-| Expansion | Replacing cable network with fiber throughout service area |
+## Check your address and building
 
-Optimum is systematically replacing its cable infrastructure with fiber. If you're in their service area and don't have fiber yet, it's likely coming within 1-2 years.
+1. Enter your five-digit service ZIP in our availability tool. Compare the providers identified in the area.
+2. Select your preferred provider and tier. Enter the exact service address, including apartment or unit number, in the order form.
+3. Ask about an existing optical network terminal, building access and the installation appointment. A fiber drop may need additional work before service begins.
 
-### Brightspeed
-| Coverage | 20 states |
-|----------|---------------------|
-| Speeds | 500 Mbps – 2 Gbps |
-| Price | Starting at $59.99/mo |
-| Expansion | Rapid (targeting underserved areas) |
+## If construction is underway
 
-Brightspeed acquired CenturyLink's consumer operations and is building fiber specifically in areas with poor existing broadband — exactly where it's needed most.
+A new network may be announced before residential orders open. Look for the provider's construction updates and check whether orders are being accepted at your address. City announcements and street construction are useful context, but do not establish an installation date.
 
-### AltaFiber
-| Coverage | OH, KY, IN |
-|----------|---------------------|
-| Speeds | 250 Mbps – 2 Gbps |
-| Price | Starting at $39.99/mo |
-| Expansion | Expanding throughout Cincinnati/Ohio region |
+## If fiber is not an option
 
-A regional powerhouse offering some of the most affordable fiber pricing in the country.
+Compare cable download tiers and the actual upload speed. Fixed wireless and satellite may serve some homes outside wired footprints; review those providers directly for equipment and signal requirements.
 
-### Kinetic
-| Coverage | 18 states |
-|----------|---------------------|
-| Speeds | 200 Mbps – 1 Gbps |
-| Price | Starting at $39.99/mo |
-| Expansion | Targeting rural and small-town markets |
-
-Kinetic focuses fiber deployment on rural communities — areas where residents have been waiting years for broadband alternatives.
-
-### EarthLink
-| Coverage | Uses partner networks (AT&T, Frontier, etc.) |
-|----------|---------------------|
-| Speeds | 100 Mbps – 5 Gbps |
-| Price | Starting at $39.95/mo |
-| Expansion | Grows as partner networks expand |
-
-EarthLink resells fiber from the providers above, often with competitive pricing and better customer service.
-
-## Where Is Fiber Expanding Fastest?
-
-### Federal Investment: The BEAD Program
-The **Broadband Equity, Access, and Deployment (BEAD) Program** is the largest broadband investment in U.S. history — **$42.45 billion** allocated to states for broadband buildout. Most states are prioritizing fiber for their funded projects.
-
-Key states receiving major BEAD funding:
-- **Texas**: $3.3 billion
-- **California**: $1.8 billion
-- **Virginia**: $1.5 billion
-- **Louisiana**: $1.4 billion
-- **Alabama**: $1.4 billion
-
-### Private Investment
-ISPs are also investing tens of billions in fiber independently:
-- AT&T: $24+ billion through 2027
-- Frontier: $4+ billion through 2027
-- Brightspeed: $2+ billion through 2027
-
-## How to Check Fiber Availability at Your Address
-
-### Step 1: Use Our Availability Checker
-Enter your address in our [availability checker](/check-availability) to see all providers — including fiber options — available at your home.
-
-### Step 2: Check Provider Websites Directly
-If you want to verify:
-- **AT&T**: att.com — Enter address for fiber check
-- **Verizon 5G Home Internet**: verizon.com/home/internet — Check 5G coverage at your address
-- **Frontier**: frontier.com — Check by address
-- **Optimum**: optimum.com — Verify fiber or cable at your address
-
-### Step 3: Ask Your City/County
-Many municipalities maintain broadband maps showing planned fiber buildout. Check your city or county website for broadband expansion plans.
-
-## What If Fiber Isn't Available Yet?
-
-If fiber hasn't reached your address:
-
-1. **Check cable internet** — Spectrum, Optimum (cable), or regional providers offer 300+ Mbps
-2. **Try T-Mobile 5G Home Internet** — $50/mo, no installation, available in many areas
-3. **Ask about buildout timelines** — Call Frontier, AT&T, or your local provider to ask when fiber is expected in your area
-4. **Register interest** — Many providers let you register your address as "interested in fiber." This helps them prioritize buildout areas.
-
-Fiber availability changes quarterly as providers extend their networks. Just because fiber isn't available today doesn't mean it won't be in 6-12 months.
-
-## Find Fiber (and All Providers) at Your Address
-
-Don't guess — check. Use our [availability checker](/check-availability) to see exactly which technologies and providers serve your home. Or [search by city or ZIP code](/check-availability) to explore what's available in your area.
-
-**Related guides:** [Fiber vs Cable Internet](/blog/fiber-vs-cable-internet) · [Internet for Rural Areas](/blog/internet-for-rural-areas) · [AT&T Fiber Review](/blog/att-internet-review)
+[Compare plans by ZIP](/check-availability) and select the plan that suits your household. Published plan research: November 23–27, 2026.

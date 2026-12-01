@@ -5,7 +5,7 @@
 
 import { zipCoverage, type ZipCoverageEntry } from '@data/zip-coverage';
 
-/** Get confirmed provider entries for a ZIP code */
+/** Get reported partner provider entries for a ZIP code */
 export function getConfirmedProviders(zip: string): ZipCoverageEntry[] {
   return zipCoverage[zip] || [];
 }
@@ -15,7 +15,7 @@ export function isProviderConfirmed(zip: string, providerId: string): boolean {
   return (zipCoverage[zip] || []).some(e => e.id === providerId);
 }
 
-/** Get IDs of confirmed fiber providers in a ZIP */
+/** Get IDs of reported fiber providers in a ZIP */
 export function getConfirmedFiberProviders(zip: string): string[] {
   return (zipCoverage[zip] || []).filter(e => e.fiber).map(e => e.id);
 }
@@ -45,7 +45,7 @@ export function getNearestFiberZip(
   return null;
 }
 
-/** Aggregate confirmed provider IDs across multiple ZIPs (for city pages) */
+/** Aggregate reported provider IDs across multiple ZIPs (for city pages) */
 export function getConfirmedProvidersForZips(zips: string[]): Set<string> {
   const ids = new Set<string>();
   for (const zip of zips) {

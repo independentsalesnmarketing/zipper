@@ -1,4 +1,5 @@
 ---
+import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -30,14 +31,7 @@ const cheapProviders = allProviders
 
 const stateList = Object.entries(stateNames).sort((a, b) => a[1].localeCompare(b[1]));
 
-const faqs = [
-  { question: 'What is the cheapest internet plan available?', answer: `The most affordable plans start at ${formatPrice(cheapPlans[0]?.plan.promoPrice || 25)}/mo from ${cheapPlans[0]?.provider.name || 'select providers'}. Prices vary by location and availability. Sign up above and we'll find the cheapest option at your address.` },
-  { question: 'Can I get internet for under $30 a month?', answer: `Yes. Several providers offer plans under $30/mo, including promotional pricing from T-Mobile, Mint Mobile, WOW!, and others. Some providers also offer discounted rates through low-income programs for qualifying households. Use chat or Talk to Agent to check availability.` },
-  { question: 'Is cheap internet slow?', answer: 'Not necessarily. Many budget plans offer 100-300 Mbps, which is more than enough for streaming, video calls, and browsing. 5G home internet plans are especially competitive — offering high speeds at lower prices because they don\'t require expensive infrastructure to your home.' },
-  { question: 'What is the best cheap internet for streaming?', answer: 'For budget streaming, look for plans with at least 50 Mbps download speed and no data caps. T-Mobile 5G Home Internet ($50/mo), Frontier Fiber 500 ($44.99/mo), and Spectrum Internet ($49.99/mo) all offer excellent streaming performance at affordable prices.' },
-  { question: 'How can I lower my internet bill?', answer: '1) Contact your provider and ask for retention deals. 2) Bundle less — internet-only is often cheaper. 3) Drop to a lower speed tier if you don\'t need gigabit. 4) Switch providers to get new-customer pricing. 5) Check if you qualify for Lifeline or provider low-income programs. 6) Sign up above — we can find the best current deal for your address.' },
-  { question: 'Do cheap internet plans have data caps?', answer: 'It depends on the provider. Fiber providers (AT&T Fiber, Frontier, EarthLink) and 5G home internet (Verizon 5G Home, T-Mobile) typically have no data caps at any price. Cable providers like Xfinity impose 1.2 TB caps on lower tiers. Always check data caps before signing up — sign up above and we can help you compare.' },
-];
+const faqs=[{"question":"How do I compare plans?","answer":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"question":"What determines the total monthly cost?","answer":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"question":"What speed should I choose?","answer":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"question":"Do I need a contract?","answer":"Read the service term and any promotional requirements for the provider and plan you select."},{"question":"How do I get connected?","answer":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -57,15 +51,15 @@ const schemas = [
       <Breadcrumb items={[{ name: 'Cheap Internet' }]} />
 
       <!-- Hero -->
-      <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
-        <div class="badge badge-green" style="margin-bottom: var(--space-md);">Updated {month} {year}</div>
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
           Cheapest <span class="gradient-text">Internet Plans</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Internet doesn't have to be expensive. We found {cheapPlans.length}+ plans under $50/mo from every major provider.
-          Get fast, reliable internet without breaking the bank.
+          Compare {cheapPlans.length} published partner plans under $50/mo. Check your ZIP for plans, prices and offer eligibility.
         </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/><small>Free to compare · No signup required</small></div>
         <div class="flex justify-center gap-md mt-xl flex-wrap">
           <a href="#get-connected" class="btn btn-cta">
             Find Cheap Plans
@@ -76,7 +70,7 @@ const schemas = [
       <!-- Quick Stats -->
       <div class="grid grid-4 reveal" style="margin-bottom: var(--space-3xl);">
         <div class="card text-center" style="padding: var(--space-xl);">
-          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{formatPrice(cheapPlans[0]?.plan.promoPrice || 25)}</div>
+          <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--brand-green);">{formatPrice(cheapPlans[0]?.plan.promoPrice)}</div>
           <div class="text-secondary" style="font-size: var(--text-sm);">Lowest Price</div>
         </div>
         <div class="card text-center" style="padding: var(--space-xl);">
@@ -108,7 +102,7 @@ const schemas = [
                 <th>Price</th>
                 <th>Speed</th>
                 <th>Type</th>
-                <th>Data Cap</th>
+                <th>Offer conditions</th>
                 <th>Contract</th>
                 <th></th>
               </tr>
@@ -126,7 +120,7 @@ const schemas = [
                   <td style="font-weight:700;color:var(--brand-green);">{formatPrice(plan.promoPrice)}/mo</td>
                   <td>{formatSpeed(plan.speed)}</td>
                   <td>{p.types.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ')}</td>
-                  <td>{plan.dataCap}</td>
+                  <td>{plan.priceNote}</td>
                   <td>{plan.contract}</td>
                   <td>
                     <a href="#get-connected" class="btn btn-cta" style="font-size:var(--text-xs);padding:var(--space-xs) var(--space-sm);">
@@ -188,7 +182,7 @@ const schemas = [
         <div class="grid grid-2" style="gap: var(--space-lg);">
           <div>
             <h3 style="font-size: var(--text-base);">1. Switch Providers for New-Customer Pricing</h3>
-            <p class="text-secondary" style="font-size:var(--text-sm);">ISPs reserve their best prices for new customers. Switching every 1-2 years can save $20-40/mo.</p>
+            <p class="text-secondary" style="font-size:var(--text-sm);">Compare new-customer offers with your current rate, including installation and ongoing costs.</p>
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">2. Consider 5G Home Internet</h3>
@@ -196,7 +190,7 @@ const schemas = [
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">3. Drop to a Lower Speed Tier</h3>
-            <p class="text-secondary" style="font-size:var(--text-sm);">Most households only need 100-300 Mbps. Dropping from gigabit can save $20-40/mo with no noticeable difference.</p>
+            <p class="text-secondary" style="font-size:var(--text-sm);">A lower tier may cost less. Compare speeds with the number of users and simultaneous activities in your home.</p>
           </div>
           <div>
             <h3 style="font-size: var(--text-base);">4. Use Your Own Equipment</h3>

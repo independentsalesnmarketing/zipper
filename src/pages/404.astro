@@ -28,7 +28,7 @@ import StickyCallBar from '@components/StickyCallBar.astro';
     </div>
   </section>
 
-  <StickyCallBar text="Need help finding internet? We're here 24/7." />
+  <StickyCallBar text="Find internet plans for your home." />
 </Base>
 
 <script>
@@ -38,9 +38,10 @@ import StickyCallBar from '@components/StickyCallBar.astro';
   const msg = document.getElementById('notfound-msg');
 
   // ZIP pattern in URL — redirect with ZIP context
-  const zipMatch = path.match(/\b(\d{5})\b/);
+  const zipMatch = path.match(/^\/internet-providers\/zip\/(\d{5})\/?$/);
   if (zipMatch) {
-    window.location.replace('/check-availability?zip=' + zipMatch[1]);
+    if(heading) heading.textContent='No dedicated page for ZIP '+zipMatch[1];
+    if(msg){msg.textContent='You can still compare reported service by ZIP. ';const a=document.createElement('a');a.href='/check-availability?zip='+zipMatch[1];a.textContent='Check ZIP '+zipMatch[1];msg.append(a);}
     return;
   }
 
@@ -56,7 +57,7 @@ import StickyCallBar from '@components/StickyCallBar.astro';
   if (locationMatch && !zipMatch) {
     const loc = locationMatch[1].replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
     if (heading) heading.textContent = 'No dedicated page for ' + loc + ' yet';
-    if (msg) msg.innerHTML = 'Enter your ZIP code below and we\'ll show you every provider available in your area — including ' + loc + '.';
+    if (msg) msg.textContent = 'Enter your ZIP to compare reported partner options near ' + loc + '.';
   }
 
   // Blog/guide pattern

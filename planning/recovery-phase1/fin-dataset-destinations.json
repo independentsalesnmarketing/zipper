@@ -1,0 +1,516 @@
+{
+  "source_commit": "b3f34ec7ebaa96b0c085d39c1e3e11f36cc7362e",
+  "dataset_groups": [
+    {
+      "source": "frontend/data/source-archives/internet4all",
+      "count": 40,
+      "bytes": 30134502,
+      "destination": "archive/provenance; derive selected verified facts, no raw public copy",
+      "status": "not evaluated at record level"
+    },
+    {
+      "source": "frontend/data/source-archives/v11",
+      "count": 1053,
+      "bytes": 4087489,
+      "destination": "archive/provenance; derive selected verified facts, no raw public copy",
+      "status": "not evaluated at record level"
+    },
+    {
+      "source": "frontend/public/data/city-research",
+      "count": 52,
+      "bytes": 141964844,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/city-zip-deepdives",
+      "count": 51,
+      "bytes": 34324458,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/commercial-candidates",
+      "count": 913,
+      "bytes": 32728812,
+      "destination": "approved commercial plan catalog, provider directory, informational price references",
+      "status": "partial: preserve existing approved catalog and separate informational prices"
+    },
+    {
+      "source": "frontend/public/data/commercial/all-speed",
+      "count": 680,
+      "bytes": 22682543,
+      "destination": "approved commercial plan catalog, provider directory, informational price references",
+      "status": "partial: preserve existing approved catalog and separate informational prices"
+    },
+    {
+      "source": "frontend/public/data/commercial/partner-city-by-state",
+      "count": 55,
+      "bytes": 5450253,
+      "destination": "provider-city/state guide, provider directory and geographic partner comparison",
+      "status": "partial: market pages exist; dataset parity unverified"
+    },
+    {
+      "source": "frontend/public/data/editorial",
+      "count": 918,
+      "bytes": 48833980,
+      "destination": "local evidence modules, guides, technology comparisons and buyer recommendations",
+      "status": "partial: nine categories allowed and two findings per city; remaining evidence not verified"
+    },
+    {
+      "source": "frontend/public/data/geo",
+      "count": 1,
+      "bytes": 165,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/data/lookup",
+      "count": 2,
+      "bytes": 3626162,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/lookup/phase2-city-search",
+      "count": 25,
+      "bytes": 170871,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/lookup/verified-zip-area-links",
+      "count": 192,
+      "bytes": 2807165,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/markets",
+      "count": 918,
+      "bytes": 628423775,
+      "destination": "ZIP objective network evidence, city/neighborhood/state aggregate",
+      "status": "partial: market input and FIN network reports imported; full field parity unverified"
+    },
+    {
+      "source": "frontend/public/data/named-local-areas/by-city",
+      "count": 968,
+      "bytes": 25886933,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/named-local-areas/search-initial",
+      "count": 25,
+      "bytes": 1706453,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/named-local-areas/state-city-index",
+      "count": 51,
+      "bytes": 4084152,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/named-local-areas/zip-candidate-index",
+      "count": 504,
+      "bytes": 4023324,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/national-city-first",
+      "count": 1,
+      "bytes": 1428,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/national-city-first/state-city-directories",
+      "count": 55,
+      "bytes": 7256442,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/national-city-first/verified-neighborhood-zip-context",
+      "count": 38,
+      "bytes": 4297757,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/national-city-first/zip-content-transfers",
+      "count": 51,
+      "bytes": 1456127,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/national-city-first/zip-route-decisions",
+      "count": 918,
+      "bytes": 24301672,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/neighborhood-research",
+      "count": 52,
+      "bytes": 13807787,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/offers",
+      "count": 3,
+      "bytes": 37105,
+      "destination": "approved commercial plan catalog, provider directory, informational price references",
+      "status": "partial: preserve existing approved catalog and separate informational prices"
+    },
+    {
+      "source": "frontend/public/data/offers/by-prefix",
+      "count": 893,
+      "bytes": 46235932,
+      "destination": "approved commercial plan catalog, provider directory, informational price references",
+      "status": "partial: preserve existing approved catalog and separate informational prices"
+    },
+    {
+      "source": "frontend/public/data/overviews/cities_by_state",
+      "count": 55,
+      "bytes": 75637301,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/overviews/states",
+      "count": 55,
+      "bytes": 4746183,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/page-blueprints",
+      "count": 918,
+      "bytes": 137938571,
+      "destination": "local evidence modules, guides, technology comparisons and buyer recommendations",
+      "status": "partial: nine categories allowed and two findings per city; remaining evidence not verified"
+    },
+    {
+      "source": "frontend/public/data/phase2-additional-guides",
+      "count": 46,
+      "bytes": 11386774,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/phase2-census-guides",
+      "count": 41,
+      "bytes": 6931238,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/phase2-city-supplements",
+      "count": 45,
+      "bytes": 8777547,
+      "destination": "city guide, ZIP comparison and state report card",
+      "status": "partial: city editorial import; other family equivalence unverified"
+    },
+    {
+      "source": "frontend/public/data/phase3-neighborhoods/by-city",
+      "count": 823,
+      "bytes": 91819301,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/phase3-neighborhoods/search-initial",
+      "count": 26,
+      "bytes": 5094757,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/phase3-neighborhoods/state-city-index",
+      "count": 42,
+      "bytes": 3140735,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/phase3-neighborhoods/zip-candidate-index",
+      "count": 188,
+      "bytes": 6875009,
+      "destination": "neighborhood snapshot, parent city, ZIP links",
+      "status": "partial: geography registry and overlap imported; editorial parity unverified"
+    },
+    {
+      "source": "frontend/public/data/provider-cities",
+      "count": 58,
+      "bytes": 17645765,
+      "destination": "provider-city/state guide, provider directory and geographic partner comparison",
+      "status": "partial: market pages exist; dataset parity unverified"
+    },
+    {
+      "source": "frontend/public/data/provider-cities/by-brand",
+      "count": 14,
+      "bytes": 10647025,
+      "destination": "provider-city/state guide, provider directory and geographic partner comparison",
+      "status": "partial: market pages exist; dataset parity unverified"
+    },
+    {
+      "source": "frontend/public/data/provider-cities/seo-cities",
+      "count": 55,
+      "bytes": 34046,
+      "destination": "provider-city/state guide, provider directory and geographic partner comparison",
+      "status": "partial: market pages exist; dataset parity unverified"
+    },
+    {
+      "source": "frontend/public/data/provider-states",
+      "count": 56,
+      "bytes": 2416135,
+      "destination": "provider-city/state guide, provider directory and geographic partner comparison",
+      "status": "partial: market pages exist; dataset parity unverified"
+    },
+    {
+      "source": "frontend/public/data/providers",
+      "count": 6,
+      "bytes": 4849511,
+      "destination": "approved commercial plan catalog, provider directory, informational price references",
+      "status": "partial: preserve existing approved catalog and separate informational prices"
+    },
+    {
+      "source": "frontend/public/data/research",
+      "count": 1,
+      "bytes": 17039,
+      "destination": "local evidence modules, guides, technology comparisons and buyer recommendations",
+      "status": "partial: nine categories allowed and two findings per city; remaining evidence not verified"
+    },
+    {
+      "source": "frontend/public/data/research/datasets",
+      "count": 7,
+      "bytes": 8071,
+      "destination": "local evidence modules, guides, technology comparisons and buyer recommendations",
+      "status": "partial: nine categories allowed and two findings per city; remaining evidence not verified"
+    },
+    {
+      "source": "frontend/public/data/seo",
+      "count": 5,
+      "bytes": 23155434,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/seo/city-first-zip-destinations",
+      "count": 812,
+      "bytes": 850148,
+      "destination": "route manifest, ZIP destination ledger, internal navigation and editorial publication gates",
+      "status": "partial: original routes and postal roles exist; geographic destination gaps"
+    },
+    {
+      "source": "frontend/public/data/shopping-guidance",
+      "count": 918,
+      "bytes": 59849386,
+      "destination": "local evidence modules, guides, technology comparisons and buyer recommendations",
+      "status": "partial: nine categories allowed and two findings per city; remaining evidence not verified"
+    },
+    {
+      "source": "frontend/public/signal",
+      "count": 2,
+      "bytes": 18378,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets",
+      "count": 3,
+      "bytes": 357279,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/boundaries",
+      "count": 896,
+      "bytes": 144130364,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/camera",
+      "count": 918,
+      "bytes": 5472597,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/context",
+      "count": 918,
+      "bytes": 35502523,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/explorer",
+      "count": 3,
+      "bytes": 737817,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/markets",
+      "count": 918,
+      "bytes": 48055093,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/official-cameras",
+      "count": 954,
+      "bytes": 10729435,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/provider-cells",
+      "count": 893,
+      "bytes": 216699381,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/region-ids",
+      "count": 373,
+      "bytes": 28912046,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/assets/tiles",
+      "count": 6,
+      "bytes": 120030572,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/data",
+      "count": 919,
+      "bytes": 103192263,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/radar",
+      "count": 5262,
+      "bytes": 91204189,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/signal/src",
+      "count": 15,
+      "bytes": 74670,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/zip-map",
+      "count": 1,
+      "bytes": 24682,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/zip-map/geo",
+      "count": 894,
+      "bytes": 38845097,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/zip-map/phase3",
+      "count": 2557,
+      "bytes": 31606598,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "frontend/public/zip-map/zip-index",
+      "count": 918,
+      "bytes": 1392718,
+      "destination": "coverage map and local ZIP/state geometry; use compact static data, no FIN runtime copy",
+      "status": "partial: ZIP network reports and ZCTA/state maps exist; full layer parity unverified"
+    },
+    {
+      "source": "research_inputs/Internet4ALL_Keyword_Inventory_Audited_2026-10-23.csv",
+      "count": 1,
+      "bytes": 883318,
+      "destination": "SEO intent mapping and editorial acceptance",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/keyword_intent_review_10926.csv",
+      "count": 1,
+      "bytes": 1430912,
+      "destination": "SEO intent mapping and editorial acceptance",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/FIN_NON_PARTNER_PRICING_MASTER_WAVES2_7_REVISED_2026-11-25.csv",
+      "count": 1,
+      "bytes": 166362,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/FIN_PARTNER_PUBLIC_PRICE_REFERENCE_WAVE6_2026-11-25.csv",
+      "count": 1,
+      "bytes": 12013,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/FIN_SUPPLEMENTAL_RETAIL_PRICE_EXAMPLES_2026-11-25.csv",
+      "count": 1,
+      "bytes": 1048,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/FIN_TOP100_INFORMATIONAL_PRICING_FINAL_2026-11-25.csv",
+      "count": 1,
+      "bytes": 51047,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/README.md",
+      "count": 1,
+      "bytes": 857,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/pricing-2026-11-25/authoritative-price-evidence.json",
+      "count": 1,
+      "bytes": 560968,
+      "destination": "informational provider pricing or approved plan evidence; no price rerun",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/verified-partner-fcc-2026-11-23/FIN_GIG_SPEED_UNVERIFIED_SITE_CANDIDATES_171.csv",
+      "count": 1,
+      "bytes": 17908,
+      "destination": "provider technology/coverage validation",
+      "status": "source identified; individual record parity not established"
+    },
+    {
+      "source": "research_inputs/verified-partner-fcc-2026-11-23/FIN_NON_VERIZON_MISSING_GIG_EVIDENCE_808_SOURCE_PATCH.csv",
+      "count": 1,
+      "bytes": 111261,
+      "destination": "provider technology/coverage validation",
+      "status": "source identified; individual record parity not established"
+    }
+  ]
+}

@@ -1,0 +1,1140 @@
+{
+  "stats": {
+    "original_files": 125,
+    "preview_files": 191,
+    "identical": 8,
+    "modified": 113,
+    "absent": 4,
+    "original_pages": 60,
+    "original_components": 13,
+    "fin_frontend_files": 30353,
+    "dataset_groups": 73
+  },
+  "inventory": [
+    {
+      "path": "src/components/Assistant.astro",
+      "original_blob": "5c2cd45a633362984f1ff8cd95ab57cbdc0d1229",
+      "original_bytes": 33301,
+      "preview_blob": null,
+      "preview_bytes": null,
+      "status": "absent_same_path",
+      "destination": "Base layout / expert assistance, retain original functionality subject to cost guard"
+    },
+    {
+      "path": "src/components/Breadcrumb.astro",
+      "original_blob": "a21711828e6ae13cda2cae9fdbccfa2f3631c4a7",
+      "original_bytes": 853,
+      "preview_blob": "a21711828e6ae13cda2cae9fdbccfa2f3631c4a7",
+      "preview_bytes": 853,
+      "status": "byte_identical",
+      "destination": "src/components/Breadcrumb.astro"
+    },
+    {
+      "path": "src/components/ConversionBoost.astro",
+      "original_blob": "c7270fdcb0ee89e9b08e2714731597d93a1cb950",
+      "original_bytes": 1480,
+      "preview_blob": "c64c391bcbea16999c1893d51d670b9add256f35",
+      "preview_bytes": 1512,
+      "status": "modified_semantics_review",
+      "destination": "src/components/ConversionBoost.astro"
+    },
+    {
+      "path": "src/components/CoverageMap.astro",
+      "original_blob": "0a2e406f73b1cf32601cd15ef534581bb26e1d21",
+      "original_bytes": 14207,
+      "preview_blob": "e82e2d7bb2d39ea4b96438cbb0ea93f9b3fc0e9d",
+      "preview_bytes": 3076,
+      "status": "modified_semantics_review",
+      "destination": "src/components/CoverageMap.astro"
+    },
+    {
+      "path": "src/components/Footer.astro",
+      "original_blob": "f4203bf2b14950bc39675f03cbd3c31d88f276cf",
+      "original_bytes": 5363,
+      "preview_blob": "ea58c1b62f083799d6b2e50bb169f82db46fba95",
+      "preview_bytes": 5384,
+      "status": "modified_semantics_review",
+      "destination": "src/components/Footer.astro"
+    },
+    {
+      "path": "src/components/GeoNudge.astro",
+      "original_blob": "6a0e6663f6af2be1c09b6614df80622bb14b458c",
+      "original_bytes": 5115,
+      "preview_blob": null,
+      "preview_bytes": null,
+      "status": "absent_same_path",
+      "destination": "Base layout / explicit location selection, retain useful prompt without forced location"
+    },
+    {
+      "path": "src/components/Header.astro",
+      "original_blob": "2976f49ed5e490747337945fdcbacdb27e6c15b8",
+      "original_bytes": 18729,
+      "preview_blob": "2343d4045cfb79b7406ce57d53a3b5a5ded774e3",
+      "preview_bytes": 18207,
+      "status": "modified_semantics_review",
+      "destination": "src/components/Header.astro"
+    },
+    {
+      "path": "src/components/OfferDetails.astro",
+      "original_blob": "9c47415f215e0caabd900b478bda2081454daa60",
+      "original_bytes": 4063,
+      "preview_blob": "9c47415f215e0caabd900b478bda2081454daa60",
+      "preview_bytes": 4063,
+      "status": "byte_identical",
+      "destination": "src/components/OfferDetails.astro"
+    },
+    {
+      "path": "src/components/ProviderCard.astro",
+      "original_blob": "9a78fd24daff11d738cf416d2750a11f4720ad6c",
+      "original_bytes": 38551,
+      "preview_blob": "eeec94f65da4379713c577335d62e6f092e48213",
+      "preview_bytes": 50418,
+      "status": "modified_semantics_review",
+      "destination": "src/components/ProviderCard.astro"
+    },
+    {
+      "path": "src/components/ProviderSearch.astro",
+      "original_blob": "54f4ecc31343c5b96508d1afbf3f161c97365a9f",
+      "original_bytes": 44481,
+      "preview_blob": "a253cfea0382f3b469afb769a35824a37a35fac9",
+      "preview_bytes": 20984,
+      "status": "modified_semantics_review",
+      "destination": "src/components/ProviderSearch.astro"
+    },
+    {
+      "path": "src/components/SearchBar.astro",
+      "original_blob": "9dfad22df61dc31e12a90b9a00e0bf94fbb61136",
+      "original_bytes": 10914,
+      "preview_blob": "f70777a45749ba70f87ddf83d0a490d81c837a04",
+      "preview_bytes": 4649,
+      "status": "modified_semantics_review",
+      "destination": "src/components/SearchBar.astro"
+    },
+    {
+      "path": "src/components/SignUpForm.astro",
+      "original_blob": "37dc700346258ac2df343994887f79e47e3503c6",
+      "original_bytes": 99607,
+      "preview_blob": "ebf14abe4676c3d7a7e6a22d70037f706830ed6f",
+      "preview_bytes": 104739,
+      "status": "modified_semantics_review",
+      "destination": "src/components/SignUpForm.astro"
+    },
+    {
+      "path": "src/components/StickyCallBar.astro",
+      "original_blob": "676a482c1003ad05e1f135fdf63250e1913a5546",
+      "original_bytes": 620,
+      "preview_blob": "63103e072ae774bdb3b52fe567de896d092d1dfc",
+      "preview_bytes": 688,
+      "status": "modified_semantics_review",
+      "destination": "src/components/StickyCallBar.astro"
+    },
+    {
+      "path": "src/content/blog/att-internet-review.md",
+      "original_blob": "77dd3094c3bc0ad209d19ca14b105c77bf2fe8da",
+      "original_bytes": 5768,
+      "preview_blob": "588a1495e78969b8870b08475b7801e396d0cd20",
+      "preview_bytes": 3003,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/best-internet-bundles.md",
+      "original_blob": "fbc5017ac81f343755fcbe2b4e934b6156161a43",
+      "original_bytes": 6105,
+      "preview_blob": "0d1788045a213104859b6feb07f18ad5bead268b",
+      "preview_bytes": 4915,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/best-internet-deals.md",
+      "original_blob": "52ef66a68086b771ba0b19e6f3255836c3dd250d",
+      "original_bytes": 5664,
+      "preview_blob": "d2aecabd58d7ce07da2fb8de3956ffbc89b7ae72",
+      "preview_bytes": 3926,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/best-internet-for-gaming.md",
+      "original_blob": "caa03dbb1e82c9d93c7b4130478531769af78ea3",
+      "original_bytes": 6485,
+      "preview_blob": "b1c93a2a4fb80744576b33a4d1859c167947f1a2",
+      "preview_bytes": 2814,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/best-internet-for-streaming.md",
+      "original_blob": "513f7495a1fb1d4e912185548044842770bc0a7f",
+      "original_bytes": 6014,
+      "preview_blob": "941897178d24debfaeca277c5849f2c3f8e02ff5",
+      "preview_bytes": 3178,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/best-internet-for-working-from-home.md",
+      "original_blob": "8aff5fd105117e9fecaea2eb6868a49295876f47",
+      "original_bytes": 3988,
+      "preview_blob": "841026190703e58d8a9d223fb8dce97698758a10",
+      "preview_bytes": 3217,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/cable-tv-alternatives.md",
+      "original_blob": "f74c4a5cb79d9b0fd99b6b105017f6e586856c3f",
+      "original_bytes": 6565,
+      "preview_blob": "ecbf02da8d5d9cb682e309832727716c37dc6a12",
+      "preview_bytes": 3065,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/cheap-internet-plans.md",
+      "original_blob": "0c08651025529cc32a1ee29db42de180696fd608",
+      "original_bytes": 5474,
+      "preview_blob": "f2f9929ef9ccf4cd2db9ff7335d30f33c1281fe8",
+      "preview_bytes": 3429,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/cheapest-internet-providers.md",
+      "original_blob": "826bca421be24d1c2e83335f9f48c35924a17714",
+      "original_bytes": 8551,
+      "preview_blob": "2b940ce56cff4de0800975ec76d40f7dd0be7f5b",
+      "preview_bytes": 4459,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/cutting-the-cord.md",
+      "original_blob": "a8a45930db742b1a49faa55f0d85a92ce9ba252e",
+      "original_bytes": 7743,
+      "preview_blob": "85f44aedc3c198a7a5686c9899db694efbfce695",
+      "preview_bytes": 2834,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/dsl-internet-guide.md",
+      "original_blob": "99686040189f4210e219b4260c49ab0f9d9b7d41",
+      "original_bytes": 5088,
+      "preview_blob": "ca59397949dbfbe4d3608a91b89cd8fe1785004f",
+      "preview_bytes": 2770,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/earthlink-internet-review.md",
+      "original_blob": "defcdd868a14998d38d6dc9fcc466f1ea576574a",
+      "original_bytes": 6015,
+      "preview_blob": "04459a06f268324b90f3724edcfd2cc137c8829e",
+      "preview_bytes": 3000,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/fiber-internet-availability.md",
+      "original_blob": "128eca618b604f28824d6a9f03b7e946ac183b88",
+      "original_bytes": 6579,
+      "preview_blob": "ab569646e9397ed25579a85ce8a500bc00f1d6d6",
+      "preview_bytes": 3514,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/fiber-vs-cable-internet.md",
+      "original_blob": "1f177f354b0441d3e934174dc65bfe14975dca8e",
+      "original_bytes": 3263,
+      "preview_blob": "2a3d4ca60febf39e0c4efc268209033a2a8b9001",
+      "preview_bytes": 2985,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/frontier-internet-review.md",
+      "original_blob": "44ffe627f714435057057542d499b0cfce612333",
+      "original_bytes": 6516,
+      "preview_blob": "cec5c179c032d47c9af1991ac26fec01cdda35b0",
+      "preview_bytes": 2454,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/how-much-internet-speed-do-you-need.md",
+      "original_blob": "0c6d7afa6a80850edd8ab17988a543face9622f2",
+      "original_bytes": 3442,
+      "preview_blob": "859ab82d686254dfd2705ceebc6a0b8bafde7e69",
+      "preview_bytes": 2769,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/how-to-choose-internet-provider.md",
+      "original_blob": "36e1fb577b5d16919ce7a3ba1e3891695596e819",
+      "original_bytes": 6581,
+      "preview_blob": "5c3d275fb0014b86bb35e3820556345622c4017f",
+      "preview_bytes": 3027,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/how-to-lower-internet-bill.md",
+      "original_blob": "419cd06a70a11303ee3de2aa3ee43a815399e855",
+      "original_bytes": 7778,
+      "preview_blob": "a764cb5d8a5f6b89993b0cd54f8315a62cb60d4b",
+      "preview_bytes": 3238,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/internet-for-apartments.md",
+      "original_blob": "c5a876084e72ab960c2947d09849d5312561ef20",
+      "original_bytes": 6269,
+      "preview_blob": "779940ca57ccd2a73776b1ba164b9b47978c2bdb",
+      "preview_bytes": 3136,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/internet-for-rural-areas.md",
+      "original_blob": "d13ca53a7aad16a90bd0461bcbb8550b85b2e399",
+      "original_bytes": 7595,
+      "preview_blob": "f484d1dda7b006cf22883f177ea2f9513e359057",
+      "preview_bytes": 3041,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/internet-for-seniors.md",
+      "original_blob": "df9a8c9dcf42806e2e973065524e830913bed5d6",
+      "original_bytes": 6750,
+      "preview_blob": "9aee6be630deee719259fc5b928b8560784dcbb6",
+      "preview_bytes": 2941,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/internet-setup-moving-guide.md",
+      "original_blob": "de32d775da1689f68d65bd511e9070679d881075",
+      "original_bytes": 3636,
+      "preview_blob": "b6c5af6a29de17b5ae47e62225a0414ffb637f23",
+      "preview_bytes": 2757,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/low-income-internet.md",
+      "original_blob": "1018c9e498b7e1500eeab6d1c5c2570c334180fa",
+      "original_bytes": 7301,
+      "preview_blob": "2f9e58c0389d9b2df48900e57d7fcd9ec3dd6f8b",
+      "preview_bytes": 3396,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/no-contract-internet.md",
+      "original_blob": "db54eaaa3ce2f89622389865d0ed530900c903e6",
+      "original_bytes": 5753,
+      "preview_blob": "71192cea0e6e217e91ce11f589a3844010785026",
+      "preview_bytes": 4018,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/optimum-internet-review.md",
+      "original_blob": "c57c6cefcba20726e06212c548e9219b6bb2a587",
+      "original_bytes": 5814,
+      "preview_blob": "29f156c76a25f1c66dcc79c35f5f78b9e7c3761c",
+      "preview_bytes": 2004,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/satellite-internet-guide.md",
+      "original_blob": "e5ce497c2f71d1a784452de2bedaf5cb5a6eefb3",
+      "original_bytes": 6378,
+      "preview_blob": "e19bc2cf70d41eb4c7be7f60bc78fb145216685f",
+      "preview_bytes": 3012,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/spectrum-internet-review.md",
+      "original_blob": "78ca93b08c737dff25bb59689dbff69f78a8c52b",
+      "original_bytes": 5129,
+      "preview_blob": "1271cb498a64a07e801f8fa2a5f389c459f5004d",
+      "preview_bytes": 2255,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/spectrum-vs-att.md",
+      "original_blob": "6ac97719223210f0501cd6208b0a36fe39abe881",
+      "original_bytes": 5649,
+      "preview_blob": "b3d1889f8823368db13259d9e29078963604ab4f",
+      "preview_bytes": 3221,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/student-internet-discounts.md",
+      "original_blob": "c35c7891459e509cb848ffd721cbcebbfa356375",
+      "original_bytes": 6116,
+      "preview_blob": "2cb3f9cb2e7dc1ae67754e741983513a2dc25c43",
+      "preview_bytes": 3288,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/t-mobile-home-internet-review.md",
+      "original_blob": "d58836f5844b4235b32b1a9a4e3aac61f972941a",
+      "original_bytes": 6013,
+      "preview_blob": "74500140ca2b65eae06db6d7cc3c5e1e1a71ee59",
+      "preview_bytes": 2563,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/verizon-fios-review.md",
+      "original_blob": "680c638e7243402269a70f446d66f09513ed1a9e",
+      "original_bytes": 7229,
+      "preview_blob": "b1ac4a628c9916c8aa1994d546aabdc5db5d9767",
+      "preview_bytes": 2261,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/verizon-vs-spectrum.md",
+      "original_blob": "587eac5db4f29a5e336167329857b8edcef509f1",
+      "original_bytes": 5205,
+      "preview_blob": "780ac379aa99e26d50aad3c5080fafcfcc7fa3ff",
+      "preview_bytes": 2781,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/what-is-broadband.md",
+      "original_blob": "ba23a31a07891f688ce075a936a62aef8486d7ad",
+      "original_bytes": 5935,
+      "preview_blob": "e54ba02627728e3707f833eb4826396933283e41",
+      "preview_bytes": 2736,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/wifi-troubleshooting.md",
+      "original_blob": "a1764ef82668aed9486cf053420b516ff5688bd0",
+      "original_bytes": 7484,
+      "preview_blob": "d4af42828b3034e71a210faddee695f5f64f4720",
+      "preview_bytes": 2304,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/blog/wireless-home-internet.md",
+      "original_blob": "a85fe1cc3c171d4c947a280b9e576fe24ccd6c45",
+      "original_bytes": 6415,
+      "preview_blob": "f88b0d52be45cd9cf1d7441e4cafcfee2eab2d4f",
+      "preview_bytes": 3057,
+      "status": "modified_semantics_review",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/content/config.ts",
+      "original_blob": "1214a12645811eb0dd790d53d00395fce3fa3c23",
+      "original_bytes": 777,
+      "preview_blob": "1214a12645811eb0dd790d53d00395fce3fa3c23",
+      "preview_bytes": 777,
+      "status": "byte_identical",
+      "destination": "Original blog URL and article body; retain actual publication/revision metadata"
+    },
+    {
+      "path": "src/data/census.ts",
+      "original_blob": "cff3bc6ee8fe8a66952d92067de4245af5e15e11",
+      "original_bytes": 44840,
+      "preview_blob": "cff3bc6ee8fe8a66952d92067de4245af5e15e11",
+      "preview_bytes": 44840,
+      "status": "byte_identical",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/locations.ts",
+      "original_blob": "537f8c00160cece23d3b7f91eb1942685c1bdfb7",
+      "original_bytes": 2980396,
+      "preview_blob": "537f8c00160cece23d3b7f91eb1942685c1bdfb7",
+      "preview_bytes": 2980396,
+      "status": "byte_identical",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/neighborhood-pages.ts",
+      "original_blob": "da88b417c79e3720d0e035863c4d3e07b9a690c8",
+      "original_bytes": 3121304,
+      "preview_blob": "da88b417c79e3720d0e035863c4d3e07b9a690c8",
+      "preview_bytes": 3121304,
+      "status": "byte_identical",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/neighborhoods.ts",
+      "original_blob": "40d525b76144bd4616753c2370676d1e8f0fd285",
+      "original_bytes": 1827933,
+      "preview_blob": "40d525b76144bd4616753c2370676d1e8f0fd285",
+      "preview_bytes": 1827933,
+      "status": "byte_identical",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/offer-details.ts",
+      "original_blob": "65278b85a3f8619fec215d373382c470b2790942",
+      "original_bytes": 10575,
+      "preview_blob": "b5721dcd90c4f13387d62b2d9e840ad49f999994",
+      "preview_bytes": 10638,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/providers.json",
+      "original_blob": "c242bf33e8f497454153ca78ee8e0c38b329f0c8",
+      "original_bytes": 80271,
+      "preview_blob": "0822409ce3b0bcb3885136951fbf0d36d563c472",
+      "preview_bytes": 59125,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/data/zip-coverage.ts",
+      "original_blob": "31533b6aa707d0dfc7045d91a4326d692740bfde",
+      "original_bytes": 4789,
+      "preview_blob": "7bcf8fdef401a22bad4987a1c08af0ec313b1b5c",
+      "preview_bytes": 496,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/env.d.ts",
+      "original_blob": "9bc5cb41c24efc40c0c90abe23ec56c974f16a6c",
+      "original_bytes": 45,
+      "preview_blob": "9bc5cb41c24efc40c0c90abe23ec56c974f16a6c",
+      "preview_bytes": 45,
+      "status": "byte_identical",
+      "destination": "src/env.d.ts"
+    },
+    {
+      "path": "src/layouts/Base.astro",
+      "original_blob": "7460c8073f9e0a835a65a3e4fb426f46b18986b0",
+      "original_bytes": 9997,
+      "preview_blob": "c0e7353d9d08c1d085928cea2f0ce2dc9155f912",
+      "preview_bytes": 10765,
+      "status": "modified_semantics_review",
+      "destination": "src/layouts/Base.astro"
+    },
+    {
+      "path": "src/lib/client/submit-lead.ts",
+      "original_blob": "0da2b0e22fbf2dfa4d3686bae422efef5467bf79",
+      "original_bytes": 2597,
+      "preview_blob": "b70be47a986ee0d3b35de41d2c202922b0329e77",
+      "preview_bytes": 2436,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/lib/location-meta.ts",
+      "original_blob": "aba40873cbc3d12cf21293d28e9c2a0df36e8e3a",
+      "original_bytes": 30001,
+      "preview_blob": "a66106e4d07167a586ec68e0ad1cd9416821a525",
+      "preview_bytes": 1838,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/lib/location-providers.ts",
+      "original_blob": "244d3e266fbfaddcab80c2ae281e25a46a56a731",
+      "original_bytes": 19185,
+      "preview_blob": "7a5d3374ef82d564a97d00e95e2757fd15a71c9b",
+      "preview_bytes": 3864,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/lib/providers.ts",
+      "original_blob": "654f448036d68ba79494c2e8859972d96b871eb1",
+      "original_bytes": 11635,
+      "preview_blob": "5854ccbb646df91627aa9e898f7842133d67d0a5",
+      "preview_bytes": 5154,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "original_blob": "aa0c67213a04e92103e6b127a0a6d4096bba4fee",
+      "original_bytes": 10049,
+      "preview_blob": "5bacf05f20868da759bd2bc90b3ded73bef853c9",
+      "preview_bytes": 10144,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/lib/zip-lookup.ts",
+      "original_blob": "527a2b3f8d5376887ec539e32578a4e6f13a62f0",
+      "original_bytes": 2737,
+      "preview_blob": "f42cf38c0e1a3a39bad21a0f6eb3720c270d7d52",
+      "preview_bytes": 2742,
+      "status": "modified_semantics_review",
+      "destination": "Unified static data adapter or equivalent original utility; preserve functional contract"
+    },
+    {
+      "path": "src/pages/404.astro",
+      "original_blob": "953545fcb426925a74eea4a79a2e5942f7fdc2b6",
+      "original_bytes": 3593,
+      "preview_blob": "510e8f6c46e2a91353fbb731fe6152586934d770",
+      "preview_bytes": 3793,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/404.astro"
+    },
+    {
+      "path": "src/pages/about.astro",
+      "original_blob": "f31bb2296673d31e7e7d306ca408b02afd5e2a7f",
+      "original_bytes": 8635,
+      "preview_blob": "46d098c24d586b60f78bde52975b5834ab74fb11",
+      "preview_bytes": 8778,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/about.astro"
+    },
+    {
+      "path": "src/pages/affordable-internet.astro",
+      "original_blob": "84d9ca99866a91f07cf57405320f375161610fb4",
+      "original_bytes": 13864,
+      "preview_blob": "e5416cab405a15968e05382318ea76ba9194e481",
+      "preview_bytes": 11453,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/affordable-internet.astro"
+    },
+    {
+      "path": "src/pages/best-internet.astro",
+      "original_blob": "5fe70830e4af0aad55add0f462e08b1802d42098",
+      "original_bytes": 14998,
+      "preview_blob": "60f731ac42f25358c31ce8a3c3d153ae931db9f5",
+      "preview_bytes": 13470,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/best-internet.astro"
+    },
+    {
+      "path": "src/pages/bill-analyzer.astro",
+      "original_blob": "963fac4b3197727670a240faa5cf437193160fb0",
+      "original_bytes": 13407,
+      "preview_blob": "12b845c3e3b5dba6f9c78dd8502815fdbda8daff",
+      "preview_bytes": 14130,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/bill-analyzer.astro"
+    },
+    {
+      "path": "src/pages/bill-shock.astro",
+      "original_blob": "bdb5983aeb656e309587090d1c40e5d74ceffea1",
+      "original_bytes": 22715,
+      "preview_blob": "c2740fda169967449ccbff9c49f076a129bcfa2f",
+      "preview_bytes": 20088,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/bill-shock.astro"
+    },
+    {
+      "path": "src/pages/blog/[slug].astro",
+      "original_blob": "aa7979952f21dddf150989595b0f97ae0c619649",
+      "original_bytes": 7994,
+      "preview_blob": "ad97e25fed377cd11cd3d503c94a9c6292c00c1f",
+      "preview_bytes": 7332,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/blog/[slug].astro"
+    },
+    {
+      "path": "src/pages/blog/category/[category].astro",
+      "original_blob": "9719a267d7c29313c149fdccab4cb633a0a1895b",
+      "original_bytes": 5647,
+      "preview_blob": "6e17e9c15288356d3916397d0e539361e214a07d",
+      "preview_bytes": 5742,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/blog/category/[category].astro"
+    },
+    {
+      "path": "src/pages/blog/index.astro",
+      "original_blob": "2fb282dd4de0386d33097b7e86a3ac693bcd0e8e",
+      "original_bytes": 5843,
+      "preview_blob": "ac84ecfac65ed9ccf763f9bb5e5b94064f603773",
+      "preview_bytes": 5915,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/blog/index.astro"
+    },
+    {
+      "path": "src/pages/broadband-internet.astro",
+      "original_blob": "8cf62a77abb67df43b21d623d7f67b2065a03a2f",
+      "original_bytes": 9653,
+      "preview_blob": "d7b19c16fb787cba465e0b8ab3981d9f3ea8e27e",
+      "preview_bytes": 8880,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/broadband-internet.astro"
+    },
+    {
+      "path": "src/pages/bundles.astro",
+      "original_blob": "c34836bd7a000fb732f8aa0d205522f1b60558cd",
+      "original_bytes": 13507,
+      "preview_blob": "78fe95e423026fb948542d39407b0c1e054f3b61",
+      "preview_bytes": 11516,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/bundles.astro"
+    },
+    {
+      "path": "src/pages/business-internet.astro",
+      "original_blob": "1ce4b420a4e0111346da2075852b3b6799a12c1c",
+      "original_bytes": 18225,
+      "preview_blob": "212b9abd479e96a697e16756bdb9473a72af0318",
+      "preview_bytes": 284,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/business-internet.astro"
+    },
+    {
+      "path": "src/pages/cable-tv.astro",
+      "original_blob": "d8e9e1e719c2a3d608f8cca46acccf1122105610",
+      "original_bytes": 13661,
+      "preview_blob": "6182f128885eb92084142fdc5b871b7104bf4179",
+      "preview_bytes": 275,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/cable-tv.astro"
+    },
+    {
+      "path": "src/pages/cheap-internet.astro",
+      "original_blob": "84730cee807ac8560bb7c05563eee97c23f1a6fd",
+      "original_bytes": 14583,
+      "preview_blob": "870d9e9023cd711947786cccb23e5b225bb115ff",
+      "preview_bytes": 13392,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/cheap-internet.astro"
+    },
+    {
+      "path": "src/pages/cheap-internet/[state].astro",
+      "original_blob": "3dd14676772e7f15b99606b1fab8c4fabbe740a8",
+      "original_bytes": 12795,
+      "preview_blob": "18bc2a2024b41434388587693c3ab6d13981951b",
+      "preview_bytes": 12061,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/cheap-internet/[state].astro"
+    },
+    {
+      "path": "src/pages/check-availability.astro",
+      "original_blob": "d0d8be7d5c3732387c7b4080d075065fe424d9e9",
+      "original_bytes": 19482,
+      "preview_blob": "300b491060b48079d21f2fbdc094a53ceff1efc6",
+      "preview_bytes": 14802,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/check-availability.astro"
+    },
+    {
+      "path": "src/pages/compare.astro",
+      "original_blob": "b845050b0f2fd080f329477a429be5d1c061d916",
+      "original_bytes": 21338,
+      "preview_blob": "ef1c1a0c6a5f378484f5d8c8f8bb6e425435033f",
+      "preview_bytes": 22107,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/compare.astro"
+    },
+    {
+      "path": "src/pages/compare/[slug].astro",
+      "original_blob": "dba5b58d13be26536a09e94a0adf3b549a70f838",
+      "original_bytes": 24054,
+      "preview_blob": "d5a39a66616845e24f30b99de2064b8ae0d34c5b",
+      "preview_bytes": 19916,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/compare/[slug].astro"
+    },
+    {
+      "path": "src/pages/contact.astro",
+      "original_blob": "1f056a8698dcdc59a94f8c065cbc9e1be48a020e",
+      "original_bytes": 8255,
+      "preview_blob": "c741cbf9b101c24981977356040196d21e7ef23a",
+      "preview_bytes": 8407,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/contact.astro"
+    },
+    {
+      "path": "src/pages/coverage-map.astro",
+      "original_blob": "4011ac0aca65519a28f6968c58660c9171981f26",
+      "original_bytes": 29266,
+      "preview_blob": "f72dc9cbaf213dc48e8df471beee4cdb6f7191c4",
+      "preview_bytes": 26442,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/coverage-map.astro"
+    },
+    {
+      "path": "src/pages/data/zip-coverage.json.ts",
+      "original_blob": "d358e87648c5bf4c9e823ccf4b025413b7178c92",
+      "original_bytes": 242,
+      "preview_blob": null,
+      "preview_bytes": null,
+      "status": "absent_same_path",
+      "destination": "Static ZIP lookup/coverage adapter; no metered endpoint"
+    },
+    {
+      "path": "src/pages/data/zip-geo.json.ts",
+      "original_blob": "9c45458d438f05a10eae79476006deb3c5a14072",
+      "original_bytes": 1330,
+      "preview_blob": null,
+      "preview_bytes": null,
+      "status": "absent_same_path",
+      "destination": "Static ZIP lookup/coverage adapter; no metered endpoint"
+    },
+    {
+      "path": "src/pages/deals.astro",
+      "original_blob": "401677818a30431fd9ff57ea2f78d545307e6346",
+      "original_bytes": 19198,
+      "preview_blob": "29e459bb0c105ca5700ed7d6bba6d2de3aea3523",
+      "preview_bytes": 19202,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/deals.astro"
+    },
+    {
+      "path": "src/pages/deals/[slug].astro",
+      "original_blob": "d063974d948493f79abb48b25b942f3cffee2958",
+      "original_bytes": 14714,
+      "preview_blob": "fc351d6b9f3087e9e76545c616f81fdb713158df",
+      "preview_bytes": 13375,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/deals/[slug].astro"
+    },
+    {
+      "path": "src/pages/disconnected-internet.astro",
+      "original_blob": "e360ed58d7ac2dbabc3ed051a0fd510288464e21",
+      "original_bytes": 21040,
+      "preview_blob": "40a1b5fab2e20898d8518c7cdd119d88d03c0e5c",
+      "preview_bytes": 15269,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/disconnected-internet.astro"
+    },
+    {
+      "path": "src/pages/fastest-internet.astro",
+      "original_blob": "cb855c222bc322e6da6b4c56e54445d0e27ab751",
+      "original_bytes": 12805,
+      "preview_blob": "f6bed6772112686046cdee43e4cc3f3a27576a4c",
+      "preview_bytes": 11554,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/fastest-internet.astro"
+    },
+    {
+      "path": "src/pages/get-connected.astro",
+      "original_blob": "17400b3c6adbc28a43d215e41feac0fa0941dc0b",
+      "original_bytes": 11368,
+      "preview_blob": "9173c56ea1165c42952e6e53761c1cf9b8de480e",
+      "preview_bytes": 10576,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/get-connected.astro"
+    },
+    {
+      "path": "src/pages/high-speed-internet.astro",
+      "original_blob": "dc65bc9f9a331d5d571b82d2979efa140f1e67ee",
+      "original_bytes": 11594,
+      "preview_blob": "0b48398bce7c2657c956a9993b3d75eef8f5e8fa",
+      "preview_bytes": 10894,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/high-speed-internet.astro"
+    },
+    {
+      "path": "src/pages/home-internet.astro",
+      "original_blob": "20fd31194ab0ed3d399c0712f14f29ffe1a9642f",
+      "original_bytes": 17240,
+      "preview_blob": "36cd46aeb653325978c2f30561cc0ce144e70523",
+      "preview_bytes": 15060,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/home-internet.astro"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "original_blob": "f80a4d3f3d81e4785b0beae99ef99b1c0759c83a",
+      "original_bytes": 25608,
+      "preview_blob": "a462bf086f1aa0add5c7d2553837b8d2bac3e626",
+      "preview_bytes": 25389,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/index.astro"
+    },
+    {
+      "path": "src/pages/internet-affordability-index.astro",
+      "original_blob": "23294086de488c36091026c7d88dc9ea3cc45fc3",
+      "original_bytes": 26307,
+      "preview_blob": "770d3b8021ecebd6575c6162557f0312c1b43702",
+      "preview_bytes": 25161,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-affordability-index.astro"
+    },
+    {
+      "path": "src/pages/internet-and-phone.astro",
+      "original_blob": "27d159d517f239a453190508d47d6c5a18d35549",
+      "original_bytes": 18834,
+      "preview_blob": "40a0cf9121ef1f66cab3129ceb8f343e1852a304",
+      "preview_bytes": 285,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-and-phone.astro"
+    },
+    {
+      "path": "src/pages/internet-for/[audience].astro",
+      "original_blob": "84ed8bf09f07423d5ac71a18ab1524e82790a04a",
+      "original_bytes": 53753,
+      "preview_blob": "ffd29b852d77cb5118b3d735d67c15ff5623e6f8",
+      "preview_bytes": 647,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-for/[audience].astro"
+    },
+    {
+      "path": "src/pages/internet-for/index.astro",
+      "original_blob": "d65550ed5bdb63dce644637f76c6894361b6e392",
+      "original_bytes": 5992,
+      "preview_blob": "fa54915093ee6c5d08a537ece46216fd72c0b65d",
+      "preview_bytes": 6006,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-for/index.astro"
+    },
+    {
+      "path": "src/pages/internet-monopoly-report.astro",
+      "original_blob": "f0d3900f6583e535bd2bb1518e8bbe05389fe85c",
+      "original_bytes": 36423,
+      "preview_blob": "ca321f1781730badf9a948fafc154ef9a95d3d06",
+      "preview_bytes": 5578,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-monopoly-report.astro"
+    },
+    {
+      "path": "src/pages/internet-providers/[city].astro",
+      "original_blob": "38eca16f33ed421dc7e3c975f236db14bf694dbf",
+      "original_bytes": 75320,
+      "preview_blob": "e2aef09f7db246564634f853a15273f7d965fbe5",
+      "preview_bytes": 53965,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-providers/[city].astro"
+    },
+    {
+      "path": "src/pages/internet-providers/[stateAbbr]/[neighborhood].astro",
+      "original_blob": "66936d0627a4311ffb6c633e2e46c2f07debc875",
+      "original_bytes": 64434,
+      "preview_blob": "a92f90daa4ea70c28ff88df46145f6e5116d5f12",
+      "preview_bytes": 14491,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-providers/[stateAbbr]/[neighborhood].astro"
+    },
+    {
+      "path": "src/pages/internet-providers/[state].astro",
+      "original_blob": "bc8c8d42d9c4bc80dfd57981acb234080238f509",
+      "original_bytes": 68234,
+      "preview_blob": "0ad802f77a008dea33c75282457f12e961f819ab",
+      "preview_bytes": 9963,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-providers/[state].astro"
+    },
+    {
+      "path": "src/pages/internet-providers/index.astro",
+      "original_blob": "099502eff46ae3d7fdd1b9fd4561237f1b2e1662",
+      "original_bytes": 4553,
+      "preview_blob": "1945765dc63f86f71726965ee8f3356c74a85b07",
+      "preview_bytes": 4867,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-providers/index.astro"
+    },
+    {
+      "path": "src/pages/internet-providers/zip/[zip].astro",
+      "original_blob": "5a03d1e59e28ca1bc4579eb6155635db17288a35",
+      "original_bytes": 89519,
+      "preview_blob": "d647b610ec8af5a4c222124303d3ac478540dfed",
+      "preview_bytes": 17434,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-providers/zip/[zip].astro"
+    },
+    {
+      "path": "src/pages/internet-types/[type].astro",
+      "original_blob": "c3be5ff7014666569c71322335ee28bd2a3ff7d0",
+      "original_bytes": 24926,
+      "preview_blob": "557c762b42d5f6afe46d54a7823e69679295441f",
+      "preview_bytes": 549,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-types/[type].astro"
+    },
+    {
+      "path": "src/pages/internet-types/index.astro",
+      "original_blob": "68d667ca78241c9e1e79f47fa841c8796cea14c4",
+      "original_bytes": 6646,
+      "preview_blob": "366df2d8f58b52b17fcfb76dafa631ecc8646968",
+      "preview_bytes": 7465,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/internet-types/index.astro"
+    },
+    {
+      "path": "src/pages/low-income-internet.astro",
+      "original_blob": "4b5f6345eefb459a630ed6c963646fc4c800fcfa",
+      "original_bytes": 33062,
+      "preview_blob": "22b6c313b9b36180f44aa7d0b452ce0845c8a116",
+      "preview_bytes": 5913,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/low-income-internet.astro"
+    },
+    {
+      "path": "src/pages/methodology.astro",
+      "original_blob": "6c93004ccf6c08252b32c2a1bac6b5a76027e700",
+      "original_bytes": 12219,
+      "preview_blob": "8caefa34825c92554531ed46510450e3a75d5774",
+      "preview_bytes": 10016,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/methodology.astro"
+    },
+    {
+      "path": "src/pages/movers.astro",
+      "original_blob": "eab45c26998fcdb30190ed347ba41f1d941bee45",
+      "original_bytes": 11451,
+      "preview_blob": "1151d81aaf1bf8c0a3fe48424ba7192d6c2702cf",
+      "preview_bytes": 9599,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/movers.astro"
+    },
+    {
+      "path": "src/pages/no-contract-internet.astro",
+      "original_blob": "e7d9ee5b7d050908afe1064a6e8e4ec5b5829b63",
+      "original_bytes": 12971,
+      "preview_blob": "d3ed439c44cb73f46a3f4cba3b7276ce8e978ca5",
+      "preview_bytes": 11921,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/no-contract-internet.astro"
+    },
+    {
+      "path": "src/pages/privacy.astro",
+      "original_blob": "acd121f7194b33775cefb72284a6f7b9ed8fd24b",
+      "original_bytes": 5147,
+      "preview_blob": "096b7a463964ad39c1b7ae5a3805d0721f549b4a",
+      "preview_bytes": 5161,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/privacy.astro"
+    },
+    {
+      "path": "src/pages/provider-programs.astro",
+      "original_blob": "63559c38adf2131df86d2ccd326985589d5aa2a5",
+      "original_bytes": 21318,
+      "preview_blob": "a24f23922a92e120fd8f858ee7d27b9dcd86eda6",
+      "preview_bytes": 485,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/provider-programs.astro"
+    },
+    {
+      "path": "src/pages/provider/[slug].astro",
+      "original_blob": "3caf26e974f46c71eb661d41cebbf660f30ca040",
+      "original_bytes": 52850,
+      "preview_blob": "5ce7af47905d1afadcb7a861029c364e603681fb",
+      "preview_bytes": 43431,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/provider/[slug].astro"
+    },
+    {
+      "path": "src/pages/providers.astro",
+      "original_blob": "d7d586e55ef101a3fffc401dce2f973470d71dc9",
+      "original_bytes": 68850,
+      "preview_blob": "5194ac05e28e9ab3c152357b8143e42ff0cc843f",
+      "preview_bytes": 33886,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/providers.astro"
+    },
+    {
+      "path": "src/pages/quiz.astro",
+      "original_blob": "61dc02fa8cb6abc81c44e203de0ae1900ff63994",
+      "original_bytes": 14694,
+      "preview_blob": "0e796d2082de8bb9aaae0ba7826c9a38cc126db9",
+      "preview_bytes": 15063,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/quiz.astro"
+    },
+    {
+      "path": "src/pages/resources.astro",
+      "original_blob": "59211ddeab4a60a2b33da1f2311802533346edbd",
+      "original_bytes": 13977,
+      "preview_blob": "3d7b2cd4b8aa1deea55ee5100840dd871aae88b8",
+      "preview_bytes": 13440,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/resources.astro"
+    },
+    {
+      "path": "src/pages/speed-test.astro",
+      "original_blob": "f829864901b07ac2cedf23e9131c595d464d776b",
+      "original_bytes": 121267,
+      "preview_blob": "d2127a6786ea04493ba976fa61abf7fe97b5423f",
+      "preview_bytes": 115004,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/speed-test.astro"
+    },
+    {
+      "path": "src/pages/speed-test/[provider].astro",
+      "original_blob": "2676c92f1c5469fb4b6f0ca3ce1b018e8f84d8a3",
+      "original_bytes": 19355,
+      "preview_blob": "4efe45f5dca065cfa5ac0e73d2526ab850e81761",
+      "preview_bytes": 19331,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/speed-test/[provider].astro"
+    },
+    {
+      "path": "src/pages/switch.astro",
+      "original_blob": "f27b5ad20c4ef6d6cd4d683a4ecf242a3a3a4e36",
+      "original_bytes": 9595,
+      "preview_blob": "03ea99ae806ea5649fe69e9f02e41e4b14714351",
+      "preview_bytes": 273,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/switch.astro"
+    },
+    {
+      "path": "src/pages/switch/[provider].astro",
+      "original_blob": "1cff95d9e67bbef06eab14a7427ef51fd5f9b685",
+      "original_bytes": 17707,
+      "preview_blob": "2f2a01734172feae583fcceeb7017061267dd89b",
+      "preview_bytes": 630,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/switch/[provider].astro"
+    },
+    {
+      "path": "src/pages/terms.astro",
+      "original_blob": "c2172df101e0a7a538891f3b6e0d40c02f241960",
+      "original_bytes": 5365,
+      "preview_blob": "e614d1222cb17743c67529f08041265b67754124",
+      "preview_bytes": 5336,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/terms.astro"
+    },
+    {
+      "path": "src/pages/tv-providers.astro",
+      "original_blob": "73f010d21908eb5b2aee1ffb8504a92063ba1129",
+      "original_bytes": 17517,
+      "preview_blob": "7972f604e7c1e8252c2cc0df5a83cbcfbba632f6",
+      "preview_bytes": 279,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/tv-providers.astro"
+    },
+    {
+      "path": "src/pages/why-us.astro",
+      "original_blob": "22b0db2b0396f50af6c6bb063e65c2fa4539395c",
+      "original_bytes": 15709,
+      "preview_blob": "5de61048abe4dd646a2bbfc8462b796c7019f1ea",
+      "preview_bytes": 12186,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/why-us.astro"
+    },
+    {
+      "path": "src/pages/wireless-internet.astro",
+      "original_blob": "161e0cfcec8a398636a57e058c46e05880685f62",
+      "original_bytes": 19318,
+      "preview_blob": "4fd11be763760e40f1c2f41c9b9bb29cf86b4126",
+      "preview_bytes": 18914,
+      "status": "modified_semantics_review",
+      "destination": "src/pages/wireless-internet.astro"
+    },
+    {
+      "path": "src/styles/global.css",
+      "original_blob": "d8c2478e20fa7ed435490f45c3d14f3f24c243f0",
+      "original_bytes": 109306,
+      "preview_blob": "526fc9a3456f934c6a1afe381d2d9cfac1752c52",
+      "preview_bytes": 113797,
+      "status": "modified_semantics_review",
+      "destination": "src/styles/global.css"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PHASE_1_OPEN",
+  "original": "84c2a6da6110a2ef16335482216917f15701b0ff",
+  "redevelopment": "1cb6bdd2f04e8decbaf8a55227c47bce28263727",
+  "fin": "b3f34ec7ebaa96b0c085d39c1e3e11f36cc7362e",
+  "prior_checkpoint": "ea0f82be59a2817a66344eb3dffd544fd53933c7",
+  "evidence": {
+    "drive_id": "1r78lYMGbidcdghJVykBYdiUZ4qR3MCvy",
+    "name": "Internet4All_Phase1_Deep_Reconciliation_2026-12-01.zip",
+    "bytes": 13293775,
+    "sha256": "a9818b4269ea4811fdd590704294ebacd530b3bba58e66a9298419e80402139b",
+    "readback_verified": true
+  },
+  "verified": {
+    "provider_zip_pairs": 356052,
+    "provider_zip_sha256": "9d988b6268dc127a7bbd1e497895abf93caa127732a06726427fff429d0a4a35",
+    "technology_observations": 405056,
+    "speed_observations": 381900,
+    "positive_map_zips": 17628,
+    "missing_map_zips": 0,
+    "selected_neighborhood_matches": 13742,
+    "verified_polygon_matches": 7775,
+    "wired_plan_price_speed_name_matches": 36,
+    "historical_offers": 247321,
+    "original_source_files_classified": 125,
+    "original_only_signature_dispositions": 1073,
+    "source_families_classified": 73,
+    "source_family_fingerprint_matches": 50,
+    "source_family_revision_discrepancies": 23,
+    "zip_overlay_shards_matched": 629,
+    "zip_overlay_upserts": 9487,
+    "zip_overlay_matching_wired_mask": 2088,
+    "zip_overlay_outside_wired_scope": 7375,
+    "zip_overlay_unmatched_programs": 22,
+    "zip_overlay_outside_registry": 2,
+    "zip_overlay_exclusions": 562
+  },
+  "unresolved": [
+    "Exact later revisions of the 23 differing FIN source families, including 51 all-speed city shards; diagnostic fingerprints are not full record equivalence.",
+    "Source-level feature dispositions do not establish semantic or runtime behavior parity.",
+    "Objective technology, speed, coverage denominator and local editorial evidence require appropriate data-model restoration; do not change approved commercial policy.",
+    "Do not start Phase 2 or deploy based on this checkpoint."
+  ],
+  "production_changes": false
+}

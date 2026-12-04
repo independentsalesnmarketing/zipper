@@ -421,11 +421,6 @@ assert.deepEqual(c.wirelessOptions.find(p=>p.slug==='starlink').reportedCoverage
 console.log('FINAL_GATE: 41209 ZIP records, 117573 coverage assignments, 56812 renderable paths, 48731 indexable URLs, 405 redirects.');
 FINAL_GATE
 
-if [[ "${I4A_CHECKOUT_VERIFY_ONLY:-false}" == "true" ]]; then
-  echo "Source verification complete. No production build or deployment requested."
-  exit 0
-fi
-
 npm run build --ignore-scripts
 # Require actual HTML output for every cheap-state page, not merely passing source tests.
 node --input-type=module - <<'JS'

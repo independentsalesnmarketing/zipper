@@ -37,3 +37,11 @@ body#i4a-marketplace .i4a-receipt-done{background:#167344!important;border-color
  body#i4a-marketplace #ps-results .ps-coverage-inline{white-space:normal!important;font-size:inherit!important;overflow-wrap:anywhere!important}
  body#i4a-marketplace .header-cta{min-width:0!important;padding-inline:12px!important;white-space:nowrap!important}
 }
+
+/* Match the existing checkout stylesheet specificity so all text remains readable. */
+#i4a-marketplace #signup-modal #su-plan-details .su-pd-name{color:#173b56!important}
+#i4a-marketplace #signup-modal #su-plan-details .su-pd-price-tag{color:#173b56!important;font-size:24px!important}
+#i4a-marketplace #signup-modal #su-plan-details .su-pd-price-tag small{color:#35536b!important}
+#i4a-marketplace #signup-modal #su-plan-details .su-pd-head{background:#dcecf8!important;flex-wrap:wrap!important}
+#i4a-marketplace #signup-modal .i4a-receipt-done{background:#167344!important;color:white!important}
+#i4a-marketplace #signup-modal .i4a-reference .su-order-ref{font-size:12px!important;overflow-wrap:anywhere!important}

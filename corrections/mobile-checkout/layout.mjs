@@ -10,6 +10,7 @@ edit('src/pages/zip-results.astro','</Base>','<StickyCallBar />\n</Base>');
 edit('src/layouts/Base.astro','const visible = window.scrollY > 400;',"const visible = (window.scrollY > 400 || document.getElementById('ps-root')?.dataset.searchMode === 'zip-results') && !document.getElementById('signup-modal')?.classList.contains('open');");
 edit('src/layouts/Base.astro',"window.addEventListener('scroll', updateSticky, { passive: true });","window.addEventListener('scroll', updateSticky, { passive: true });\n      const modal = document.getElementById('signup-modal');\n      if(modal)new MutationObserver(updateSticky).observe(modal,{attributes:true,attributeFilter:['class']});\n      window.addEventListener('ps:results',updateSticky);");
 edit('src/lib/client/static-market.mjs',"select.addEventListener('change',render);container.append(toolbar,status,list);render();}","const mobile=typeof window!=='undefined'&&window.matchMedia('(max-width:760px)').matches;if(!mobile)container.append(toolbar,status);container.append(list);render();}");
+for(const page of ['src/pages/why-us.astro','src/pages/about.astro','src/pages/internet-for/index.astro','src/pages/internet-types/index.astro'])edit(page,'>Shop Internet</a>','>Search</a>');
 const css='src/styles/final-conversion.css';
 staged.set(css,read(css)+'\n'+fs.readFileSync(fileURLToPath(new URL('./conversion.css',import.meta.url)),'utf8'));
 flush();

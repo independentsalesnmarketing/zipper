@@ -387,6 +387,11 @@ fs.writeFileSync('src/data/geography/priority-route-overlay.json',JSON.stringify
 console.log('Prepared 167 exact historical location guides and 49 exact ZIP redirects.');
 FINAL_ROUTES
 
+# Apply approved mobile and checkout changes after all existing corrections.
+node ../corrections/mobile-checkout/layout.mjs
+node ../corrections/mobile-checkout/form.mjs
+node ../corrections/mobile-checkout/receipt.mjs
+node --test ../netlify/tests/receipt-core.test.mjs
 # Recompile final static data and recheck all shopper paths and source evidence.
 npm run prebuild
 node scripts/verify-phase4-shopping.mjs
@@ -415,6 +420,11 @@ assert.deepEqual(c.wirelessOptions.find(p=>p.slug==='tmobile-5g').reportedCovera
 assert.deepEqual(c.wirelessOptions.find(p=>p.slug==='starlink').reportedCoverage.satellite,[2788,2788]);
 console.log('FINAL_GATE: 41209 ZIP records, 117573 coverage assignments, 56812 renderable paths, 48731 indexable URLs, 405 redirects.');
 FINAL_GATE
+
+if [[ "${I4A_CHECKOUT_VERIFY_ONLY:-false}" == "true" ]]; then
+  echo "Source verification complete. No production build or deployment requested."
+  exit 0
+fi
 
 npm run build --ignore-scripts
 # Require actual HTML output for every cheap-state page, not merely passing source tests.

@@ -1,0 +1,65 @@
+name: I4A browser traffic audit
+on:
+  push:
+    branches: [i4a-browser-traffic-audit-2026-12-06]
+    paths: [.github/workflows/i4a-browser-traffic-audit.yml]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install Playwright
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise actual live site with browser network recording
+        run: |
+          python3 - <<'PY'
+          import json,time,collections,urllib.parse
+          from playwright.sync_api import sync_playwright
+          base='https://internet-4-all.com'
+          results=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for label,mobile,delay in [('desktop',False,5000),('mobile',True,5000),('rapid',False,1200)]:
+                  ua=('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' if mobile else 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')+' I4A-UX-Audit-20261206-'+label
+                  ctx=browser.new_context(user_agent=ua, viewport={'width':390 if mobile else 1440,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile)
+                  page=ctx.new_page()
+                  events=[]
+                  failed=[]
+                  marks=[]
+                  def response(r):
+                      if urllib.parse.urlparse(r.url).hostname=='internet-4-all.com':
+                          events.append({'time':time.monotonic(),'url':r.url,'type':r.request.resource_type,'status':r.status})
+                  page.on('response',response)
+                  page.on('requestfailed',lambda r:failed.append({'url':r.url,'reason':r.failure}))
+                  def visit(name,url):
+                      start=len(events)
+                      try:
+                          r=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(delay)
+                          marks.append({'step':name,'final':page.url,'status':r.status if r else None,'requests':len(events)-start})
+                      except Exception as e: marks.append({'step':name,'error':str(e)[:200],'requests':len(events)-start})
+                  visit('cold-home',base+'/')
+                  visit('zip-45202',base+'/check-availability/?zip=45202')
+                  visit('zip-22301',base+'/check-availability/?zip=22301')
+                  visit('zip-83642',base+'/check-availability/?zip=83642')
+                  visit('market',base+'/internet-providers/va/alexandria/')
+                  visit('other-market',base+'/internet-providers/ma/norwood/')
+                  visit('return-home',base+'/')
+                  times=[e['time'] for e in events]
+                  peak=max((sum(t-60<x<=t for x in times) for t in times),default=0)
+                  result={'scenario':label,'ua':ua,'requests':len(events),'peak_60s':peak,'types':dict(collections.Counter(e['type'] for e in events)),'statuses':dict(collections.Counter(e['status'] for e in events)),'steps':marks,'failed':failed[:20]}
+                  results.append(result)
+                  print(json.dumps(result),flush=True)
+                  ctx.close()
+              browser.close()
+          with open('browser-traffic-results.json','w') as f: json.dump(results,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-traffic-results
+          path: browser-traffic-results.json

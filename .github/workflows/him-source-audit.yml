@@ -1,0 +1,127 @@
+name: Home Internet Match effective-source audit
+on:
+  push:
+    branches: [home-internet-match-redevelopment-2026-12-07]
+    paths: [.github/workflows/him-source-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      I4A_RELEASE_AUTHORIZED: 'false'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and reconstruct the exact production source without rendering
+        shell: bash
+        run: |
+          git show 9f92d0919fc15e69ac06950d31fe96395599c30a:.release-transfer/build.sh > /tmp/him-original-build.sh
+          cmp /tmp/him-original-build.sh .release-transfer/build.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('/tmp/him-original-build.sh').read_text()
+          marker='\nnpm run build --ignore-scripts\n'
+          assert src.count(marker)==1
+          prefix=src.split(marker)[0]
+          assert "FINAL_GATE:" in prefix and prefix.rstrip().endswith('FINAL_GATE')
+          Path('/tmp/him-source-only.sh').write_text(prefix+'\n')
+          PY
+          bash -n /tmp/him-source-only.sh
+          bash /tmp/him-source-only.sh
+          test ! -d release/dist
+      - name: Export authoritative publication inventory
+        working-directory: release
+        run: |
+          mkdir -p ../him-audit
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {listRenderablePaths,listIndexablePaths,listProposedRedirects,getSeoDisposition,canonicalFor} from './src/lib/seo-publication.mjs';
+          import {listZipCodes} from './src/lib/commercial-market.mjs';
+          const rendered=listRenderablePaths(), index=listIndexablePaths(), redirects=listProposedRedirects();
+          assert.equal(rendered.length,56812);
+          assert.equal(index.length,48731);
+          assert.equal(redirects.length,405);
+          assert.equal(listZipCodes().length,41209);
+          const families={};
+          const rows=rendered.map(path=>{
+            const d=getSeoDisposition(path), family=d?.family||'unknown';
+            const key=family+' / '+(d?.decision||'unknown');
+            families[key]=(families[key]||0)+1;
+            return {path,canonical:canonicalFor(path),family,decision:d?.decision,reason:d?.reason};
+          });
+          const out='../him-audit/';
+          fs.writeFileSync(out+'publication-routes.json',JSON.stringify(rows,null,2));
+          fs.writeFileSync(out+'approved-redirects.json',JSON.stringify(redirects,null,2));
+          fs.writeFileSync(out+'publication-summary.json',JSON.stringify({renderable:rendered.length,indexable:index.length,redirects:redirects.length,zipRecords:listZipCodes().length,families},null,2));
+          console.log('PUBLICATION SUMMARY',JSON.stringify(families));
+          JS
+      - name: Inventory templates, articles, SEO references and payload sizes
+        run: |
+          python3 - <<'PY'
+          import collections,csv,hashlib,json,re
+          from pathlib import Path
+          root=Path('release')
+          out=Path('him-audit')
+          def write(name,rows,fields):
+              with (out/name).open('w',newline='',encoding='utf-8') as f:
+                  w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
+          templates=[]; articles=[]; references=[]; assets=[]; paragraphs=collections.defaultdict(list)
+          for f in sorted((root/'src').rglob('*')):
+              if not f.is_file(): continue
+              rel=f.relative_to(root).as_posix()
+              if f.suffix not in {'.astro','.md','.mdx','.mjs','.js','.ts','.tsx','.json','.css'}: continue
+              if f.stat().st_size>2_000_000: continue
+              s=f.read_text(encoding='utf-8',errors='replace')
+              if rel.startswith('src/pages/') and f.suffix=='.astro':
+                  route='/'+rel.removeprefix('src/pages/').removesuffix('.astro')
+                  route=re.sub(r'/index$','/',route)
+                  templates.append(dict(file=rel,route_pattern=route,bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),dynamic='getStaticPaths' in s))
+              if f.suffix in {'.md','.mdx'} and '/blog/' in rel:
+                  fm=re.match(r'^---\s*\n(.*?)\n---\s*\n',s,re.S)
+                  meta=fm.group(1) if fm else ''
+                  body=s[fm.end():] if fm else s
+                  def field(k):
+                      m=re.search(r'^'+re.escape(k)+r'\s*:\s*(.*)$',meta,re.M)
+                      return m.group(1).strip() if m else ''
+                  articles.append(dict(file=rel,title=field('title'),description=field('description'),date=field('pubDate') or field('date'),words=len(re.findall(r'\b\w+\b',body)),internal_links=len(re.findall(r'\]\(/',body)),old_domain_refs=body.count('internet-4-all.com')))
+                  for p in re.split(r'\n\s*\n',body):
+                      p=' '.join(p.lower().split())
+                      if len(p.split())>=25: paragraphs[p].append(rel)
+              if rel.startswith(('src/pages/','src/components/','src/layouts/','src/lib/','src/content/')) and f.suffix not in {'.json','.css'}:
+                  for i,line in enumerate(s.splitlines(),1):
+                      tags=[]
+                      if re.search(r'internet-4-all\.com|Internet\s*4\s*ALL|Internet for All',line,re.I): tags.append('old-brand-domain')
+                      if re.search(r'\b2026\b|new Date\(',line): tags.append('date-review')
+                      if re.search(r'<h1\b|<title\b|metaTitle|metaDescription|canonicalFor|seoTitle|seoDescription|name=["\x27]description',line,re.I): tags.append('metadata-heading')
+                      if re.search(r'Order Now|check-availability|BuyerGuide|SignupForm|CustomerSignup|sign.up',line,re.I): tags.append('conversion-reference')
+                      if tags:
+                          # Record locations, not form values, credentials, or full source lines.
+                          references.append(dict(file=rel,line=i,tags=';'.join(tags)))
+          for f in sorted((root/'public').rglob('*')):
+              if f.is_file(): assets.append(dict(file=f.relative_to(root).as_posix(),bytes=f.stat().st_size))
+          write('templates.csv',templates,['file','route_pattern','bytes','sha256','dynamic'])
+          write('articles.csv',articles,['file','title','description','date','words','internal_links','old_domain_refs'])
+          write('references.csv',references,['file','line','tags'])
+          write('public-assets.csv',assets,['file','bytes'])
+          duplicates=[{'files':sorted(set(v)),'words':len(k.split()),'sha256':hashlib.sha256(k.encode()).hexdigest()} for k,v in paragraphs.items() if len(set(v))>1]
+          (out/'repeated-blog-paragraphs.json').write_text(json.dumps(duplicates,indent=2))
+          summary={'templates':len(templates),'blog_articles_detected':len(articles),'source_references':len(references),'public_asset_count':len(assets),'public_asset_bytes':sum(x['bytes'] for x in assets),'exact_repeated_blog_paragraphs':len(duplicates),'largest_public_assets':sorted(assets,key=lambda x:x['bytes'],reverse=True)[:15]}
+          (out/'source-summary.json').write_text(json.dumps(summary,indent=2))
+          print('SOURCE SUMMARY',json.dumps(summary))
+          for x in articles: print('ARTICLE',x['file'],x['words'],x['title'])
+          for x in templates: print('TEMPLATE',x['file'],x['bytes'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: him-effective-source-audit
+          path: him-audit/
+          if-no-files-found: error
+          retention-days: 14

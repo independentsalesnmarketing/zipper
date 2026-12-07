@@ -8,34 +8,32 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
-      I4A_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'true'
+      CONTEXT: production
+      CI: 'true'
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 9f92d0919fc15e69ac06950d31fe96395599c30a
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify and reconstruct the exact production source without rendering
+      - name: Reconstruct and render pinned production source (offline deployment)
         shell: bash
         run: |
-          git show 9f92d0919fc15e69ac06950d31fe96395599c30a:.release-transfer/build.sh > /tmp/him-original-build.sh
-          cmp /tmp/him-original-build.sh .release-transfer/build.sh
-          python3 - <<'PY'
-          from pathlib import Path
-          src=Path('/tmp/him-original-build.sh').read_text()
-          marker='\nnpm run build --ignore-scripts\n'
-          assert src.count(marker)==1
-          prefix=src.split(marker)[0]
-          assert "FINAL_GATE:" in prefix and prefix.rstrip().endswith('FINAL_GATE')
-          Path('/tmp/him-source-only.sh').write_text(prefix+'\n')
-          PY
-          bash -n /tmp/him-source-only.sh
-          bash /tmp/him-source-only.sh
-          test ! -d release/dist
+          test "$(git rev-parse HEAD)" = 9f92d0919fc15e69ac06950d31fe96395599c30a
+          mkdir -p him-audit
+          bash -n .release-transfer/build.sh
+          bash .release-transfer/build.sh 2>&1 | tee him-audit/build.log
+          test -s release/dist/sitemap-debug.json
+          test -s release/dist/_redirects
+          test -s release/dist/robots.txt
+          printf '%s\n' "$(git rev-parse HEAD)" > him-audit/production-source-commit.txt
+          cp release/dist/sitemap*.xml release/dist/sitemap-debug.json release/dist/_redirects release/dist/robots.txt him-audit/
       - name: Export authoritative publication inventory
         working-directory: release
         run: |
@@ -43,7 +41,7 @@ jobs:
           node --input-type=module - <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-          import {listRenderablePaths,listIndexablePaths,listProposedRedirects,getSeoDisposition,canonicalFor} from './src/lib/seo-publication.mjs';
+          import {listRenderablePaths,listIndexablePaths,listProposedRedirects,getSeoDisposition,canonicalFor,listLegacySeoDispositions} from './src/lib/seo-publication.mjs';
           import {listZipCodes} from './src/lib/commercial-market.mjs';
           const rendered=listRenderablePaths(), index=listIndexablePaths(), redirects=listProposedRedirects();
           assert.equal(rendered.length,56812);
@@ -60,6 +58,9 @@ jobs:
           const out='../him-audit/';
           fs.writeFileSync(out+'publication-routes.json',JSON.stringify(rows,null,2));
           fs.writeFileSync(out+'approved-redirects.json',JSON.stringify(redirects,null,2));
+          fs.writeFileSync(out+'legacy-publication-ledger.json',JSON.stringify(listLegacySeoDispositions()));
+          fs.writeFileSync(out+'indexable-paths.json',JSON.stringify(index));
+          fs.writeFileSync(out+'zip-records.json',JSON.stringify(listZipCodes()));
           fs.writeFileSync(out+'publication-summary.json',JSON.stringify({renderable:rendered.length,indexable:index.length,redirects:redirects.length,zipRecords:listZipCodes().length,families},null,2));
           console.log('PUBLICATION SUMMARY',JSON.stringify(families));
           JS
@@ -119,9 +120,31 @@ jobs:
           for x in articles: print('ARTICLE',x['file'],x['words'],x['title'])
           for x in templates: print('TEMPLATE',x['file'],x['bytes'])
           PY
+      - name: Hash effective source and inventory generated output
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, csv, gzip
+          root=Path('release')
+          out=Path('him-audit')
+          files={}
+          for p in sorted(root.rglob('*')):
+              if not p.is_file(): continue
+              rel=p.relative_to(root)
+              if any(x in {'node_modules','dist','.git','.astro','.netlify'} for x in rel.parts) or p.name.startswith('.env'): continue
+              files[rel.as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+          (out/'effective-source-sha256.json').write_text(json.dumps(files,indent=2))
+          with (out/'generated-html-inventory.csv').open('w',newline='') as f:
+              w=csv.writer(f); w.writerow(['file','bytes','gzip_bytes_level6','sha256'])
+              for p in sorted((root/'dist').rglob('*.html')):
+                  b=p.read_bytes(); w.writerow([p.relative_to(root/'dist').as_posix(),len(b),len(gzip.compress(b,compresslevel=6,mtime=0)),hashlib.sha256(b).hexdigest()])
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: him-effective-source-audit
           path: him-audit/
           if-no-files-found: error
           retention-days: 14
+

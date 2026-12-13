@@ -1,3 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
   command = "bash .release-transfer/build.sh"
   publish = "release/dist"
@@ -19,3 +20,7 @@
 
 [context.branch-deploy.environment]
   I4A_RELEASE_AUTHORIZED = "false"
+
+# IndexNow submits only after successful production publication.
+[[plugins]]
+  package = "./plugins/indexnow"
